@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - Vanilla Finest Fixes: Hungarian names for the new "Next music track" key ("Következő zeneszám") and its
   category ("Zene").

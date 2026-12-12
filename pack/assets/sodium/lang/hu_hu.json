@@ -103,5 +103,9 @@
   "sodium.console.corrupt_config.message.body": "Hiba történt a konfigurációs fájl betöltése közben. Ez akkor\nfordulhat elő, ha a fájl megsérült a lemezen, vagy ha valaki\nkézzel próbálta szerkeszteni.\n\nHa folytatod, a konfigurációs fájl visszaáll a biztosan működő\nalapértékekre, és elvesznek a videobeállításokban azóta végzett\nmódosításaid.\n\nA hibáról további részleteket a naplófájlban találsz.",
   "sodium.options.search": "Keresés",
   "sodium.options.search.hint": "Keresés...",
-  "sodium.options.open_external_page_button": "Megnyitás"
+  "sodium.options.open_external_page_button": "Megnyitás",
+  "sodium.options.use_spherical_render_fog.name": "Gömb alakú távolsági köd",
+  "sodium.options.use_spherical_render_fog.tooltip": "Bekapcsolva a látótávolság ködje gömbként veszi körül a játékost, nem hengerként. Ez javíthat a teljesítményen, mert kevesebb chunkot kell megjeleníteni, de megváltozik a világ szélének a látványa.",
+  "sodium.options.sort_behavior.name": "Áttetsző blokkok rendezése",
+  "sodium.options.sort_behavior.tooltip": "Rendezi az áttetsző blokkokat. Bekapcsolva nem lesznek hibák az áttetsző blokkokon, például a vízen és az üvegen, és mozgó kameránál is igyekszik jól megjeleníteni őket. Kicsit lassítja a chunkok betöltését és frissítését, de a képkockasebességen általában nem látszik."
 }

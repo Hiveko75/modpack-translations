@@ -2,6 +2,16 @@
 
 ## 1.0.1
 
+- **26.3 pack update of 12 Dec:** Hungarian for the new texts of Atmospherics 2.6.9 (its new cloud layers, now
+  called "Atmospheric Clouds" = "Térbeli felhők", lens flare, twilight, pixel sun and moon, colour profiles; the 45
+  texts of the removed Story Mode clouds are gone), Elytra Contrails 1.6.11, Entity Model Features 3.3.16, Head
+  Tracker 0.6.0, Not Enough Animations 1.12.8, Sodium Translations and Chat Reporting Helper (its new texts and the
+  ones Mojang reworded). Checked: the hard-coded text lists of the updated mods (Axiom 6.2.1, Atmospherics 2.6.9,
+  Better Clouds 1.15.2, Elytra Contrails, Immersive Storms 1.8.1, Sound Physics Remastered 1.5.5, YACL 3.9.12, Head
+  Tracker) still find all their texts.
+- **Axiom editor in English:** the module now also accepts Axiom 6.2 (it was 6.1 only, so since Axiom 6.2.0 in the
+  pack the editor came out half Hungarian while its add-on was off). `EditorUI.isActive` and the marker key are the
+  same in 6.2.1.
 - **Essential (26.3, Essential edition):** Hungarian for Essential's menus. Essential's own language file (key
   names, friend and message notices, game rule texts, window titles, wardrobe categories) has a Hungarian file in
   Hungarian Translations, and 678 texts written into Essential's code (settings, social menu, wardrobe, pictures,

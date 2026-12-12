@@ -7,5 +7,6 @@
   "headtracker.config.border_show_distance": "Szegély: távolság",
   "headtracker.config.border_xaero_waypoints": "Szegély: Xaero-útpontok",
   "headtracker.config.border_inset": "Szegély behúzása",
-  "headtracker.config.border_head_size": "Fejméret a szegélyen"
+  "headtracker.config.border_head_size": "Fejméret a szegélyen",
+  "headtracker.config.track_pets": "Kisállatok követése (utoljára látott hely)"
 }

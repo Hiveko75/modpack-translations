@@ -105,5 +105,7 @@
   "text.nea.maxNormalAngle": "Normál szög",
   "text.nea.maxNormalAngle.tooltip": "A forgászár normál szögének beállítása. Csak Nincs módban működik.",
   "text.nea.maxBlockingAngle": "Védekezési szög",
-  "text.nea.maxBlockingAngle.tooltip": "A forgászár védekezés közbeni szögének beállítása. Csak Nincs módban működik."
+  "text.nea.maxBlockingAngle.tooltip": "A forgászár védekezés közbeni szögének beállítása. Csak Nincs módban működik.",
+  "text.nea.enable.holdupLockToFP": "Feltartás csak belső nézetben",
+  "text.nea.enable.holdupLockToFP.tooltip": "A tárgyfeltartás csak belső nézetben látszik, külső nézetben nem."
 }

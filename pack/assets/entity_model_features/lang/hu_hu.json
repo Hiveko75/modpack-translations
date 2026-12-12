@@ -285,5 +285,7 @@
   "entity_model_features.config.double_chest_fix": "Nagy láda modellhibáinak javítása a naplóban",
   "entity_model_features.config.double_chest_fix.tooltip": "Mivel a nagy láda modelljét ('chest_large.jem') a kódban 2 félmodellre kell bontani,\na hiányzó bal/jobb fél miatt rengeteg üzenet kerülhet a naplóba.\nBekapcsolva ez a beállítás ezt megszünteti, és valamennyire azokat az animációkat is javítja, amelyek a láda másik felére hivatkoznak.\nTovábbra is erősen ajánlott külön tartani a bal és a jobb fél animációit.\nEz azért beállítás, mert a ládamodelleket módosító más modoknak gondjuk lehet vele.",
   "entity_model_features.config.iris_shadow_skip": "Iris árnyékmenet animálásának kihagyása",
-  "entity_model_features.config.iris_shadow_skip.tooltip": "Így az entitásmodell nem animálódik kétszer\nminden képkockában a megjelenítési és az Iris árnyékmenet miatt\nennek mindig BE állásban kell lennie, csak azért van itt, hátha\na jövőben az Iris API-ja visszafelé nem kompatibilisen változik"
+  "entity_model_features.config.iris_shadow_skip.tooltip": "Így az entitásmodell nem animálódik kétszer\nminden képkockában a megjelenítési és az Iris árnyékmenet miatt\nennek mindig BE állásban kell lennie, csak azért van itt, hátha\na jövőben az Iris API-ja visszafelé nem kompatibilisen változik",
+  "entity_model_features.config.sodium_vertex_writer": "Gyors csúcspontírás Sodiummal",
+  "entity_model_features.config.sodium_vertex_writer.tooltip": "Az egyedi modellek kockái közvetlenül a Sodium csúcspontpuffereibe kerülnek"
 }

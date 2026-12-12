@@ -352,5 +352,11 @@
   "text.elytratrails.option.fixFallFlyingCrouchBug": "Vanilla lopakodási hiba javítása",
   "text.elytratrails.option.fixFallFlyingCrouchBug.@Tooltip": "Javítja azt a hibát, hogy Kitinszárnnyal repülve nem tudsz lopakodni a mennyezet alatt (és közvetlenül a mennyezet alatt is lopakodásra vált)",
   "text.elytratrails.option.disableFallFlyingCrouching": "Lopakodás tiltása repüléskor",
-  "text.elytratrails.option.disableFallFlyingCrouching.@Tooltip": "Repülés közbeni lopakodáskor a csík élesen megtörhet, miért ne kapcsolnád ki teljesen!"
+  "text.elytratrails.option.disableFallFlyingCrouching.@Tooltip": "Repülés közbeni lopakodáskor a csík élesen megtörhet, miért ne kapcsolnád ki teljesen!",
+  "text.elytratrails.option.disableArrowCritParticles": "Nyílak kritikus részecskéi nélkül",
+  "text.elytratrails.option.disableArrowCritParticles.@Tooltip": "Kikapcsolja a nyílak kritikus találat részecskéit. Érdemes bekapcsolni, ha nyílcsíkokat használsz",
+  "text.elytratrails.option.arrowOvershoot": "Nyíl túllövése",
+  "text.elytratrails.option.arrowOvershoot.@Tooltip": "A nyíl a csíkhoz egy kicsit tovább repül",
+  "text.elytratrails.option.firstFourLinear": "Első négy pont egyenesen",
+  "text.elytratrails.option.firstFourLinear.@Tooltip": "A csík első négy pontja nem görbe, hanem nagyjából egyenes vonalú"
 }

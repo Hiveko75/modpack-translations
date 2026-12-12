@@ -27,7 +27,8 @@ dependencies {
 
 processResources {
     def props = [version: project.version, minecraft_range: v.minecraft_range,
-                 loader_min: v.loader_min, java_version: '25', entrypoints: v.entrypoints]
+                 loader_min: v.loader_min, java_version: '25', entrypoints: v.entrypoints,
+                 prelaunch_entrypoints: v.getProperty('prelaunch_entrypoints') ?: '']
     inputs.properties props
     filesMatching("fabric.mod.json") { expand props }
 

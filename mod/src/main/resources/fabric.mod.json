@@ -13,7 +13,8 @@
   "icon": "assets/vanilla-finest-translations/icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": [${entrypoints}]
+    "client": [${entrypoints}],
+    "preLaunch": [${prelaunch_entrypoints}]
   },
   "mixins": [
     {

@@ -1,18 +1,14 @@
 package io.github.hiveko.vanillafinest.translations.mixin.texts;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Pseudo;
 
 /**
  * Like {@link HardcodedTextsMixin}, for Essential 1.5.3 (its menus: settings, social menu, wardrobe, pictures,
- * world hosting, notices and messages). Separate and {@code @Pseudo} because Essential's classes are not there
- * when the mixin configs are read: the Essential loader adds the mod (id "essential") and its jar in a preLaunch
- * entrypoint, after Mixin has asked {@code MixinPlugin} about every target. {@code @Pseudo} keeps the targets that
- * are missing at that point, and the plugin counts Essential as installed when its container mod
- * ("essential-container", a normal Fabric mod) is there. The texts are put in when each class is loaded later.
- * Keep the list the same as the classes of the essential groups in vanilla-finest-translations.texts.json.
+ * world hosting, notices and messages). In its own config, vanilla-finest-translations.essential.mixins.json,
+ * which {@link io.github.hiveko.vanillafinest.translations.EssentialMixins} adds once Essential's loader has put
+ * Essential into the game; before that, Essential's classes cannot be found. Keep the list the same as the classes
+ * of the essential groups in vanilla-finest-translations.texts.json.
  */
-@Pseudo
 @Mixin(targets = {
         "gg.essential.commands.impl.CommandInvite",
         "gg.essential.commands.impl.CommandKick",

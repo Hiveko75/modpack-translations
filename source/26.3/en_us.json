@@ -15551,6 +15551,7 @@
   "text.autoconfig.travelerstitles-fabric-1_21.option.sound.dimensionPitch.@Tooltip": "The pitch of the sound that plays when a dimension title displays."
  },
  "trender": {
+  "modmenu.descriptionTranslation.trender": "Multi version rendering library based on CottonMC LibGui",
   "text.trender.name": "Trender",
   "text.trender.tab.general_options": "Options",
   "text.trender.style": "UI Style",

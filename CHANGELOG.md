@@ -9,6 +9,7 @@
   ones Mojang reworded). Checked: the hard-coded text lists of the updated mods (Axiom 6.2.1, Atmospherics 2.6.9,
   Better Clouds 1.15.2, Elytra Contrails, Immersive Storms 1.8.1, Sound Physics Remastered 1.5.5, YACL 3.9.12, Head
   Tracker) still find all their texts.
+  Trender 1.0.18 (inside Entity Culling and Not Enough Animations) has a new Mod Menu description, now in Hungarian.
 - **Axiom editor in English:** the module now also accepts Axiom 6.2 (it was 6.1 only, so since Axiom 6.2.0 in the
   pack the editor came out half Hungarian while its add-on was off). `EditorUI.isActive` and the marker key are the
   same in 6.2.1.

@@ -115,9 +115,19 @@ public final class TextPatcher {
         load();
         List<Group> found = new ArrayList<>();
         for (Group g : byClass.getOrDefault(className, List.of())) {
-            if (FabricLoader.getInstance().isModLoaded(g.mod())) found.add(g);
+            if (installed(g.mod())) found.add(g);
         }
         return found;
+    }
+
+    /**
+     * Whether a group's mod is installed. Essential is a special case: its loader adds the mod "essential" in a
+     * preLaunch entrypoint, after Mixin has asked the plugin about every target, so at that point only its
+     * container mod ("essential-container") can be seen.
+     */
+    private static boolean installed(String mod) {
+        FabricLoader loader = FabricLoader.getInstance();
+        return loader.isModLoaded(mod) || ("essential".equals(mod) && loader.isModLoaded("essential-container"));
     }
 
     /** For the mixin plugin: true when this class has texts of an installed mod. */

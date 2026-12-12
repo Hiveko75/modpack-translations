@@ -22,6 +22,10 @@
   Discord, Essential Coins), the cosmetic item names, which come from Essential's servers, durations ("5m"), the macOS
   firewall window and Essential's cosmetic editor. Sentences that Essential builds from pieces keep the player name
   where Essential puts it, so some read "Biztosan törlöd: <name>?".
+  Essential's hard-coded texts are now really put in: Essential's loader adds the mod "essential" and its classes
+  only after Mixin has read the target lists, so all 211 classes were skipped (the first test of the Essential
+  edition stayed English there). They are now in their own `@Pseudo` mixin, and Essential counts as installed when
+  its container mod is there.
 - Vanilla Finest Fixes: Hungarian names for the new "Next music track" key ("Következő zeneszám") and its
   category ("Zene").
 - **Minecraft 26.4:** new jar `vanilla-finest-translations-*+mc26.4.jar`, the same as the 26.3 one: all modules, the

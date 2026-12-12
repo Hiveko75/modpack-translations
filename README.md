@@ -23,7 +23,7 @@ nothing and the log says why.
 
 | Module | Minecraft | What it does |
 |---|---|---|
-| Hard-coded texts | 26.3 | Texts that mods write into their code become translatable, as `vanilla-finest-translations.<mod>.<name>` (about 900 texts of 36 mods: Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `vanilla-finest-translations.texts.json`; a text that isn't in it is left alone. |
+| Hard-coded texts | 26.3 | Texts that mods write into their code become translatable, as `vanilla-finest-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `vanilla-finest-translations.texts.json`; a text that isn't in it is left alone. |
 | Data pack texts | 26.3 | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `vanilla-finest-translations.dp.<the exact English text>`. |
 | Shader menus | 26.3, Iris 1.11 | A shader pack's settings menu takes missing texts from resource packs (`assets/vanilla-finest-translations/shader_lang/`), without opening or changing the shader pack. With Iris 1.11.7, resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | 26.3 | Its block and sound lists use the game's language. |

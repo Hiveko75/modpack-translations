@@ -2,6 +2,16 @@
 
 ## 1.0.1
 
+- **Essential (26.3, Essential edition):** Hungarian for Essential's menus. Essential's own language file (key
+  names, friend and message notices, game rule texts, window titles, wardrobe categories) has a Hungarian file in
+  Hungarian Translations, and 678 texts written into Essential's code (settings, social menu, wardrobe, pictures,
+  world hosting, account and update windows, error and notice texts) go through the hard-coded texts module in
+  three groups (`essential`, `essential-2`, `essential-3`; the same English word means different things in some
+  screens, "Host" for example). The two headings in Essential's own font, which has no accented letters, are worded
+  without them: "Isten hozott az Essentialben" and "Adatok a jobb Essentialhoz". Not translated: names (Essential,
+  Discord, Essential Coins), the cosmetic item names, which come from Essential's servers, durations ("5m"), the macOS
+  firewall window and Essential's cosmetic editor. Sentences that Essential builds from pieces keep the player name
+  where Essential puts it, so some read "Biztosan törlöd: <name>?".
 - Vanilla Finest Fixes: Hungarian names for the new "Next music track" key ("Következő zeneszám") and its
   category ("Zene").
 - **Minecraft 26.4:** new jar `vanilla-finest-translations-*+mc26.4.jar`, the same as the 26.3 one: all modules, the

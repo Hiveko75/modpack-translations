@@ -30,5 +30,11 @@
   "rconfig.ui.constant.mod_configs.description": "Válaszd ki a megnyitandó konfigurációt.",
   "rconfig.color.preset.defaults": "Alap",
   "rconfig.color.preset.recents": "Legutóbbiak",
-  "rconfig.color.preset.mc_colors": "Szövegszínek"
+  "rconfig.color.preset.mc_colors": "Szövegszínek",
+  "rconfig.ui.constant.select": "Kiválasztás",
+  "rconfig.ui.constant.none": "Nincs",
+  "rconfig.ui.constant.remove": "Eltávolítás",
+  "rconfig.ui.constant.search_placeholder": "Keresés...",
+  "rconfig.ui.constant.link.open": "Hivatkozás megnyitása",
+  "rconfig.ui.constant.link.verification": "Biztos, hogy meg akarod nyitni ezt a hivatkozást?"
 }

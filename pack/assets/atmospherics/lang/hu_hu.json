@@ -504,5 +504,8 @@
   "screen.ambientfog.solar_flare.cloud_light.desc": "Fényerő a felhők oldalán",
   "screen.ambientfog.solar_flare.cloud_spread": "Fény terjedése a felhőkön: %s",
   "screen.ambientfog.solar_flare.cloud_spread.desc": "Milyen messzire ér el a fény",
-  "screen.ambientfog.status.save_failed": "Nem sikerült menteni a beállításokat. A részletek a naplóban vannak."
+  "screen.ambientfog.status.save_failed": "Nem sikerült menteni a beállításokat. A részletek a naplóban vannak.",
+  "screen.ambientfog.sky.haze_style.horizon": "Pára a horizonton",
+  "screen.ambientfog.sky.haze_style.fog": "Pára a ködben",
+  "screen.ambientfog.sky.haze_style.tooltip": "Eldöntheted, hogy a pára külön maradjon a horizonton, vagy beleolvadjon a terep ködébe."
 }

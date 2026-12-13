@@ -44,5 +44,9 @@
   "Thunderstorm Winds Frequency - Higher is less often": "Viharos szél gyakorisága - nagyobb = ritkábban",
   "Additional Thunder Volume": "További mennydörgés hangereje",
   "Additional Thunder Frequency - Higher is less often": "További mennydörgés gyakorisága - nagyobb = ritkábban",
-  "coolrain.midnightconfig.category.general": "Általános"
+  "coolrain.midnightconfig.category.general": "Általános",
+  "midnightconfig.color_chooser.title": "Válassz színt",
+  "midnightconfig.color_chooser.hue": "Színárnyalat: %s",
+  "midnightconfig.color_chooser.saturation": "Telítettség: %s",
+  "midnightconfig.color_chooser.brightness": "Fényerő: %s"
 }

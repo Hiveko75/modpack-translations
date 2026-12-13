@@ -1212,5 +1212,6 @@
   "litematica.config.visuals.name.selectionBoxProjectOutlineWidth": "selectionBoxProjectOutlineWidth",
   "litematica.config.visuals.name.verifierMismatchHighlightOutLineWidth": "verifierMismatchHighlightOutLineWidth",
   "litematica.config.visuals.name.verifierMismatchLineWidth": "verifierMismatchLineWidth",
-  "litematica.gui.label.task.remaining_chunks_entry": "cx: %5d, cz: %5d (x: %d, z: %d)"
+  "litematica.gui.label.task.remaining_chunks_entry": "cx: %5d, cz: %5d (x: %d, z: %d)",
+  "litematica.message.warn.sandbox_enabled": "Megjegyzés: A sémák saját mappája a Minecraft-mappádon kívül van beállítva, és a Modrinth homokozója (Sandbox) be van kapcsolva.\nGyőződj meg róla, hogy ez a mappa engedélyezve van a kliensedben."
 }

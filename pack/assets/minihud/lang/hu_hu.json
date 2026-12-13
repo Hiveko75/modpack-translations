@@ -1259,5 +1259,10 @@
   "minihud.config.generic.name.defaultLineWidth": "defaultLineWidth",
   "minihud.config.generic.name.hudDisplayChat": "hudDisplayChat",
   "minihud.config.generic.name.hudDisplayInventory": "hudDisplayInventory",
-  "minihud.gui.hover.shape.legacy_ext": "§cRégi fájlkiterjesztés§r"
+  "minihud.gui.hover.shape.legacy_ext": "§cRégi fájlkiterjesztés§r",
+  "minihud.config.generic.comment.salmonTooltips": "A lazac méretét a vödör tárgyleírásához adja",
+  "minihud.config.generic.name.salmonTooltips": "salmonTooltips",
+  "minihud.label.salmon_tooltip.label_small": "§7Méret: §rkicsi",
+  "minihud.label.salmon_tooltip.label_medium": "§7Méret: §rközepes",
+  "minihud.label.salmon_tooltip.label_large": "§7Méret: §rnagy"
 }

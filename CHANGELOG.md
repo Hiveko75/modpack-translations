@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **26.4 pack (13 Dec):** Hungarian for the 31 texts that the 26.4 versions of eight mods have and the 26.3 versions
+  don't: ResourcefulConfig 7.0.0 (Select, None, Remove, Search, opening a link), Forge Config API Port (synced and
+  local settings), MiniHUD 0.42.0 (salmon size in the bucket tooltip), Simple Datapacks 2.10 (two new options), Cool
+  Rain 1.4.0 (colour picker), Atmospherics 2.6.9 for 26.4 (haze style), Inventory Item Groups 1.5.4 (Dirt, Ice) and
+  Litematica 0.30.0 (Modrinth sandbox warning). ResourcefulConfig's ten other new keys are only symbols or `%s`.
+
 ## 1.0.1
 
 - **26.3 pack update of 12 Dec:** Hungarian for the new texts of Atmospherics 2.6.9 (its new cloud layers, now

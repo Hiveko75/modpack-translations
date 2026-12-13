@@ -111,5 +111,7 @@
   "group_name.inventory_item_groups.banner_patterns": "Zászlóminták",
   "group_name.inventory_item_groups.pottery_sherds": "Cseréptöredékek",
   "group_name.inventory_item_groups.smithing_templates": "Kovácssablonok",
-  "group_name.inventory_item_groups.enchanted_books": "Varázskönyvek"
+  "group_name.inventory_item_groups.enchanted_books": "Varázskönyvek",
+  "group_name.inventory_item_groups.dirt": "Föld",
+  "group_name.inventory_item_groups.ice": "Jég"
 }

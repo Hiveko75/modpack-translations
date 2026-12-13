@@ -14,7 +14,7 @@ Uchimura, Filmic…), "vanilla" (vanilla clouds), mod and shader names, profile 
 | Border fog | Peremköd |
 | Atmospheric fog / Cave fog | Légköri köd / Barlangi köd |
 | Light shafts, god rays | Fénynyalábok |
-| Smoke (shader effects) | Light Shaft Smoke: Párás fénynyalábok ("A fénynyalábokban pára gomolyog"); Nether Storm: füstszerű pára, the same word as the Atmosphere pack's Alvilági pára, which looks almost the same; Cave Smoke: Barlangi füst (Hiveko, 13 Dec) |
+| Smoke (shader effects) | Light Shaft Smoke: Párás fénynyalábok ("A fénynyalábokban pára gomolyog"); Nether Storm: füstszerű pára, the same word as the Atmosphere pack's Alvilági pára, which looks almost the same; Cave Smoke: Gomolygó barlangi köd (Hiveko, 13 Dec) |
 | End / Ender / Overworld beams | End-sugarak / Ender-sugarak / Éjszakai sugarak (Hiveko, 30 Nov: not "Felszíni", they are night-sky beams) |
 | Volumetric / Volumetrics (menu) | Térhatású (térhatású köd, térhatású felhők; Hiveko, 6 Dec; was térfogati, before that volumetrikus; not "volumetrika", not "effekt"). As a noun: Térhatás (Térhatás felbontása, Térhatás az Endben); Bliss's Volumetrics screen: Térhatású köd és felhők (Claude's wording, 6 Dec, shown to Hiveko, who asked about "Térhatású beállítások") |
 | Real-time shadows / Shadow distance | Valós idejű árnyékok / Árnyéktávolság |

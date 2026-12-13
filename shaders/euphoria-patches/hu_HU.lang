@@ -2677,8 +2677,8 @@ option.PIXELATED_WATER_REFLECTIONS.comment=Pixelessé teszi a vízen tükröződ
 option.COMP_WATER_TWEAKS=Complementary módosításai
 option.COMP_WATER_TWEAKS.comment=A Complementary saját színmódosításai a vízen.
 
-option.CAVE_SMOKE=Barlangi füst
-option.CAVE_SMOKE.comment=Barlangban füstös hatást ad a fényforrások körüli térhatású ködnek. §c[-]§r Ez az effekt ronthatja a teljesítményt. §e[*]§r Ez a funkció csak akkor működik, ha a Teljesítmény-beállítások menüben be van kapcsolva a Fejlett színkövetés.
+option.CAVE_SMOKE=Gomolygó barlangi köd
+option.CAVE_SMOKE.comment=Barlangban a fényforrások körüli színes köd gomolyog. §c[-]§r Ez az effekt ronthatja a teljesítményt. §e[*]§r Ez a funkció csak akkor működik, ha a Teljesítmény-beállítások menüben be van kapcsolva a Fejlett színkövetés.
 
 option.WAVING_SUGAR_CANE=Hullámzó cukornád
 

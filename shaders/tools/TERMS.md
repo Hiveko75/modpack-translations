@@ -85,7 +85,7 @@ Saturation → telítettség · Desaturation → színhalványítás (Hiveko, 29
 - Dimensions: Overworld → Felszíni világ, The End → Az End, End → End. The Nether as a place → Alvilág (az
   Alvilágban, Alvilág fényereje, Alvilág peremköde); its weather and fog → alvilági (Nether Storm → Alvilági
   vihar, alvilági füst / pára / köd; its description says "füstszerű, térhatású pára", as the Atmosphere pack's
-  Alvilági pára looks almost the same, Hiveko, 13 Dec; Light Shaft Smoke → Párás fénynyalábok, Cave Smoke → Barlangi füst); things named after it keep Nether (Nether-portál, Nether-fák, netherit;
+  Alvilági pára looks almost the same, Hiveko, 13 Dec; Light Shaft Smoke → Párás fénynyalábok, Cave Smoke → Gomolygó barlangi köd); things named after it keep Nether (Nether-portál, Nether-fák, netherit;
   Hiveko, 28 Nov, the film says Alvilág too). Feature names as in our resource pack (End
   Rod → End-rúd, End Crystal → Endkristály, End Portal → Endportál as in our resource pack). Blocks, items, mobs, effects, biomes: vanilla Java Hungarian (grep
   vanilla_terms.json), e.g. Glow Lichen → Fénylő zuzmó, Froglight → Békafény, Spyglass → Távcső, Night Vision →

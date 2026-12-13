@@ -397,8 +397,8 @@ value.LIGHTSHAFT_BEHAVIOUR.1=Jelenetfüggő §a[+]
 value.LIGHTSHAFT_BEHAVIOUR.2=Hagyományos
 value.LIGHTSHAFT_BEHAVIOUR.3=Extrém §c[-]
 
-option.LIGHTSHAFT_SMOKE=§eKödös fénynyalábok§r
-option.LIGHTSHAFT_SMOKE.comment=A fénynyalábokban köd gomolyog. §c[-]§r Ez az effekt súlyosan ronthatja a teljesítményt.
+option.LIGHTSHAFT_SMOKE=§ePárás fénynyalábok§r
+option.LIGHTSHAFT_SMOKE.comment=A fénynyalábokban pára gomolyog. §c[-]§r Ez az effekt súlyosan ronthatja a teljesítményt.
 
 option.SPECIAL_PALE_GARDEN_LIGHTSHAFTS=Fakó liget fénynyalábjai
 option.SPECIAL_PALE_GARDEN_LIGHTSHAFTS.comment=Különösen látványossá teszi a fénynyalábokat a "Fakó liget" biomban.
@@ -454,7 +454,7 @@ option.CLOUD_ALT2=2. felhőréteg magassága
 option.CLOUD_ALT2.comment=Azt a világmagasságot határozza meg, ahol a második réteg felhői megjelennek. §e[*]§r Ez a beállítás csak akkor működik, ha a "Dupla Reimagined felhők" be van kapcsolva a "Reimagined" felhőstílus mellett.
 
 option.NETHER_STORM=§eAlvilági vihar§r
-option.NETHER_STORM.comment=Az Alvilágban gomolygó füst kavarog. §c[-]§r Ez az effekt ronthatja a teljesítményt.
+option.NETHER_STORM.comment=Az Alvilágban füstszerű, térhatású pára gomolyog. §c[-]§r Ez az effekt ronthatja a teljesítményt.
 
 option.NETHER_STORM_I=Alvilági vihar láthatósága
 option.NETHER_STORM_I.comment=Az alvilági vihar láthatóságát állítja.
@@ -2677,8 +2677,8 @@ option.PIXELATED_WATER_REFLECTIONS.comment=Pixelessé teszi a vízen tükröződ
 option.COMP_WATER_TWEAKS=Complementary módosításai
 option.COMP_WATER_TWEAKS.comment=A Complementary saját színmódosításai a vízen.
 
-option.CAVE_SMOKE=Gomolygó barlangi köd
-option.CAVE_SMOKE.comment=Barlangban a fényforrások körüli színes köd gomolyog. §c[-]§r Ez az effekt ronthatja a teljesítményt. §e[*]§r Ez a funkció csak akkor működik, ha a Teljesítmény-beállítások menüben be van kapcsolva a Fejlett színkövetés.
+option.CAVE_SMOKE=Barlangi füst
+option.CAVE_SMOKE.comment=Barlangban füstös hatást ad a fényforrások körüli térhatású ködnek. §c[-]§r Ez az effekt ronthatja a teljesítményt. §e[*]§r Ez a funkció csak akkor működik, ha a Teljesítmény-beállítások menüben be van kapcsolva a Fejlett színkövetés.
 
 option.WAVING_SUGAR_CANE=Hullámzó cukornád
 

@@ -50,7 +50,6 @@
   "gnetum.config.element.player_list": "Játékoslista",
   "gnetum.config.element.subtitles": "Feliratok",
   "gnetum.config.element.creativecore.gui": "Felület",
-  "gnetum.config.element.twemoji.emoji_rain": "Emojieső",
   "gnetum.config.element.debug_overlay": "Debugfelület (F3)",
   "gnetum.config.element.air_bar.tooltip": "A víz alatt fogyó buborékok.",
   "gnetum.config.element.info_bar.tooltip": "Az eszköztár feletti csík: a tapasztalatcsík, a lokátorcsík vagy lovaglás közben az ugráscsík.",

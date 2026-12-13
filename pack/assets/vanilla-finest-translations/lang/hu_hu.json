@@ -992,6 +992,8 @@
   "vanilla-finest-translations.esm.sound.ambientsounds.wind.light-wind": "Szél, enyhe",
   "vanilla-finest-translations.esm.sound.ambientsounds.wind.mesa": "Szél, badland",
   "vanilla-finest-translations.esm.sound.ambientsounds.wind.wind-in-leaves": "Szél a lombok között",
+  "vanilla-finest-translations.esm.sound.vf_atmosphere.sandstorm.soft_wind": "Homokvihar – gyenge szél",
+  "vanilla-finest-translations.esm.sound.vf_atmosphere.sandstorm.strong_wind": "Homokvihar – erős szél",
   "vanilla-finest-translations.axiom.tip_config": "Tipp: az Axiom beállításait a /axiomconfig paranccsal nyithatod meg",
   "vanilla-finest-translations.axiom.tip_context_menu": "Tipp: az Axiom helyi menüjét ennek nyomva tartásával nyithatod meg: [",
   "vanilla-finest-translations.axiom.tip_editor_ui": "Tipp: az Axiom szerkesztőfelületét ezzel nyithatod meg: [",

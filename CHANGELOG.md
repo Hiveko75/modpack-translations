@@ -34,6 +34,14 @@
   English fallbacks and the four built-in Hungarian packs (their formats go up to 110; 26.4 uses 104). The game
   classes the mod hooks are unchanged in 26.4. The mod-specific modules stay off until those mods have 26.4 builds in
   the listed versions.
+- **Extreme Sound Muffler, search (26.3, 26.4):** the search field also finds the names the lists show in the
+  game's language. ESM compares the search text only with what it keeps, the sound's id or the block's English
+  name, so a Hungarian word found nothing even though the rows showed Hungarian names. ESM's own comparison still comes
+  first, so ids and English names are still found. Accents may be left out ("szel" finds "szél"). Made for ESM
+  4.04 to 4.07, which have the same search code; with a version built differently the search stays as ESM made it.
+- **Extreme Sound Muffler, names:** the two wind sounds of the Vanilla Finest Atmosphere pack are listed as
+  "Homokvihar – gyenge szél" and "Homokvihar – erős szél" (they had the plain subtitle names). Vanilla Finest Fixes
+  adds them to ESM's All list.
 
 ## 1.0.0
 

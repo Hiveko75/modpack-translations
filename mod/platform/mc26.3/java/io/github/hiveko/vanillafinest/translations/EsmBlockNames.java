@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -26,6 +27,7 @@ import java.util.Set;
 public final class EsmBlockNames {
     private static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
     private static Map<String, String> englishToKey;
+    private static Map<String, String> lowerEnglishToKey;
 
     private EsmBlockNames() {
     }
@@ -35,6 +37,17 @@ public final class EsmBlockNames {
         if (text == null || text.isEmpty() || text.indexOf(':') >= 0) return text;
         String key = map().get(text);
         return key == null ? text : Language.getInstance().getOrDefault(key, text);
+    }
+
+    /**
+     * The block's name in the game's language when {@code lowerText} is a block's English name in lower case (as
+     * ESM's search compares it), else null. Used by {@link EsmSearch}.
+     */
+    public static String shownForLowerCase(String lowerText) {
+        if (lowerText == null || lowerText.isEmpty() || lowerText.indexOf(':') >= 0) return null;
+        map();
+        String key = lowerEnglishToKey.get(lowerText);
+        return key == null ? null : Language.getInstance().getOrDefault(key, lowerText);
     }
 
     private static synchronized Map<String, String> map() {
@@ -63,6 +76,9 @@ public final class EsmBlockNames {
         } catch (RuntimeException e) {
             LOGGER.warn("Extreme Sound Muffler: block names stay as saved ({})", e.toString());
         }
+        Map<String, String> lower = new HashMap<>();
+        for (Map.Entry<String, String> e : out.entrySet()) lower.putIfAbsent(e.getKey().toLowerCase(Locale.ROOT), e.getValue());
+        lowerEnglishToKey = lower;
         englishToKey = out;
         return out;
     }

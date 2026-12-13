@@ -10,6 +10,7 @@
     "gnetum.GnetumSodiumPageMixin",
     "editors.EditorLanguageMixin",
     "esm.EsmSliderMixin",
+    "esm.EsmSearchMixin",
     "datapacktexts.DisplayInfoMixin",
     "datapacktexts.SystemChatPacketMixin",
     "datapacktexts.ActionBarPacketMixin",

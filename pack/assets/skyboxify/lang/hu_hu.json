@@ -4,5 +4,9 @@
   "options.skyboxify.filteringMode": "Szűrési mód",
   "options.skyboxify.filteringMode.tooltip": "Azt állítja be, hogy milyen szűrési móddal jelenjen meg az égbolt.",
   "options.skyboxify.debug": "Hibakereső mód",
-  "options.skyboxify.debug.tooltip": "A hibakeresési naplózás és más hibakereső funkciók bekapcsolása."
+  "options.skyboxify.debug.tooltip": "A hibakeresési naplózás és más hibakereső funkciók bekapcsolása.",
+  "options.skyboxify.preloadTextures": "[Kísérleti] Textúrák előtöltése",
+  "options.skyboxify.preloadTextures.tooltip": "Az égbolt-rétegek textúráit már a csomag betöltésekor betölti, nem csak akkor, amikor először kellenek.\n\nFIGYELEM: Vulkannal ez jelenleg összeomlást okozhat!",
+  "options.skyboxify.renderOccluder": "Takarás az ég alsó felén",
+  "options.skyboxify.renderOccluder.tooltip": "Akkor is megjeleníti az ég alsó felét eltakaró sötét réteget, ha be van kapcsolva és használatban van egy égbolt-erőforráscsomag."
 }

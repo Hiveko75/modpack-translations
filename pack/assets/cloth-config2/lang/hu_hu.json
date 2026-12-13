@@ -35,5 +35,7 @@
   "option.cloth-config.setDefaultSmoothScroll": "Sima görgetés alapértelmezésként",
   "option.cloth-config.disableSmoothScroll": "Sima görgetés kikapcsolása",
   "text.cloth-config.testing.1": "Modfejlesztő vagy, és használnád ezt: %1$s? Kezdésnek nézd meg ezt: %2$s. Vagy akár %3$s.",
-  "text.cloth-config.testing.3": "rákattinthatsz ide, hogy minden különösebb ok nélkül megnyisd a Minecraft beállításfájlját"
+  "text.cloth-config.testing.3": "rákattinthatsz ide, hogy minden különösebb ok nélkül megnyisd a Minecraft beállításfájlját",
+  "text.cloth-config.search": "Keresés...",
+  "text.cloth-config.value": "Érték: %s"
 }

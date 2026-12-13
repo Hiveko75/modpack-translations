@@ -34,6 +34,10 @@
   English fallbacks and the four built-in Hungarian packs (their formats go up to 110; 26.4 uses 104). The game
   classes the mod hooks are unchanged in 26.4. The mod-specific modules stay off until those mods have 26.4 builds in
   the listed versions.
+- **26.3 pack update of 13 Dec:** Hungarian for the new texts of Skyboxify 3.6 (texture preloading, the sky
+  occluder; its other new texts come with Skyboxify's own Hungarian file), Cloth Config 26.3.172 (search field, value)
+  and ViaFabricPlus 5.1.5 (the "Deep Freeze" version name stays English, like the other update names). The
+  hard-coded texts of Skyboxify's sky list are the same in 3.6.
 - **Extreme Sound Muffler, search (26.3, 26.4):** the search field also finds the names the lists show in the
   game's language. ESM compares the search text only with what it keeps, the sound's id or the block's English
   name, so a Hungarian word found nothing even though the rows showed Hungarian names. ESM's own comparison still comes

@@ -1354,6 +1354,7 @@
         "gg.essential.gui.modal.sps.DisconnectAllPlayersModal",
         "gg.essential.gui.modal.sps.FirewallBlockingModal",
         "gg.essential.gui.modal.sps.SelectPlayersModal",
+        "gg.essential.gui.modal.sps.WorldHostingModal",
         "gg.essential.gui.modal.sps.WorldHostingModal$Tab",
         "gg.essential.gui.modal.sps.WorldHostingModal$startLocalHosting$2",
         "gg.essential.gui.modals.AddAccountModal",
@@ -1463,14 +1464,14 @@
         "gg.essential.network.connectionmanager.relationship.RelationshipManager",
         "gg.essential.network.connectionmanager.skins.SkinsManagerImpl",
         "gg.essential.network.connectionmanager.skins.SkinsManagerImpl$deleteSkin$1",
-        "gg.essential.sps.IntegratedServerManager$Difficulty",
-        "gg.essential.sps.IntegratedServerManager$GameMode",
         "gg.essential.sps.McSharedResourcePacksManager",
-        "gg.essential.sps.WorldDifficulty",
-        "gg.essential.sps.WorldGameMode",
         "gg.essential.util.AutoUpdate",
         "gg.essential.util.MinecraftUtils$HangOnModal",
         "gg.essential.util.OpenLinkInBrowserKt"
+      ],
+      "calls": [
+        "gg/essential/sps/WorldGameMode.name",
+        "gg/essential/sps/WorldDifficulty.name"
       ],
       "texts": {
         "You cannot invite yourself.": "you_cannot_invite_yourself",

@@ -34,6 +34,14 @@
   English fallbacks and the four built-in Hungarian packs (their formats go up to 110; 26.4 uses 104). The game
   classes the mod hooks are unchanged in 26.4. The mod-specific modules stay off until those mods have 26.4 builds in
   the listed versions.
+- **Crash fix, Essential (26.3):** opening a single-player world crashed with "WorldGameMode does not contain element
+  with name 'Survival'". The hard-coded texts module had translated the names of four Essential enums (game mode
+  and difficulty of a hosted world), and Essential saves and reads those names in the world's
+  `essential-world-settings.json`. These classes are no longer changed; the game mode and difficulty names in
+  Essential's world hosting window are translated where the window shows them. The module now never changes the
+  name of an enum constant (it logs a line instead), which also leaves the names of Essential's cosmetic tiers,
+  wardrobe sorting and cosmetics visibility source as Essential wrote them; the shown names that have their own
+  texts (wardrobe sorting, hosting tabs) are still translated.
 - **26.3 pack update of 13 Dec:** Hungarian for the new texts of Skyboxify 3.6 (texture preloading, the sky
   occluder; its other new texts come with Skyboxify's own Hungarian file), Cloth Config 26.3.172 (search field, value)
   and ViaFabricPlus 5.1.5 (the "Deep Freeze" version name stays English, like the other update names). The

@@ -13,6 +13,7 @@ import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TypeInsnNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -165,6 +166,12 @@ public final class TextPatcher {
                     if (insn instanceof LdcInsnNode ldc && ldc.cst instanceof String text) {
                         String key = g.texts().get(text);
                         if (key == null) continue;
+                        if (isEnumConstantName(node, m, ldc)) {
+                            // the name of an enum constant ("Survival"): mods save and read it (Essential's world
+                            // settings), so it must stay as it is; a shown name is translated where it is shown
+                            LOG.warn("Hard-coded texts: left enum constant name \"{}\" in {} unchanged", text, node.name);
+                            continue;
+                        }
                         InsnList add = new InsnList();
                         add.add(new LdcInsnNode(key));
                         add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "tr", "(" + STRING + STRING + ")" + STRING, false));
@@ -216,6 +223,31 @@ public final class TextPatcher {
             }
         }
         return count;
+    }
+
+    /**
+     * True for the name of an enum constant: in an enum's static initialiser, the text right after
+     * {@code new <the enum>; dup} and right before the constant's number, the first two arguments of the enum
+     * constructor. A shown name passed further on in the same call is not matched.
+     */
+    private static boolean isEnumConstantName(ClassNode node, MethodNode m, LdcInsnNode ldc) {
+        if ((node.access & Opcodes.ACC_ENUM) == 0 || !m.name.equals("<clinit>")) return false;
+        AbstractInsnNode next = real(ldc.getNext(), true);
+        AbstractInsnNode dup = real(ldc.getPrevious(), false);
+        AbstractInsnNode created = dup == null ? null : real(dup.getPrevious(), false);
+        if (next == null || dup == null || dup.getOpcode() != Opcodes.DUP
+                || !(created instanceof TypeInsnNode t) || t.getOpcode() != Opcodes.NEW || !t.desc.equals(node.name)) {
+            return false;
+        }
+        int op = next.getOpcode();
+        return (op >= Opcodes.ICONST_0 && op <= Opcodes.ICONST_5) || op == Opcodes.BIPUSH || op == Opcodes.SIPUSH
+                || (next instanceof LdcInsnNode n && n.cst instanceof Integer);
+    }
+
+    /** The nearest real instruction from here on (or back), skipping labels, line numbers and frames. */
+    private static AbstractInsnNode real(AbstractInsnNode insn, boolean forward) {
+        while (insn != null && insn.getOpcode() < 0) insn = forward ? insn.getNext() : insn.getPrevious();
+        return insn;
     }
 
     /** A Java string concatenation whose recipe has no constant parts (only text and \u0001 values). */

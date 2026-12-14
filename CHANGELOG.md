@@ -7,6 +7,8 @@
   local settings), MiniHUD 0.42.0 (salmon size in the bucket tooltip), Simple Datapacks 2.10 (two new options), Cool
   Rain 1.4.0 (colour picker), Atmospherics 2.6.9 for 26.4 (haze style), Inventory Item Groups 1.5.4 (Dirt, Ice) and
   Litematica 0.30.0 (Modrinth sandbox warning). ResourcefulConfig's ten other new keys are only symbols or `%s`.
+- **Gnetum 4.7.0** (14 Dec): Hungarian for its new option "Auto-Disable If Slower" and its tooltip
+  ("Kikapcsolás, ha lassít").
 - **Emoji Type instead of Twemoji:** the packs replaced Twemoji and BaguetteLib with Emoji Type, so their Hungarian
   is gone (Twemoji's texts, its Mod Menu description and Gnetum's "Emojieső" element, BaguetteLib's description) and
   Emoji Type's emoji pack screens (35 texts) and Mod Menu description are in Hungarian.

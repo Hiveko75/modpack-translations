@@ -1,6 +1,8 @@
 {
   "gnetum.config.enabled": "Bekapcsolva",
   "gnetum.config.enabled.tooltip": "Be legyen-e kapcsolva a Gnetum, amely a HUD frissítését több képkockára osztja el a jobb teljesítményért.",
+  "gnetum.config.autoDisable": "Kikapcsolás, ha lassít",
+  "gnetum.config.autoDisable.tooltip": "Méri, mennyi idő a HUD kirajzolása a CPU-n és a GPU-n, és kikapcsolja a Gnetumot, amíg a gyorsítótárazás többe kerül, mint amennyit megspórol. Ha a HUD kirajzolása megnehezül, a Gnetum újra bekapcsol.",
   "gnetum.config.showFps": "HUD FPS az F3-ban",
   "gnetum.config.showFps.tooltip": "Egy sort ad az F3 képernyőhöz, amely a HUD FPS-ét mutatja.",
   "gnetum.config.downscale": "HUD-képpuffer kicsinyítése",

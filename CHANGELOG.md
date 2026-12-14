@@ -12,6 +12,8 @@
   Emoji Type's emoji pack screens (35 texts) and Mod Menu description are in Hungarian.
 - **A Minor Convenience left the packs** (14 Dec; its creative flight is in Vanilla Finest Helper now), so its
   Hungarian settings texts and Mod Menu description are gone.
+- **Disable Hotbar Wrap and Yeetus Experimentus left the packs** (14 Dec; Vanilla Finest Helper does the same), so
+  their Mod Menu descriptions are gone.
 
 ## 1.0.1
 

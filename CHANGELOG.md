@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - **26.4 pack (13 Dec):** Hungarian for the 31 texts that the 26.4 versions of eight mods have and the 26.3 versions
   don't: ResourcefulConfig 7.0.0 (Select, None, Remove, Search, opening a link), Forge Config API Port (synced and

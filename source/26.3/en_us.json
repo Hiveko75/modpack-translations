@@ -1,15 +1,4 @@
 {
- "a-minor-convenience": {
-  "a-minor-convenience.text.optionsTitle": "A Minor Convenience - Options",
-  "a-minor-convenience.option.swapFlowers": "Swap flowers",
-  "a-minor-convenience.tooltip.swapFlowers": "Use (right-click) a flower pot while holding a flower to swap its content for the held flower.\n\nDefault: ON",
-  "a-minor-convenience.option.cyclePaintings": "Cycle paintings",
-  "a-minor-convenience.tooltip.cyclePaintings": "Use (right-click) a painting while holding a painting to cycle to the next variant of the same size. Holding sneak will cycle to the previous one.\n\nDefault: ON",
-  "a-minor-convenience.option.seamlessCreativeFlight": "Seamless creative flight",
-  "a-minor-convenience.tooltip.seamlessCreativeFlight": "Touching the ground in Creative mode doesn't cancel flying, same as in Bedrock Edition.\n\nDefault: OFF",
-  "a-minor-convenience.option.enchantmentNames": "Enchantment names",
-  "a-minor-convenience.tooltip.enchantmentNames": "Enchanted books with a single enchantment show the name of their enchantment instead of the item name.\n\nDefault: OFF"
- },
  "accurateblockplacement": {
   "key.category.accurateblockplacement.category": "Accurate Block Placement",
   "net.clayborn.accurateblockplacement.togglevanillaplacement": "Toggle Placement Mode",
@@ -13172,7 +13161,6 @@
   "option.modmenu.update_checker.true": "Enabled",
   "option.modmenu.update_checker.false": "Disabled",
   "option.modmenu.button_update_badge": "Update Indicator",
-  "modmenu.descriptionTranslation.a-minor-convenience": "A collection of a few convenience features.",
   "modmenu.descriptionTranslation.accurateblockplacement": "Build at super speed with your bare hands!",
   "modmenu.descriptionTranslation.ambientsounds": "Expands minecraft's ambient sounds.",
   "modmenu.descriptionTranslation.armorstands": "Place, pose, and dress armor stands with an easy-to-use UI.\nBuilt with Allay v0.1.0.",

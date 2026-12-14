@@ -10,6 +10,8 @@
 - **Emoji Type instead of Twemoji:** the packs replaced Twemoji and BaguetteLib with Emoji Type, so their Hungarian
   is gone (Twemoji's texts, its Mod Menu description and Gnetum's "Emojieső" element, BaguetteLib's description) and
   Emoji Type's emoji pack screens (35 texts) and Mod Menu description are in Hungarian.
+- **A Minor Convenience left the packs** (14 Dec; its creative flight is in Vanilla Finest Helper now), so its
+  Hungarian settings texts and Mod Menu description are gone.
 
 ## 1.0.1
 

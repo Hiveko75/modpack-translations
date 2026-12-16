@@ -162,6 +162,8 @@
         "The grouping feature only affects hotbar scrolling.\nThis feature only affects scrolling from the trackpad (and other high precision devices).\nDefault: 20.0\n0.0: Disable custom trackpad scroll processing.\nOther: group scrolls together to make scrolling speed much more reasonable on hotbar, scroll amount is divided by the value chosen here.": "trackpad_sensitivity.tip",
         "Momentum Scrolling": "momentum_scrolling",
         "Only affects hotbar scrolling.\nA momentum scroll is when macOS keeps scrolling after you release the wheel.\nDefault: OFF\nOFF: ignore 'momentum scroll' events.\nON: process 'momentum scroll' events.": "momentum_scrolling.tip",
+        "Group Discrete Scrolls": "group_discrete_scrolls",
+        "Groups discrete scroll events together in 100ms increments to make scrolling speed more reasonable on devices where multiple scroll events can occur in quick succession.\nDefault: OFF": "group_discrete_scrolls.tip",
         "Interface Smooth Scroll": "smooth_scroll",
         "Affects all scrolling from legacy input devices (except for the hotbar).\nmacOS sometimes adjusts how much a single scroll does to make it feel 'smoother', but this can cause scroll amounts to feel random sometimes.\nDefault: OFF\nOFF: Modify smooth scrolling events to all be the same scroll amount.\nON: Keep smooth scrolling events as-is.": "smooth_scroll.tip",
         "Disable Ctrl+Click Fix": "disable_ctrl_click_fix",

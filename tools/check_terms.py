@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Checks that the language files of our mods use the game's own words (tools/terms.json).
+
+usage: python3 -I tools/check_terms.py --game <folder with the game's <lang>.json files> <file or folder> ...
+       python3 -I tools/check_terms.py --version 26.3 <file or folder> ...   (downloads the game's files from Mojang)
+
+Each given file is a language file named <lang>.json (for example assets/keycaps/lang/de_de.json); a folder is
+searched for them. The English text comes from en_us.json in the same folder. For every text whose English uses a
+concept of terms.json, the translation must contain the game's word for it in that language (or an accepted extra
+form); the match allows word endings, so Polish, Czech, Russian and the like pass with any case ending.
+
+ERROR: a banned form (a known wrong word). WARNING: the game's word was not found. Exit code 1 when there is an
+ERROR, so a build can stop on it. Hungarian also follows tools/STYLE.md.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CJK = ("zh_cn", "zh_tw", "ja_jp", "ko_kr")
+LANG_FILE = re.compile(r"^[a-z]{2,3}_[a-z]{2,3}\.json$")
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def texts(obj, prefix=""):
+    """All strings of a language file with their keys; nested files (Helper's setup texts) use dotted keys."""
+    if isinstance(obj, str):
+        yield prefix, obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if k.startswith("_"):
+                continue
+            yield from texts(v, f"{prefix}.{k}" if prefix else k)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from texts(v, f"{prefix}[{i}]")
+
+
+def download_game(version, langs, cache):
+    os.makedirs(cache, exist_ok=True)
+    manifest = json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
+    url = next(v["url"] for v in manifest["versions"] if v["id"] == version)
+    meta = json.load(urllib.request.urlopen(url))
+    index = json.load(urllib.request.urlopen(meta["assetIndex"]["url"]))["objects"]
+    client = meta["downloads"]["client"]["url"]
+    out = {}
+    for lang in langs:
+        path = os.path.join(cache, f"{version}-{lang}.json")
+        if not os.path.exists(path):
+            if lang == "en_us":
+                import io
+                import zipfile
+                data = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(client).read())).read(
+                    "assets/minecraft/lang/en_us.json")
+            else:
+                h = index[f"minecraft/lang/{lang}.json"]["hash"]
+                data = urllib.request.urlopen(f"https://resources.download.minecraft.net/{h[:2]}/{h}").read()
+            with open(path, "wb") as f:
+                f.write(data)
+        out[lang] = load_json(path)
+    return out
+
+
+def word_stems(term, lang):
+    term = term.lower()
+    if lang in CJK:
+        return [term]
+    words = [w for w in re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", term) if len(w) >= 3]
+    return [w[:max(3, round(len(w) * 0.6))] for w in words] or [term]
+
+
+def contains(text, term, lang):
+    text = text.lower()
+    return all(s in text for s in word_stems(term, lang))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game")
+    ap.add_argument("--version")
+    ap.add_argument("--terms", default=os.path.join(HERE, "terms.json"))
+    ap.add_argument("paths", nargs="+")
+    args = ap.parse_args()
+    terms = load_json(args.terms)
+    ignore = [re.compile(p) for p in terms.get("ignore_keys", [])]
+
+    files = []
+    for p in args.paths:
+        if os.path.isdir(p):
+            for root, _, names in os.walk(p):
+                files += [os.path.join(root, n) for n in names if LANG_FILE.match(n) and n != "en_us.json"]
+        elif LANG_FILE.match(os.path.basename(p)) and not p.endswith("en_us.json"):
+            files.append(p)
+    langs = sorted({os.path.basename(f)[:-5] for f in files} | {"en_us"})
+    if args.game:
+        game = {l: load_json(os.path.join(args.game, f"{l}.json")) for l in langs
+                if os.path.exists(os.path.join(args.game, f"{l}.json"))}
+    elif args.version:
+        game = download_game(args.version, langs, os.path.join(os.path.expanduser("~"), ".cache", "check_terms"))
+    else:
+        sys.exit("check_terms.py: give --game <folder> or --version <Minecraft version>")
+    # Hungarian: our resource pack changes some of the game's words (tools/STYLE.md), so its texts count as the game's.
+    pack_hu = os.path.join(HERE, "..", "pack", "assets", "minecraft", "lang", "hu_hu.json")
+    if "hu_hu" in game and os.path.exists(pack_hu):
+        game["hu_hu"] = {**game["hu_hu"], **load_json(pack_hu)}
+
+    errors = warnings = 0
+    for path in sorted(files):
+        lang = os.path.basename(path)[:-5]
+        english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
+        for key, text in texts(load_json(path)):
+            if any(p.search(key) for p in ignore) or key not in english:
+                continue
+            allowed = terms.get("allow_keys", {}).get(key, [])
+            for name, c in terms["concepts"].items():
+                if not re.search(c["en"], english[key], 0 if c.get("case") else re.I):
+                    continue
+                for bad in c.get("banned", {}).get(lang, []):
+                    if bad.lower() in text.lower():
+                        errors += 1
+                        print(f"ERROR   {path}: {key}: '{bad}' for {name}: {text}")
+                forms = [game[lang][k] for k in c["game"] if lang in game and k in game[lang]]
+                forms += [f for k, v in c.get("extra", {}).items() if k == lang for f in v]
+                if forms and lang not in allowed and not any(contains(text, f, lang) for f in forms):
+                    warnings += 1
+                    print(f"WARNING {path}: {key}: {name} should be {' / '.join(dict.fromkeys(forms))}: {text}")
+    print(f"{len(files)} files, {errors} error(s), {warnings} warning(s)")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

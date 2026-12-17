@@ -1,0 +1,293 @@
+{
+  "_about": "Game words for every language of our mods, used by tools/check_terms.py. For each concept: 'en' is the English pattern (regular expression, case-insensitive) that marks a text as using the concept; 'game' lists the game's own language keys whose translation is the word to use in each language; 'extra' adds accepted forms per language where the game itself uses more than one word or none (with the reason); 'banned' lists forms that must not be used. Hungarian follows tools/STYLE.md.",
+  "ignore_keys": [
+    "^keycaps\\.short\\.",
+    "^keycaps\\.mouse\\.",
+    "^keycaps\\.key\\."
+  ],
+  "concepts": {
+    "hotbar": {
+      "en": "\\bhot ?bars?\\b",
+      "game": [
+        "options.attack.hotbar"
+      ],
+      "extra": {
+        "hu_hu": [
+          "eszköztár"
+        ],
+        "de_de": [
+          "Schnellzugriffsleiste"
+        ],
+        "pl_pl": [
+          "pasek szybkiego wyboru"
+        ],
+        "uk_ua": [
+          "панель швидкого доступу"
+        ],
+        "tr_tr": [
+          "araç çubuğu"
+        ],
+        "es_es": [
+          "barra de objetos"
+        ],
+        "fr_fr": [
+          "barre d'action"
+        ],
+        "it_it": [
+          "barra rapida"
+        ],
+        "pt_br": [
+          "barra rápida"
+        ],
+        "nl_nl": [
+          "werkbalk"
+        ],
+        "cs_cz": [
+          "lišt"
+        ],
+        "ru_ru": [
+          "панел быстрого доступа"
+        ],
+        "ko_kr": [
+          "단축 바"
+        ],
+        "ja_jp": [
+          "ホットバー"
+        ],
+        "zh_cn": [
+          "快捷栏"
+        ],
+        "zh_tw": [
+          "快捷欄"
+        ]
+      },
+      "banned": {
+        "hu_hu": [
+          "gyorssáv",
+          "gyorselérési sáv",
+          "gyorstár"
+        ],
+        "es_es": [
+          "barra rápida",
+          "barra de acceso rápido"
+        ],
+        "nl_nl": [
+          "snelbalk"
+        ],
+        "pt_br": [
+          "barra de atalhos"
+        ],
+        "ko_kr": [
+          "핫바"
+        ],
+        "tr_tr": [
+          "hızlı erişim çubuğu"
+        ],
+        "cs_cz": [
+          "rychlá lišta",
+          "rychlé lišty",
+          "rychlou lištu",
+          "rychlé liště"
+        ]
+      }
+    },
+    "inventory": {
+      "en": "\\binventor(y|ies)\\b",
+      "game": [
+        "container.inventory"
+      ],
+      "extra": {
+        "hu_hu": [
+          "felszerelés",
+          "felszereléstár"
+        ]
+      },
+      "banned": {
+        "ko_kr": [
+          "인벤토리"
+        ]
+      }
+    },
+    "elytra": {
+      "en": "\\belytras?\\b",
+      "game": [
+        "item.minecraft.elytra"
+      ],
+      "extra": {
+        "hu_hu": [
+          "kitinszárny"
+        ]
+      }
+    },
+    "bundle": {
+      "en": "\\bbundles?\\b",
+      "game": [
+        "item.minecraft.bundle"
+      ]
+    },
+    "creative": {
+      "en": "\\bcreative\\b",
+      "game": [
+        "gameMode.creative",
+        "selectWorld.gameMode.creative"
+      ],
+      "extra": {
+        "de_de": [
+          "Kreativ"
+        ],
+        "es_es": [
+          "creativ"
+        ],
+        "fr_fr": [
+          "créati"
+        ],
+        "it_it": [
+          "creativ"
+        ],
+        "ja_jp": [
+          "クリエイティブ"
+        ],
+        "ko_kr": [
+          "크리에이티브"
+        ],
+        "pl_pl": [
+          "kreatyw"
+        ],
+        "pt_br": [
+          "criativ"
+        ],
+        "ru_ru": [
+          "творческ"
+        ],
+        "uk_ua": [
+          "творч"
+        ],
+        "zh_cn": [
+          "创造"
+        ],
+        "zh_tw": [
+          "創造"
+        ],
+        "cs_cz": [
+          "tvořiv"
+        ],
+        "nl_nl": [
+          "creatie"
+        ],
+        "tr_tr": [
+          "yaratıcı"
+        ],
+        "hu_hu": [
+          "kreatív"
+        ]
+      }
+    },
+    "spectator": {
+      "en": "\\bspectators?\\b",
+      "game": [
+        "gameMode.spectator",
+        "selectWorld.gameMode.spectator"
+      ]
+    },
+    "statistics": {
+      "en": "\\bstatistics\\b|\\bstats\\b",
+      "game": [
+        "gui.stats"
+      ],
+      "extra": {
+        "zh_cn": [
+          "统计"
+        ],
+        "zh_tw": [
+          "統計"
+        ]
+      }
+    },
+    "controls": {
+      "en": "\\bControls\\b",
+      "game": [
+        "controls.title"
+      ],
+      "case": true
+    },
+    "sneak": {
+      "en": "\\bsneak(ing)?\\b",
+      "game": [
+        "key.sneak"
+      ]
+    },
+    "sprint": {
+      "en": "\\bsprint(ing)?\\b",
+      "game": [
+        "key.sprint"
+      ]
+    },
+    "crafting": {
+      "en": "\\bcrafting\\b",
+      "game": [
+        "container.crafting"
+      ]
+    },
+    "locator bar": {
+      "en": "\\blocator bar\\b",
+      "game": [
+        "dataPack.locator_bar.name"
+      ]
+    },
+    "advancements": {
+      "en": "\\badvancements?\\b",
+      "game": [
+        "gui.advancements"
+      ]
+    },
+    "pick block": {
+      "en": "\\bpick block\\b",
+      "game": [
+        "key.pickItem"
+      ],
+      "extra": {
+        "ja_jp": [
+          "ブロックを選択"
+        ]
+      }
+    }
+  },
+  "_dropped": {
+    "key binds": "the mods say 'key' or 'key binding' for one binding; the game's word is the name of a screen",
+    "graphics": "the game's word is the name of one option (Graphics mode), not the general word",
+    "particles": "the game's word is the name of one option",
+    "name tag": "the mods mean the name shown above a player or mob, not the item"
+  },
+  "allow_keys": {
+    "_why": "short labels (option names, key legends) that keep a short form of the word because of the width",
+    "convenience-tweaks.option.no_hotbar_wrap": [
+      "de_de",
+      "es_es",
+      "pl_pl",
+      "ru_ru",
+      "tr_tr",
+      "uk_ua",
+      "cs_cz"
+    ],
+    "convenience-tweaks.option.key_overlay": [
+      "de_de",
+      "es_es",
+      "pl_pl",
+      "tr_tr",
+      "ru_ru",
+      "uk_ua"
+    ],
+    "convenience-tweaks.option.stats_search": [
+      "fr_fr"
+    ],
+    "keycaps.fixed.hotbar_scroll": [
+      "es_es",
+      "fr_fr",
+      "it_it",
+      "ru_ru",
+      "uk_ua",
+      "pt_br",
+      "pl_pl"
+    ]
+  }
+}

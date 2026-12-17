@@ -29,7 +29,7 @@
   "enhancedtooltips.config.group.background": "Háttér",
   "enhancedtooltips.config.backgroundMode": "Háttér módja",
   "enhancedtooltips.config.backgroundMode.desc": "Meghatározza, mi adja a leírások hátterét.",
-  "enhancedtooltips.config.backgroundColor": "Háttérszín",
+  "enhancedtooltips.config.backgroundColor": "Háttér színe",
   "enhancedtooltips.config.backgroundColor.desc": "A leírás háttérszíne.",
   "enhancedtooltips.config.hungerTooltip": "Éhség a leírásban",
   "enhancedtooltips.config.hungerTooltip.desc": "Megjeleníti a tárgy leírásában, hogy legfeljebb mennyi éhséget tölt vissza.",

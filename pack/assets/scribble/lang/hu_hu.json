@@ -17,7 +17,7 @@
   "text.scribble.action.insert_new_page": "Új oldal beszúrása\nez elé",
   "text.scribble.action.insert_new_page_here": "Új oldal beszúrása ide",
   "text.scribble.action.undo": "Visszavonás",
-  "text.scribble.action.redo": "Mégis",
+  "text.scribble.action.redo": "Ismét",
   "text.scribble.action.save_book_to_file": "Könyv mentése fájlba...",
   "text.scribble.action.load_book_from_file": "Könyv betöltése fájlból...",
   "text.scribble.action.settings": "Kattints a beállítások megnyitásához...",

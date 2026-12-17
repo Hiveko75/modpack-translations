@@ -30,7 +30,7 @@
   "rconfig.ui.constant.mod_configs.description": "Válaszd ki a megnyitandó konfigurációt.",
   "rconfig.color.preset.defaults": "Alap",
   "rconfig.color.preset.recents": "Legutóbbiak",
-  "rconfig.color.preset.mc_colors": "Szövegszínek",
+  "rconfig.color.preset.mc_colors": "Szöveg színei",
   "rconfig.ui.constant.select": "Kiválasztás",
   "rconfig.ui.constant.none": "Nincs",
   "rconfig.ui.constant.remove": "Eltávolítás",

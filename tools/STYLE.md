@@ -70,6 +70,7 @@ Where a word is not listed, rule 2 applies. Decisions are dated where it helps t
 | Tooltip | leírás (of an item: tárgyleírás) |
 | Key binding | billentyű, gyorsbillentyű |
 | Toggle X (a key binding) | "X ki-/bekapcsolása" |
+| Redo / Undo | Ismét / Visszavonás (17 Dec) |
 | Improved X | Jobb X (Jobb üveg, Jobb tükröződések); "javítás" only for a real fix |
 | Chat | "Chat" on buttons and short labels (Chat megnyitása), "csevegés" in sentences, as the game |
 | Debug overlay | debugfelület; Debug (a mode) → Hibakeresés, Hibakereső mód |
@@ -125,6 +126,7 @@ Where a word is not listed, rule 2 applies. Decisions are dated where it helps t
 | Colour / Brightness / Contrast / Saturation | szín / fényerő / kontraszt / telítettség |
 | Red / Green / Blue (a colour channel) | vörös / zöld / kék ("Felhők – vörös", "Barlangi köd – vörös") |
 | Coverage | borítottság (clouds); kiterjedés (puddles, nebula) |
+| Background colour / Text colour | Háttér színe / Szöveg színe, two words (17 Dec) |
 | Influence | hatás |
 | Pixel | pixel (never képpont) |
 | Only at night | Csak éjszaka |
@@ -232,9 +234,6 @@ Settings). They are also sent to the shaders' developers, so they must be right 
 - Values that aren't text (hex colours, numbers, ids) are returned unchanged. Touch nothing outside the batch folder.
 
 ## Open questions (Hiveko)
-- Redo: "Ismét" (Armor Stands, 3 texts) or "Mégis" (Scribble, Pickup Notifications).
-- Background colour and text colour: one word (Háttérszín, Szövegszín: Axiom, Enhanced Tooltips, Traveler's Titles,
-  Resourceful Config) or two (Háttér színe, Szöveg színe: Effect Timer Plus, Xaero's Minimap, our key overlay).
 - Nine Euphoria Patches menus share their name with their switch but have no "beállításai" (Ender-sugarak,
   End-villanások, End csillagai, Fekete lyuk, End csillagköde, Sebességvonalak, Fekete sávok, Lencse becsillanása,
   Lökéshullám); left as they are.

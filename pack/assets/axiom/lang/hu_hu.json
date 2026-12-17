@@ -224,7 +224,7 @@
   "axiom.create_display_entity.select_atlas": "Atlasz kiválasztása",
   "axiom.create_display_entity.search_sprites": "Sprite-ok keresése",
   "axiom.create_display_entity.dye_color": "Festékszín",
-  "axiom.create_display_entity.background_color": "Háttérszín",
+  "axiom.create_display_entity.background_color": "Háttér színe",
   "axiom.create_display_entity.default_background": "Alapértelmezett háttér",
   "axiom.create_display_entity.line_width": "Sorszélesség",
   "axiom.create_display_entity.alignment": "Igazítás",

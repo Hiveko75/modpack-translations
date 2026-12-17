@@ -105,6 +105,7 @@ Where a word is not listed, rule 2 applies. Decisions are dated where it helps t
 | End Rod / End Crystal / End Portal | End-rúd / Endkristály / Endportál |
 | Pale Garden | Fakó liget |
 | Elytra | kitinszárny |
+| Status effect | állapothatás (Bedrock's word; Java says only "hatás"). The swirl of effect particles around a player: "az állapothatások örvénye" (Hiveko, 17 Dec 2026, for Convenience Tweaks; "részecskék" avoided where the thing can be named by what it looks like) |
 | Armor / Armor Toughness | páncél (also the attribute) / páncélkeménység |
 | Waypoint (Xaero) | útpont; the game's own locator-bar waypoints: irányjelző (don't mix them) |
 | Minimap / World map / Cave mode / Sub-world | minitérkép / világtérkép / barlangmód / részvilág |

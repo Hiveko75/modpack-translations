@@ -319,6 +319,121 @@
       "game": [
         "menu.game"
       ]
+    },
+    "chat": {
+      "en": "\\bchat\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "chat",
+          "csevegés"
+        ],
+        "de_de": [
+          "Chat"
+        ],
+        "fr_fr": [
+          "tchat"
+        ],
+        "es_es": [
+          "chat"
+        ],
+        "it_it": [
+          "chat"
+        ],
+        "pt_br": [
+          "chat"
+        ],
+        "nl_nl": [
+          "chat"
+        ],
+        "pl_pl": [
+          "czat"
+        ],
+        "cs_cz": [
+          "chat"
+        ],
+        "ru_ru": [
+          "чат"
+        ],
+        "uk_ua": [
+          "чат"
+        ],
+        "tr_tr": [
+          "sohbet"
+        ],
+        "ja_jp": [
+          "チャット"
+        ],
+        "ko_kr": [
+          "대화"
+        ],
+        "zh_cn": [
+          "聊天"
+        ],
+        "zh_tw": [
+          "聊天"
+        ]
+      },
+      "_note": "The game's own words (Chat Settings and similar); Hungarian: Chat on buttons and short labels, csevegés in sentences (STYLE.md)."
+    },
+    "screenshot": {
+      "en": "\\bscreenshots?\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "képernyőkép"
+        ],
+        "de_de": [
+          "Screenshot"
+        ],
+        "fr_fr": [
+          "capture"
+        ],
+        "es_es": [
+          "captura"
+        ],
+        "it_it": [
+          "schermat"
+        ],
+        "pt_br": [
+          "captur"
+        ],
+        "nl_nl": [
+          "schermafbeelding"
+        ],
+        "pl_pl": [
+          "zrzut"
+        ],
+        "cs_cz": [
+          "snímk"
+        ],
+        "ru_ru": [
+          "снимк",
+          "снимок"
+        ],
+        "uk_ua": [
+          "знімк",
+          "знімок"
+        ],
+        "tr_tr": [
+          "ekran görüntüsü",
+          "görüntü"
+        ],
+        "ja_jp": [
+          "スクリーンショット"
+        ],
+        "ko_kr": [
+          "스크린샷"
+        ],
+        "zh_cn": [
+          "截图"
+        ],
+        "zh_tw": [
+          "截圖",
+          "擷取螢幕畫面"
+        ]
+      },
+      "_note": "The game's word for Take Screenshot / Saved screenshot. Hungarian Convenience Tweaks button uses fotózás (Hiveko, 17 Dec), allowed below."
     }
   },
   "_dropped": {
@@ -329,15 +444,6 @@
   },
   "allow_keys": {
     "_why": "short labels (option names, key legends) that keep a short form of the word because of the width",
-    "convenience-tweaks.option.no_hotbar_wrap": [
-      "de_de",
-      "es_es",
-      "pl_pl",
-      "ru_ru",
-      "tr_tr",
-      "uk_ua",
-      "cs_cz"
-    ],
     "convenience-tweaks.option.key_overlay": [
       "de_de",
       "es_es",
@@ -357,6 +463,35 @@
       "uk_ua",
       "pt_br",
       "pl_pl"
+    ],
+    "convenience-tweaks.option.hotbar_scroll": [
+      "hu_hu",
+      "cs_cz",
+      "de_de",
+      "es_es",
+      "fr_fr",
+      "it_it",
+      "ja_jp",
+      "ko_kr",
+      "nl_nl",
+      "pl_pl",
+      "pt_br",
+      "ru_ru",
+      "tr_tr",
+      "uk_ua",
+      "zh_cn",
+      "zh_tw"
+    ],
+    "_why_hotbar_scroll": "convenience-tweaks.option.hotbar_scroll: the label names the scroll; its values (OFF / hotbar / Axiom) carry the hotbar word",
+    "convenience-tweaks.option.silent_screenshots": [
+      "hu_hu"
+    ],
+    "convenience-tweaks.value.hotbar": [
+      "es_es",
+      "pl_pl",
+      "ru_ru",
+      "uk_ua",
+      "tr_tr"
     ]
   }
 }

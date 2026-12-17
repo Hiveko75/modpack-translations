@@ -22,11 +22,23 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = ("zh_cn", "zh_tw", "ja_jp", "ko_kr")
 LANG_FILE = re.compile(r"^[a-z]{2,3}_[a-z]{2,3}\.json$")
+# The Helper's welcome pages: welcome.<lang>.md next to the English welcome.md, compared line by line.
+WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
 
 
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def md_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return {str(i): line for i, line in enumerate(f.read().split("\n")) if line.strip()}
+
+
+def lang_of(path):
+    m = WELCOME_FILE.match(os.path.basename(path))
+    return m.group(1) if m else os.path.basename(path)[:-5]
 
 
 def texts(obj, prefix=""):
@@ -95,10 +107,12 @@ def main():
     for p in args.paths:
         if os.path.isdir(p):
             for root, _, names in os.walk(p):
-                files += [os.path.join(root, n) for n in names if LANG_FILE.match(n) and n != "en_us.json"]
-        elif LANG_FILE.match(os.path.basename(p)) and not p.endswith("en_us.json"):
+                files += [os.path.join(root, n) for n in names
+                          if (LANG_FILE.match(n) and n != "en_us.json") or WELCOME_FILE.match(n)]
+        elif WELCOME_FILE.match(os.path.basename(p)) or (
+                LANG_FILE.match(os.path.basename(p)) and not p.endswith("en_us.json")):
             files.append(p)
-    langs = sorted({os.path.basename(f)[:-5] for f in files} | {"en_us"})
+    langs = sorted({lang_of(f) for f in files} | {"en_us"})
     if args.game:
         game = {l: load_json(os.path.join(args.game, f"{l}.json")) for l in langs
                 if os.path.exists(os.path.join(args.game, f"{l}.json"))}
@@ -113,9 +127,20 @@ def main():
 
     errors = warnings = 0
     for path in sorted(files):
-        lang = os.path.basename(path)[:-5]
-        english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
-        for key, text in texts(load_json(path)):
+        lang = lang_of(path)
+        if WELCOME_FILE.match(os.path.basename(path)):
+            english = md_lines(os.path.join(os.path.dirname(path), "welcome.md"))
+            own = md_lines(path)
+            if sorted(own) != sorted(english):
+                # A language may add its own lines (Hungarian has a line about the translation); such a file
+                # can't be paired with welcome.md and has to be checked by eye.
+                print(f"NOTE    {path}: its lines don't pair with welcome.md, not checked")
+                continue
+            pairs = own.items()
+        else:
+            english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
+            pairs = texts(load_json(path))
+        for key, text in pairs:
             if any(p.search(key) for p in ignore) or key not in english:
                 continue
             allowed = terms.get("allow_keys", {}).get(key, [])

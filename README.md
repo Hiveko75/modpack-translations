@@ -147,7 +147,7 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
   English texts changed.
 - `tools/`: `extract_texts.py` (all mod texts of a folder of jars), `check.py` (checks a batch: every key,
   placeholders, § codes, line breaks), `build_pack.py` (puts checked batches into `pack/`,
-  `--into addons/axiom-editor` for an add-on), `check_json.py` (every JSON file of the packs), `check_terms.py` with `terms.json` (every language file of our mods uses the game's own words for game things; `--version 26.3` downloads the game's language files), `check_english.py` (Hungarian keys that have no English text anywhere, which would show in Hungarian in an
+  `--into addons/axiom-editor` for an add-on), `check_json.py` (every JSON file of the packs), `check_terms.py` with `terms.json` (every language file of our mods, and the Helper's welcome.<lang>.md pages line by line against welcome.md, uses the game's own words for game things; `--version 26.3` downloads the game's language files), `check_english.py` (Hungarian keys that have no English text anywhere, which would show in Hungarian in an
   English game with Hungarian as the second language), `STYLE.md`.
 - Jars are built only by hand: Actions → Build (jars under the run's Artifacts) or Actions → Release
   (publishes `mod_version` from `mod/gradle.properties` as a release).

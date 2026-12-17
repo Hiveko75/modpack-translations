@@ -250,6 +250,75 @@
           "ブロックを選択"
         ]
       }
+    },
+    "improved fog": {
+      "en": "\\bimproved fog\\b",
+      "game": [
+        "options.improvedFog"
+      ]
+    },
+    "improved transparency": {
+      "en": "\\bimproved transparency\\b",
+      "game": [
+        "options.improvedTransparency"
+      ]
+    },
+    "render distance": {
+      "en": "\\brender distance\\b",
+      "game": [
+        "options.renderDistance"
+      ],
+      "extra": {
+        "es_es": [
+          "distancia de renderizado"
+        ],
+        "pl_pl": [
+          "zasięg renderowania"
+        ],
+        "uk_ua": [
+          "дальність промальовування"
+        ],
+        "it_it": [
+          "visibilità"
+        ]
+      },
+      "_note": "Some languages shorten the button label (es Renderizado, pl Zasięg render., uk Дальн. промальов.); the full form is accepted in sentences."
+    },
+    "data packs": {
+      "en": "\\bdata ?packs?\\b",
+      "game": [
+        "selectWorld.dataPacks"
+      ]
+    },
+    "singleplayer": {
+      "en": "\\bsingle ?player\\b",
+      "game": [
+        "menu.singleplayer"
+      ]
+    },
+    "multiplayer": {
+      "en": "\\bmulti ?player\\b",
+      "game": [
+        "menu.multiplayer"
+      ]
+    },
+    "video settings": {
+      "en": "\\bvideo settings\\b",
+      "game": [
+        "options.videoTitle"
+      ]
+    },
+    "title screen": {
+      "en": "\\btitle screen\\b",
+      "game": [
+        "deathScreen.titleScreen"
+      ]
+    },
+    "game menu": {
+      "en": "\\b(pause|game) menu\\b",
+      "game": [
+        "menu.game"
+      ]
     }
   },
   "_dropped": {

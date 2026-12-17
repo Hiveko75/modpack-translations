@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **AmbientSounds 6.4.0** (17 Dec, 26.4 pack): names for its new sulfur cave sound in Extreme Sound Muffler ("Cave,
+  sulfur" / "Barlang, kén") and Hungarian for its new sulfur caves region in the AmbientSounds settings.
+
 ## 1.1.0
 
 - **26.4 pack (13 Dec):** Hungarian for the 31 texts that the 26.4 versions of eight mods have and the 26.3 versions

@@ -11,8 +11,8 @@ resource pack; each file is meant for the shader's developer (or, for Mellow v3.
 | eclipse | Eclipse unstable e89e6c6 en_us.lang (417 texts shared with Bliss) | 1,118 | Merlin1809/Eclipse-Shader (pull request) |
 | mellow | Mellow 3.5 en_US.lang | 325 | in Mellow v3.5 Fix v3.5-fix2; TheCMK (Codeberg) |
 
-Each file keeps the English file's lines and order; only the values are translated. Words: WORDS.md;
-rules for helpers: tools/TERMS.md and tools/SHADER_RULES.md; check: `python3 -I tools/check_shader.py <batch>`.
+Each file keeps the English file's lines and order; only the values are translated. Rules and words:
+../tools/STYLE.md (one file for all Hungarian texts); check: `python3 -I tools/check_shader.py <batch>`.
 Translated 27 Nov 2026 (Fable helpers, reviewed); not yet checked in game.
 
 ## How the texts reach the game

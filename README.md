@@ -60,7 +60,8 @@ had typos or Title Case (Xaero's Minimap, Iris, Mod Menu).
 - The texts were made from the mods of the 26.3 pack, and the pack is built into the 26.3 jar.
 - Only does anything when the game language is Magyar. Mods without a Hungarian text stay in English.
 - Wording follows vanilla Minecraft's own Hungarian (informal "te", the same words for options and menus);
-  [tools/STYLE.md](tools/STYLE.md) has the rules.
+  [tools/STYLE.md](tools/STYLE.md) has the rules and the word list for every Hungarian text (mods, shader menus,
+  our own mods).
 - Names of blocks, items, mobs, effects and enchantments follow **Minecraft Bedrock's Hungarian** where it
   differs from Java's (about 240 names: Boldog Ghast, Sorvasztó, Zombi falusi, Csikorgó, Fakótölgy, Kopott
   réz…), because players coming from Bedrock know those. Vanilla texts that mention them (advancements,

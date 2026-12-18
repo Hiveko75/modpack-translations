@@ -434,6 +434,74 @@
         ]
       },
       "_note": "The game's word for Take Screenshot / Saved screenshot. Hungarian Convenience Tweaks button uses fotózás (Hiveko, 17 Dec), allowed below."
+    },
+    "enchantment": {
+      "en": "\\benchantments?\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "varázslat"
+        ],
+        "cs_cz": [
+          "očarování"
+        ],
+        "de_de": [
+          "Verzauberung"
+        ],
+        "es_es": [
+          "encantamiento"
+        ],
+        "fr_fr": [
+          "enchantement"
+        ],
+        "it_it": [
+          "incantesim"
+        ],
+        "ja_jp": [
+          "エンチャント"
+        ],
+        "ko_kr": [
+          "마법 부여"
+        ],
+        "nl_nl": [
+          "betovering"
+        ],
+        "pl_pl": [
+          "zaklęci"
+        ],
+        "pt_br": [
+          "encantamento"
+        ],
+        "ru_ru": [
+          "чар"
+        ],
+        "tr_tr": [
+          "büyü"
+        ],
+        "uk_ua": [
+          "чар"
+        ],
+        "zh_cn": [
+          "魔咒"
+        ],
+        "zh_tw": [
+          "附魔"
+        ]
+      },
+      "_note": "The game's word in the /enchant command messages (commands.enchant.*); Chinese (Simplified) uses 魔咒 there, Chinese (Traditional) 附魔."
+    },
+    "enchanted book": {
+      "en": "\\benchanted books?\\b",
+      "game": [
+        "item.minecraft.enchanted_book"
+      ],
+      "extra": {
+        "de_de": [
+          "verzauberten Büchern",
+          "verzauberte Bücher"
+        ]
+      },
+      "_note": "German plural forms of Verzaubertes Buch."
     }
   },
   "_dropped": {

@@ -521,6 +521,57 @@
       "game": [
         "options.worldOptions.title"
       ]
+    },
+    "clouds": {
+      "en": "\\bclouds?\\b",
+      "game": [
+        "options.renderClouds"
+      ],
+      "extra": {
+        "hu_hu": [
+          "felhő"
+        ],
+        "de_de": [
+          "Wolke"
+        ],
+        "es_es": [
+          "nube"
+        ],
+        "es_ar": [
+          "nube"
+        ],
+        "fr_fr": [
+          "nuage"
+        ],
+        "it_it": [
+          "nuvol"
+        ],
+        "pt_br": [
+          "nuve",
+          "nuvem"
+        ],
+        "nl_nl": [
+          "wolk"
+        ],
+        "pl_pl": [
+          "chmur"
+        ],
+        "ru_ru": [
+          "облак"
+        ],
+        "uk_ua": [
+          "хмар"
+        ],
+        "cs_cz": [
+          "mrak"
+        ],
+        "tr_tr": [
+          "bulut"
+        ],
+        "ja_jp": [
+          "雲"
+        ]
+      }
     }
   },
   "_dropped": {

@@ -5,9 +5,9 @@
 - **AmbientSounds 6.4.0** (26.4 pack): names for its new sulfur cave sound in Extreme Sound Muffler ("Cave,
   sulfur" / "Barlang, kén") and Hungarian for its new sulfur caves region in the AmbientSounds settings. (Added on
   17 Dec; the 1.1.0 files were replaced.)
-- **Hungarian wording:** Redo is "Ismét" (Axiom, Scribble and others), and colour settings read "Háttér színe" and
-  "Szöveg színe" (Enhanced Tooltips, Pickup Notifications, Traveler's Titles, ResourcefulConfig). (Added on 17 Dec;
-  the 1.1.0 files were replaced.)
+- **Hungarian wording:** Redo is "Ismét" (Scribble, Pickup Notifications), and colour settings read "Háttér színe"
+  (Axiom, Enhanced Tooltips), "Szöveg színe" (Traveler's Titles) and "Szöveg színei" (ResourcefulConfig). (Added on
+  17 Dec; the 1.1.0 files were replaced.)
 - **26.4 pack (13 Dec):** Hungarian for the 31 texts that the 26.4 versions of eight mods have and the 26.3 versions
   don't: ResourcefulConfig 7.0.0 (Select, None, Remove, Search, opening a link), Forge Config API Port (synced and
   local settings), MiniHUD 0.42.0 (salmon size in the bucket tooltip), Simple Datapacks 2.10 (two new options), Cool

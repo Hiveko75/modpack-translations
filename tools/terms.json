@@ -572,6 +572,26 @@
           "雲"
         ]
       }
+    },
+    "resource pack": {
+      "en": "\\bresource ?packs?\\b",
+      "game": [
+        "options.resourcepack"
+      ],
+      "extra": {
+        "es_ar": [
+          "paquete de recursos"
+        ],
+        "ja_jp": [
+          "リソースパック"
+        ],
+        "zh_cn": [
+          "资源包"
+        ],
+        "zh_tw": [
+          "資源包"
+        ]
+      }
     }
   },
   "_dropped": {

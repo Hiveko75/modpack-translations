@@ -502,6 +502,25 @@
         ]
       },
       "_note": "German plural forms of Verzaubertes Buch."
+    },
+    "hardcore": {
+      "en": "\\bhardcore\\b",
+      "game": [
+        "selectWorld.gameMode.hardcore",
+        "gameMode.hardcore"
+      ]
+    },
+    "allow commands": {
+      "en": "\\ballow commands\\b",
+      "game": [
+        "selectWorld.allowCommands.new"
+      ]
+    },
+    "world options": {
+      "en": "\\bworld options\\b",
+      "game": [
+        "options.worldOptions.title"
+      ]
     }
   },
   "_dropped": {
@@ -560,6 +579,9 @@
       "ru_ru",
       "uk_ua",
       "tr_tr"
+    ],
+    "convenience-tweaks.option.commands_in_hardcore": [
+      "cs_cz"
     ]
   }
 }

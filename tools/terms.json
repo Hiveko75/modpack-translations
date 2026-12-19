@@ -592,6 +592,30 @@
           "資源包"
         ]
       }
+    },
+    "lodestone compass": {
+      "en": "\\blodestone compass(es)?\\b",
+      "game": [
+        "item.minecraft.lodestone_compass"
+      ]
+    },
+    "recovery compass": {
+      "en": "\\brecovery compass(es)?\\b",
+      "game": [
+        "item.minecraft.recovery_compass"
+      ]
+    },
+    "lodestone": {
+      "en": "\\blodestones?\\b(?! compass)",
+      "game": [
+        "block.minecraft.lodestone"
+      ]
+    },
+    "raid": {
+      "en": "\\braids?\\b",
+      "game": [
+        "event.minecraft.raid"
+      ]
     }
   },
   "_dropped": {

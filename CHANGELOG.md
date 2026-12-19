@@ -2,7 +2,8 @@
 
 ## 1.1.0
 
-- **Every mod text of the six packs has Hungarian now** (19 Dec): 1,284 texts in 63 mods were added. The mod files
+- **Every mod text of the six packs has Hungarian now**: 1,284 texts in 63 mods were added. (Added on 19 Dec with
+  the four entries below it; the 1.1.0 files were replaced.) The mod files
   of all six packs (26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1) were read; a text counts as missing when neither
   the mod nor this pack has Hungarian for it.
   - New mods and new versions in the 26.4 pack: e4all (86 texts, under both of its text groups), Bobby (23), Simple Config Lib (39), Particle

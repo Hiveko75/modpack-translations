@@ -279,7 +279,6 @@
   "modmenu.descriptionTranslation.transition": "Könyvtár a modbetöltők és a Minecraft-verziók közötti átálláshoz",
   "modmenu.descriptionTranslation.travelerstitles": "Látványos, szerepjátékos hangulatú feliratok, amikor új biomba vagy dimenzióba lépsz",
   "modmenu.descriptionTranslation.trender": "Több verziót támogató megjelenítőkönyvtár a CottonMC LibGui alapján",
-  "modmenu.descriptionTranslation.emojitype": "Mod, amellyel könnyebben írhatsz Minecraft-emojikat!",
   "modmenu.descriptionTranslation.visibletraders": "Egyszerű mod, amellyel megnézheted a falusiak még zárolt ajánlatait is.",
   "modmenu.descriptionTranslation.voxy": "Távoli táj megjelenítése LoD-ok segítségével",
   "modmenu.descriptionTranslation.voxy-seam-fix": "Egy magasságra rögzíti a Voxy LOD-folyadékfelszíneit, hogy a tenger ne lépcsőzzön minden LOD-gyűrűnél.",
@@ -297,5 +296,7 @@
   "modmenu.descriptionTranslation.yumi_commons_core": "Könyvtár a Yumi ökoszisztéma alapvető segédeszközeivel.",
   "modmenu.descriptionTranslation.yumi_commons_event": "Rugalmas és könnyen használható eseménykeretrendszer.",
   "modmenu.descriptionTranslation.yumi_mc_core": "Alapkönyvtár, amely belépési pontokat és környezettel kapcsolatos segédeszközöket kínál a Minecraft-modoknak.",
-  "modmenu.descriptionTranslation.zoomify": "Nagyító mod végtelen testreszabhatósággal."
+  "modmenu.descriptionTranslation.zoomify": "Nagyító mod végtelen testreszabhatósággal.",
+  "option.modmenu.game_menu_button_style.replace": "Csere",
+  "modmenu.descriptionTranslation.emojitype": "Mod, amellyel könnyebben írhatsz Minecraft-emojikat!"
 }

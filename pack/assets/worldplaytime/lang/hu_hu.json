@@ -1,0 +1,20 @@
+{
+  "worldplaytime.format": "%s ó",
+  "worldplaytime.config.header": "World Play Time beállításai",
+  "worldplaytime.config.category.general": "Általános",
+  "worldplaytime.config.serverPlayTimePosition.left": "Bal",
+  "worldplaytime.config.serverPlayTimePosition.right": "Jobb",
+  "worldplaytime.config.worldPlayTimePosition.left": "Bal",
+  "worldplaytime.config.worldPlayTimePosition.right": "Jobb",
+  "worldplaytime.config.category.world_entry": "Világ listaeleme",
+  "worldplaytime.config.category.server_entry": "Szerver listaeleme",
+  "worldplaytime.config.showServerPlayTime": "Szerver játékidejének mutatása",
+  "worldplaytime.config.serverPlayTimePosition": "Szerver játékidejének helye",
+  "worldplaytime.config.serverPlayTimePosition.after_name": "Név után",
+  "worldplaytime.config.serverPlayTimePosition.behind_count": "Létszám mögött",
+  "worldplaytime.config.serverPlayTimeColor": "Szerver játékidejének színe",
+  "worldplaytime.config.showWorldPlayTime": "Világ játékidejének mutatása",
+  "worldplaytime.config.worldPlayTimePosition": "Világ játékidejének helye",
+  "worldplaytime.config.worldPlayTimePosition.top_right": "Jobb felső",
+  "worldplaytime.config.worldPlayTimeColor": "Világ játékidejének színe"
+}

@@ -29,5 +29,6 @@
   "text.chat_heads.config.error.title": "Nem sikerült megnyitni a beállításokat",
   "text.chat_heads.config.error.no_cloth_config": "A Cloth Config nincs telepítve!",
   "text.chat_heads.config.error.cloth_config_curseforge_link": "Cloth Config oldala a CurseForge-on",
-  "text.chat_heads.config.error.cloth_config_modrinth_link": "Cloth Config oldala a Modrinth-en"
+  "text.chat_heads.config.error.cloth_config_modrinth_link": "Cloth Config oldala a Modrinth-en",
+  "text.autoconfig.chat_heads.option.renderPosition.@Tooltip": "Hol jelenjenek meg a fejek a chatben\n\nMegjegyzés: a \"Név előtt\" egyes modokkal nem működik együtt.\nCaxton és Modern UI mellett automatikusan a \"Sor előtt\" lesz érvényben."
 }

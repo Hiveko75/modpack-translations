@@ -146,5 +146,16 @@
   "cbh.enum.blendMode.darken": "Sötétítés",
   "cbh.enum.depthTestMode.normal": "Normál",
   "cbh.enum.depthTestMode.alwaysPass": "Mindig látszik",
-  "cbh.enum.depthTestMode.hiddenOnly": "Csak takart részek"
+  "cbh.enum.depthTestMode.hiddenOnly": "Csak takart részek",
+  "cbh.config.layer_toggle_desc": "Kirajzolja ezt a réteget, a listában fölötte lévők alá.",
+  "cbh.config.layers": "Vonalrétegek",
+  "cbh.config.layers.description": "Minden réteg a fölötte lévők alá rajzolódik.",
+  "cbh.config.layer": "%s. réteg",
+  "cbh.config.fill_over_cracks": "Repedések fölé rajzolás",
+  "cbh.config.fill_over_cracks.description": "A kitöltést a blokktörés repedései fölé rajzolja, nem alájuk.",
+  "cbh.config.highlight_barriers.description": "Az akadályokat akkor is kiemeli, amikor láthatatlanok. Kikapcsolva csak kreatív módban emeli ki őket, ha akadályt tartasz a kezedben.",
+  "cbh.config.add_layer": "Új réteg",
+  "cbh.config.remove_layer": "Utolsó réteg eltávolítása",
+  "cbh.config.add": "Hozzáadás",
+  "cbh.config.remove": "Eltávolítás"
 }

@@ -99,5 +99,15 @@
   "config.leawind_third_person.value.crosshair.always": "Mindig",
   "config.leawind_third_person.value.crosshair.aiming": "Célzás közben",
   "config.leawind_third_person.value.crosshair.not_aiming": "Ha nem célzol",
-  "config.leawind_third_person.value.crosshair.off": "KI"
+  "config.leawind_third_person.value.crosshair.off": "KI",
+  "config.leawind_third_person.option.flying_pivot_half_life": "Forgáspont felezési ideje repüléskor és úszáskor",
+  "config.leawind_third_person.option.flying_pivot_half_life.desc": "Simítja, ahogy a kamera repülés vagy úszás közben követi a játékost",
+  "config.leawind_third_person.option.normal_pivot_horizontal_half_life": "Vízszintes követés felezési ideje (normál)",
+  "config.leawind_third_person.option.normal_pivot_horizontal_half_life.desc": "Simítja a kamera vízszintes követését a normál kompozícióban",
+  "config.leawind_third_person.option.normal_pivot_vertical_half_life": "Függőleges követés felezési ideje (normál)",
+  "config.leawind_third_person.option.normal_pivot_vertical_half_life.desc": "Simítja a kamera függőleges követését a normál kompozícióban",
+  "config.leawind_third_person.option.aiming_pivot_horizontal_half_life": "Vízszintes követés felezési ideje (célzás)",
+  "config.leawind_third_person.option.aiming_pivot_horizontal_half_life.desc": "Simítja a kamera vízszintes követését célzás közben",
+  "config.leawind_third_person.option.aiming_pivot_vertical_half_life": "Függőleges követés felezési ideje (célzás)",
+  "config.leawind_third_person.option.aiming_pivot_vertical_half_life.desc": "Simítja a kamera függőleges követését célzás közben"
 }

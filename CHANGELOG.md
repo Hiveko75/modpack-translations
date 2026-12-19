@@ -2,6 +2,27 @@
 
 ## 1.1.0
 
+- **Every mod text of the six packs has Hungarian now** (19 Dec): 1,284 texts in 63 mods were added. The mod files
+  of all six packs (26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1) were read; a text counts as missing when neither
+  the mod nor this pack has Hungarian for it.
+  - New mods and new versions in the 26.4 pack: e4all (86 texts, under both of its text groups), Bobby (23), Simple Config Lib (39), Particle
+    Effects 2.0.1, Better Snow Coverage, Atmospheric Fauna (61), Snow Under Trees, the new settings texts of Name
+    Tag Upgrade, Reach Behind and Cut Through, and the new texts of Jade 26.4.3, Custom Block Highlight 2.98, Better
+    Clouds, Litematica, MaLiLib, Inventory Item Groups, MidnightLib, Simple Datapacks, Skin Shuffle, Emoji Type.
+  - Older packs: Atmospherics 2.6.6 (202 texts the 2.6.9 version no longer has: sandstorms, Story Mode Clouds,
+    wind streaks, the copy menu), Gamma Utils (152, 1.21.x), Freecam 1.3.0 (95), Pickup Notifications (70),
+    ViaFabricPlus (76), Inline, Map Distance Fix, World Play Time, RRLS, Head Browser, Elytra Trails, Leawind's
+    Third Person and others. 420 of the 1,284 are texts whose English is word for word the same as a text that
+    already had Hungarian (mostly settings whose key was renamed between versions); they got the same Hungarian.
+  - Not translated on purpose: Fabric's convention tag names and Traveler's Titles' biome names for mods that are
+    not in the packs.
+- **Jade 26.4:** five texts take their numbers as text now (`%s`, was `%d`): delay, power, input signal, the
+  fraction and the test fuel line. The Hungarian texts follow; `%s` also works with the older Jade versions.
+- **Better Clouds:** the "clouds are turned off" message names Better Clouds in full, as the 26.4 version does.
+- **LSS:** the map tooltip has the new last sentence about Fill Map.
+- **Bliss menu:** the five new entries of the Unstable build of 16 Dec, which the 26.4 pack uses (the Shifting
+  slider with its tooltip and the two material profiles). The other entries still follow the build of 21 Sep,
+  which the five other packs use.
 - **AmbientSounds 6.4.0** (26.4 pack): names for its new sulfur cave sound in Extreme Sound Muffler ("Cave,
   sulfur" / "Barlang, kén") and Hungarian for its new sulfur caves region in the AmbientSounds settings. (Added on
   17 Dec; the 1.1.0 files were replaced.)

@@ -44,5 +44,6 @@
   "reacharound.keybinding.toggle": "Reacharound ki-/bekapcsolása",
   "reacharound.message": "Reacharound: %s",
   "reacharound.message.on": "BE",
-  "reacharound.message.off": "KI"
+  "reacharound.message.off": "KI",
+  "key.category.minecraft.reacharound.keybinding.category": "Reacharound"
 }

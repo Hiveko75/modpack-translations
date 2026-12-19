@@ -75,5 +75,8 @@
   "bigsignwriter.config.characterSeparatorOverride": "Egyéni karakterelválasztó",
   "bigsignwriter.config.characterSeparatorOverride.desc": "Felülírja a karakterek közé kerülő elválasztó szöveget. Csak bekapcsolva érvényes. Kilépéskor nem mentődik el.",
   "bigsignwriter.config.characterSeparatorOverrideEnabled": "Egyéni karakterelválasztó bekapcsolása",
-  "bigsignwriter.config.characterSeparatorOverrideEnabled.desc": "Bekapcsolja az egyéni karakterelválasztót. Kilépéskor nem mentődik el."
+  "bigsignwriter.config.characterSeparatorOverrideEnabled.desc": "Bekapcsolja az egyéni karakterelválasztót. Kilépéskor nem mentődik el.",
+  "bigsignwriter.config.openFontsFolder": "Betűtípusok mappája",
+  "bigsignwriter.config.reloadFonts": "Betűtípusok újratöltése",
+  "bigsignwriter.font.info.source": "Forrás: %s"
 }

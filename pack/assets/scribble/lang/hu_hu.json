@@ -49,5 +49,10 @@
   "text.scribble.color.dark_blue": "Sötétkék",
   "text.scribble.color.blue": "Kék",
   "text.scribble.color.dark_purple": "Lila",
-  "text.scribble.color.light_purple": "Bíbor"
+  "text.scribble.color.light_purple": "Bíbor",
+  "config.scribble.description.copy_formatting_codes": "Ezt a beállítást ideiglenesen kikapcsolhatod, ha\nszöveg másolása vagy beillesztése közben nyomva tartod a SHIFT billentyűt.",
+  "config.scribble.option.show_action_buttons.when_editing": "Csak szerkesztéskor",
+  "text.tapestry.config.reset": "Alapérték visszaállítása",
+  "config.scribble.option.show_action_buttons.always": "Mindig",
+  "config.scribble.option.show_action_buttons.never": "Soha"
 }

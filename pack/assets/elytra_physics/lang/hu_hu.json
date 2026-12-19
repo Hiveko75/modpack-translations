@@ -24,5 +24,6 @@
   "elytra_physics.narrator.config_option": "Beállítás: %s",
   "elytra_physics.narrator.config_option_with_value": "Beállítás: %s, jelenlegi érték: %s",
   "elytra_physics.narrator.config_list_delete_entry": "Törlés: %s",
-  "elytra_physics.narrator.config_list_add_entry": "Elem hozzáadása"
+  "elytra_physics.narrator.config_list_add_entry": "Elem hozzáadása",
+  "elytra_physics.configuration.save": "Mentés"
 }

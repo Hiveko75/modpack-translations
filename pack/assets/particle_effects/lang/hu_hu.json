@@ -1,0 +1,18 @@
+{
+  "modmenu.descriptionTranslation.particle_effects": "Látványmod, amely a vanilla Minecraft minden állapothatásához egyedi textúrájú részecskéket ad!",
+  "particle_effects.modmenu.title": "§lParticle Effects beállításai",
+  "particle_effects.modmenu.no_config_library_screen.message": "A Particle Effects beállítóképernyőjének megnyitásához telepítened kell ezt: §6§lYet Another Config Lib [YACL]§f\n\n§a§lMegnyitod a §6§lYACL §a§lModrinth-oldalát?",
+  "particle_effects.modmenu.category.general.name": "§lÁltalános",
+  "particle_effects.modmenu.category.vanilla_particles.name": "§lVanilla részecskék",
+  "particle_effects.modmenu.option.mod_enabled.description": "Bekapcsolva minden állapothatás részecskéi egyedi textúrát kapnak; kikapcsolva nem.",
+  "particle_effects.modmenu.option.potion_particles.name": "Részecskék a bájitaloknál",
+  "particle_effects.modmenu.option.potion_particles.description": "A vanilla játékban a robbanó bájitalok, az időző bájitalfelhők és a varázsnyilak mindig sima, színes örvényeket mutatnak, akkor is, ha a hatásnak saját részecskéje van.\n\nBekapcsolva az örvények helyére a hatások részecskéi kerülnek. Azt, hogy a saját vanilla részecskével rendelkező hatásoknál melyik látsszon, a \"Vanilla részecskék\" kategóriában választhatod ki, ha a játékverziódban vannak ilyen hatások.\n\nKikapcsolva a bájitalok megtartják a vanilla örvényeket. Az entitások körüli részecskékre ez a beállítás nem hat.",
+  "particle_effects.modmenu.option.vanilla_particle.description": "Ennek a hatásnak a vanilla játékban saját részecskéje van. Válaszd ki, melyik látsszon: a Particle Effects részecskéje vagy a vanilla.\n\nAz entitások körüli részecskékre érvényes, és a bájitalokra is, ha a \"Részecskék a bájitaloknál\" be van kapcsolva.\n\nA kiválasztott részecske látszik az előnézetben.",
+  "particle_effects.modmenu.option.debug_log_enabled.name": "§6Hibakeresési napló",
+  "particle_effects.modmenu.option.debug_log_enabled.description": "Bekapcsolva további információkat ír a konzolra a hibakereséshez; kikapcsolva nem.",
+  "particle_effects.modmenu.formatter.mod_or_vanilla.true": "Particle Effects",
+  "particle_effects.modmenu.option.mod_enabled.name": "Mod bekapcsolva",
+  "particle_effects.modmenu.formatter.enabled_or_disabled.true": "Bekapcsolva",
+  "particle_effects.modmenu.formatter.enabled_or_disabled.false": "Kikapcsolva",
+  "particle_effects.modmenu.formatter.mod_or_vanilla.false": "Vanilla"
+}

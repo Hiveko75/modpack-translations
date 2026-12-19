@@ -1,0 +1,9 @@
+{
+  "pack.name.fabricMods": "Fabric modok",
+  "pack.description.modResources": "A mod forrásai.",
+  "pack.source.fabricmod": "Fabric mod",
+  "pack.source.builtinMod": "beépített: %s",
+  "pack.name.fabricMod": "Fabric mod: \"%s\"",
+  "pack.name.fabricMod.subPack": "Fabric mod: \"%s\" (%s)",
+  "commands.datapack.fabric.internal": "A Fabric belső csomagja (\"%s\") nem kapcsolható be vagy ki."
+}

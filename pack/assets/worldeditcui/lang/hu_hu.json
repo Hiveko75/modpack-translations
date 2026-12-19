@@ -43,5 +43,7 @@
   "worldeditcui.options.extra.hideObstructedLines.tooltip": "Nem jeleníti meg a kijelölés vonalait a blokkok és a világ más elemei mögött",
   "worldeditcui.options.done": "Kész",
   "worldeditcui.options.debugMode": "Hibakereső mód",
-  "worldeditcui.options.debugMode.tooltip": "Bekapcsolja a speciális hibakereső módot"
+  "worldeditcui.options.debugMode.tooltip": "Bekapcsolja a speciális hibakereső módot",
+  "worldeditcui.options.compat.renderer": "Kísérleti megjelenítő",
+  "worldeditcui.options.compat.renderer.tooltip": "Az új, kötegelt vanilla megjelenítőt használja a régi alapértelmezett helyett"
 }

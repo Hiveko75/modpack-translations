@@ -144,5 +144,6 @@
   "skinshuffle.config.mineskin_proxy_port.name": "MineSkin proxy portja",
   "skinshuffle.config.mineskin_proxy_port.description": "A port száma, amelyre a mod csatlakozik, amikor kinézeteket tölt fel a MineSkin proxyra. Ne módosítsd, hacsak nem tudod, mit csinálsz, különben a mod nem fog működni.",
   "skinshuffle.config.popups.keybind_sound.name": "Gyorsbillentyű hangja",
-  "skinshuffle.config.popups.keybind_sound.description": "Szóljon hang, amikor billentyűvel váltasz kinézetet?"
+  "skinshuffle.config.popups.keybind_sound.description": "Szóljon hang, amikor billentyűvel váltasz kinézetet?",
+  "skinshuffle.button.preview": "Kinézet előnézete"
 }

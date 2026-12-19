@@ -1,0 +1,5 @@
+{
+  "command.yungsapi.locate.replaced": "Használd inkább ezt: %1$s!",
+  "dataPack.yungsapi.locate_replacer.name": "YUNG's API: lecserélt vanilla struktúrák",
+  "dataPack.yungsapi.locate_replacer.description": "Elrejti a lecserélt vanilla struktúrákat a struktúrakereső modok elől."
+}

@@ -26,8 +26,10 @@
   "text.simple_datapacks.option.sendRestartWarning.tooltip": "Küldjön figyelmeztetést a világ újraindításáról?",
   "text.simple_datapacks.option.requiredDatapacksPaths": "Kötelező adatcsomagok mappái",
   "text.simple_datapacks.option.optionalDatapacksPaths": "Választható adatcsomagok mappái",
-  "text.simple_datapacks.option.hideNonPackPathsInLog": "Útvonalak elrejtése a naplóban",
-  "text.simple_datapacks.option.hideNonPackPathsInLog.tooltip": "Elrejti a fájl- és mappaútvonalakat a naplóüzenetekben, amelyek kihagyott, nem adatcsomag bejegyzésekről szólnak.",
+  "text.simple_datapacks.option.validatePackTypes": "Csomagtípusok ellenőrzése",
+  "text.simple_datapacks.option.validatePackTypes.tooltip": "Kihagyja a szerveradat nélküli külső csomagokat, és elrejti a csak adatot tartalmazó csomagokat a forráscsomagok menüjében.",
   "text.simple_datapacks.option.filterPacksByType": "Csomagok szűrése típus szerint",
-  "text.simple_datapacks.option.filterPacksByType.tooltip": "A Forráscsomagok menüben elrejti a csak adatokat, az Adatcsomagok menüben a csak forrásokat tartalmazó csomagokat."
+  "text.simple_datapacks.option.filterPacksByType.tooltip": "A Forráscsomagok menüben elrejti a csak adatokat, az Adatcsomagok menüben a csak forrásokat tartalmazó csomagokat.",
+  "text.simple_datapacks.option.hideNonPackPathsInLog": "Útvonalak elrejtése a naplóban",
+  "text.simple_datapacks.option.hideNonPackPathsInLog.tooltip": "Elrejti a fájl- és mappaútvonalakat a naplóüzenetekben, amelyek kihagyott, nem adatcsomag bejegyzésekről szólnak."
 }

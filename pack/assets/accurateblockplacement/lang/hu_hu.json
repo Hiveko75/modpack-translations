@@ -23,5 +23,7 @@
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled": "Eszközkeretek",
   "text.autoconfig.accurateblockplacement.option.itemFrameEnabled.tooltip": "Pontosan rakja le az eszközkereteket?",
   "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled": "Idézőtojások",
-  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Pontosan használja az idézőtojásokat?"
+  "text.autoconfig.accurateblockplacement.option.spawnEggsEnabled.tooltip": "Pontosan használja az idézőtojásokat?",
+  "modmenu.descriptionTranslation.accurateblockplacement": "Építs szupersebességgel, puszta kézzel!",
+  "modmenu.nameTranslation.accurateblockplacement": "Accurate Block Placement"
 }

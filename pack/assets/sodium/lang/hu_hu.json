@@ -46,6 +46,8 @@
   "sodium.options.use_block_face_culling.tooltip": "Ha be van kapcsolva, a blokkoknak csak a kamera felé néző oldalai kerülnek megjelenítésre. Így rengeteg blokkoldal már a megjelenítés legelején kiesik, ami sokat javít a teljesítményen. Egyes forráscsomagokkal gondot okozhat: ha lyukakat látsz a blokkokban, próbáld meg kikapcsolni.",
   "sodium.options.use_fog_occlusion.name": "Köd általi takarás",
   "sodium.options.use_fog_occlusion.tooltip": "Ha be van kapcsolva, a játék nem jeleníti meg azokat a chunkokat, amelyeket a köd teljesen eltakar, és ez javítja a teljesítményt. Sűrűbb ködben (például víz alatt) a javulás nagyobb lehet, de néha zavaró képhibákat okozhat az ég és a köd határán.",
+  "sodium.options.use_spherical_render_fog.name": "Gömb alakú távolsági köd",
+  "sodium.options.use_spherical_render_fog.tooltip": "Bekapcsolva a látótávolság ködje gömbként veszi körül a játékost, nem hengerként. Ez javíthat a teljesítményen, mert kevesebb chunkot kell megjeleníteni, de megváltozik a világ szélének a látványa.",
   "sodium.options.use_entity_culling.name": "Entitások kihagyása",
   "sodium.options.use_entity_culling.tooltip": "Ha be van kapcsolva, a játék nem jeleníti meg azokat az entitásokat, amelyek a kamera látómezejében vannak ugyan, de nem látható chunkban. Ez az optimalizálás a chunkok megjelenítéséhez amúgy is meglévő láthatósági adatokat használja, ezért nem jár többletterheléssel.",
   "sodium.options.animate_only_visible_textures.name": "Csak látható textúrák animálása",
@@ -104,8 +106,8 @@
   "sodium.options.search": "Keresés",
   "sodium.options.search.hint": "Keresés...",
   "sodium.options.open_external_page_button": "Megnyitás",
-  "sodium.options.use_spherical_render_fog.name": "Gömb alakú távolsági köd",
-  "sodium.options.use_spherical_render_fog.tooltip": "Bekapcsolva a látótávolság ködje gömbként veszi körül a játékost, nem hengerként. Ez javíthat a teljesítményen, mert kevesebb chunkot kell megjeleníteni, de megváltozik a világ szélének a látványa.",
+  "sodium.options.view_bobbing.tooltip": "Bekapcsolva a kamera mozgás közben billeg és imbolyog. Ha játék közben hajlamos vagy a rosszullétre, érdemes kikapcsolnod.",
   "sodium.options.sort_behavior.name": "Áttetsző blokkok rendezése",
-  "sodium.options.sort_behavior.tooltip": "Rendezi az áttetsző blokkokat. Bekapcsolva nem lesznek hibák az áttetsző blokkokon, például a vízen és az üvegen, és mozgó kameránál is igyekszik jól megjeleníteni őket. Kicsit lassítja a chunkok betöltését és frissítését, de a képkockasebességen általában nem látszik."
+  "sodium.options.sort_behavior.tooltip": "Rendezi az áttetsző blokkokat. Bekapcsolva nem lesznek hibák az áttetsző blokkokon, például a vízen és az üvegen, és mozgó kameránál is igyekszik jól megjeleníteni őket. Kicsit lassítja a chunkok betöltését és frissítését, de a képkockasebességen általában nem látszik.",
+  "sodium.options.fullscreen.tooltip": "Bekapcsolva a játék teljes képernyőn jelenik meg (ha támogatott)."
 }

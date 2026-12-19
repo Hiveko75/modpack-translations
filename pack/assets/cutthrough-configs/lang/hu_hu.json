@@ -1,0 +1,8 @@
+{
+  "cutthrough.configuration.section.cutthrough.client.toml": "%s kliensbeállításai",
+  "cutthrough.configuration.target_alive_only.tooltip": "§eCsak élő entitásokat vehetsz célba, a már elpusztult, csak a halálanimáció idejére látható entitásokat nem. Sokat segít harcban, mert a halott entitások többé nem nyelik el az ütéseket.§r\n§6Alapérték: true§r",
+  "cutthrough.configuration.section.cutthrough.client.toml.title": "%s kliensbeállításai",
+  "cutthrough.configuration.target_alive_only": "Csak élő célpontok",
+  "cutthrough.configuration.target_alive_only.button": "Szerkesztés",
+  "cutthrough.configuration.title": "%s beállításai"
+}

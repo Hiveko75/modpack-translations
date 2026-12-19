@@ -93,5 +93,6 @@
   "debugify.fix_effect.mc-272431": "Megakadályozza a sárkány zero- és one-cycle legyőzését, mert a sárkány többé nem száll le lassan az End forrására vagy az útvonalpontok fölé.",
   "debugify.fix_explanation.mc-297837": "Csak a vízszintes távolságot használja annak kiszámításához, melyik irányjelző-adót használja, mert nagy távolságnál az azimutális távolság érvényes, amely a horizontszögből becsüli a dőlést.",
   "debugify.fix_effect.mc-297837": "Így a kliensek a távoli játékosok pontos helyzetét is megkaphatják, de csak függőlegesen.",
-  "debugify.fix_explanation.mc-299115": "Eltérítéskor a tulajdonos hivatkozása entitássá alakul. Ez az átalakítás nem sikerül, ha a tulajdonos offline."
+  "debugify.fix_explanation.mc-299115": "Eltérítéskor a tulajdonos hivatkozása entitássá alakul. Ez az átalakítás nem sikerül, ha a tulajdonos offline.",
+  "debugify.fix_explanation.mc_176559": "Nem veszi figyelembe a tárgy élettartamát, amikor a tárgy változása alapján eldönti, hogy újra kell-e kezdeni a blokk törését."
 }

@@ -112,6 +112,11 @@
   "group_name.inventory_item_groups.pottery_sherds": "Cseréptöredékek",
   "group_name.inventory_item_groups.smithing_templates": "Kovácssablonok",
   "group_name.inventory_item_groups.enchanted_books": "Varázskönyvek",
+  "text.inventory_item_groups.option.icon": "Csoport ikonja",
+  "text.inventory_item_groups.enum.icon.animated": "Animált",
+  "text.inventory_item_groups.enum.icon.stacked": "Halmozott",
+  "text.inventory_item_groups.option.animation_interval": "Tárgyváltás időköze (másodperc)",
+  "text.inventory_item_groups.enum.icon.single": "Egyetlen",
   "group_name.inventory_item_groups.dirt": "Föld",
   "group_name.inventory_item_groups.ice": "Jég"
 }

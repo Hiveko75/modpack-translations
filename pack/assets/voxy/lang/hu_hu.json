@@ -27,5 +27,7 @@
   "voxy.config.general.ssao_mode.auto": "Auto",
   "voxy.config.general.ssao_mode.basic": "Alap",
   "voxy.config.general.ssao_mode.better": "Jobb",
-  "voxy.config.general.ssao_mode.best": "Legjobb"
+  "voxy.config.general.ssao_mode.best": "Legjobb",
+  "voxy.config.general.render_fog": "Távolsági köd bekapcsolása",
+  "voxy.config.general.render_fog.tooltip": "Be- vagy kikapcsolja a távolsági köd hatását"
 }

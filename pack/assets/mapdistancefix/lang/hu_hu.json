@@ -1,0 +1,19 @@
+{
+  "config.mapdistancefix.title": "Map Distance Fix beállításai",
+  "config.mapdistancefix.category.general": "Általános",
+  "config.mapdistancefix.category.formatting": "Formázás",
+  "config.mapdistancefix.option.showDistance.tooltip": "A játékosikonoknál megjelenik a térkép közepétől mért távolság",
+  "config.mapdistancefix.option.showDistanceWhenOffMap": "Távolság a térképen kívül",
+  "config.mapdistancefix.option.showDistanceWhenOffMap.tooltip": "Megjeleníti a távolságot, amikor a játékos a térkép határain kívül van",
+  "config.mapdistancefix.option.showDistanceInsideBoundaries": "Távolság a térképen belül",
+  "config.mapdistancefix.option.showDistanceInsideBoundaries.tooltip": "Akkor is megjeleníti a távolságot, amikor a játékos a térkép határain belül van",
+  "config.mapdistancefix.option.distanceFormat": "Távolság formátuma",
+  "config.mapdistancefix.option.distanceFormat.tooltip": "A távolság kiírásának formátuma. A távolság helyére ％d kerül.\nPélda: a \"％dm\" így jelenik meg: \"100m\"",
+  "config.mapdistancefix.option.useShortUnits": "Rövid mértékegységek",
+  "config.mapdistancefix.option.useShortUnits.tooltip": "Nagy távolságoknál rövidített alakot használ (például \"1.5k\" az \"1500m\" helyett)",
+  "config.mapdistancefix.option.shortUnitThreshold": "Rövidítés küszöbe",
+  "config.mapdistancefix.option.shortUnitThreshold.tooltip": "Ekkora távolságtól (blokkban) használja a rövid mértékegységeket",
+  "config.mapdistancefix.option.showStructureDistances": "Távolság a legközelebbi struktúráig",
+  "config.mapdistancefix.option.showStructureDistances.tooltip": "A játékos nyila alatt a térkép közepe helyett a legközelebbi struktúra (kastély, templom, falu stb.) távolsága jelenik meg",
+  "config.mapdistancefix.option.showDistance": "Távolság mutatása"
+}

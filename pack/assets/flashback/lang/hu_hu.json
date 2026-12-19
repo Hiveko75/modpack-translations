@@ -160,5 +160,8 @@
   "flashback.recording_controls_location.right": "Jobbra",
   "flashback.recording_controls_location.below": "Alul",
   "flashback.recording_controls_location.left": "Balra",
-  "flashback.recording_controls_location.hidden": "Rejtve"
+  "flashback.recording_controls_location.hidden": "Rejtve",
+  "flashback.option.recording.record_hotbar": "Eszköztár felvétele",
+  "flashback.option.recording.record_hotbar.description": "Az első személyű nézet eszköztáradatait is rögzíti a felvételbe",
+  "flashback.keybind": "Flashback"
 }

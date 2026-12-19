@@ -10,5 +10,7 @@
   "fabric-data-attachment-api-v1.unknown-target.target-type.entity": "Entitás",
   "fabric-data-attachment-api-v1.unknown-target.target-type.global": "Globális",
   "fabric-data-attachment-api-v1.unknown-target.target-type.level": "Világ",
-  "fabric-data-attachment-api-v1.unknown-target.title": "Ismeretlen célhoz érkezett csatolmányváltozás!"
+  "fabric-data-attachment-api-v1.unknown-target.title": "Ismeretlen célhoz érkezett csatolmányváltozás!",
+  "fabric-data-attachment-api-v1.unknown-target.world": "Világ: %s",
+  "fabric-data-attachment-api-v1.unknown-target.target-type.world": "Világ"
 }

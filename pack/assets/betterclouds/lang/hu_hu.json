@@ -5,7 +5,7 @@
   "betterclouds.gui.issueReport.toast.sent": "Hibajelentés elküldve. Köszönjük!",
   "betterclouds.message.animationPaused": "Animáció szüneteltetve.",
   "betterclouds.message.animationResumed": "Animáció folytatva.",
-  "betterclouds.message.cloudsDisabledMessage": "§c§l[!]§r A Minecraft felhői ki vannak kapcsolva a Videobeállításokban, ami nem tűnik szándékosnak. A BC csak akkor jelenít meg felhőket, ha a felhők be vannak kapcsolva.",
+  "betterclouds.message.cloudsDisabledMessage": "§c§l[!]§r A Minecraft felhői ki vannak kapcsolva a Videobeállításokban, ami nem tűnik szándékosnak. A Better Clouds csak akkor jelenít meg felhőket, ha a felhők be vannak kapcsolva.",
   "betterclouds.message.configReloaded": "Beállítások újratöltve!",
   "betterclouds.message.crashMessage": "A Better Clouds hibába ütközött, ezért ki lett kapcsolva! Jelentsd ezt a fejlesztőnek, és §ncsatold a naplófájlodat§r.\n\nAz F3+T megnyomásával újratöltheted a forrásokat is, hogy a mod újra megpróbálja megjeleníteni a felhőket.",
   "betterclouds.message.dimensionAdded": "Dimenzió hozzáadva az aktív dimenziókhoz: %s.",
@@ -240,5 +240,15 @@
   "betterclouds.config.unit.blocks_per_second": "%s blokk/mp",
   "betterclouds.config.unit.degrees": "%s°",
   "betterclouds.config.unit.percent": "%s%%",
-  "betterclouds.config.unit.times": "%sx"
+  "betterclouds.config.unit.times": "%sx",
+  "betterclouds.config.entry.cloudDistance": "Felhőtávolság",
+  "betterclouds.config.entry.cloudDistance.description": "Azt állítja be, hány chunk távolságból jelennek meg a felhők. Megegyezik az azonos nevű vanilla beállítással",
+  "betterclouds.config.entry.depthTest": "Mélységteszt",
+  "betterclouds.config.entry.depthTest.description": "A felhők kitakarják-e egymást",
+  "betterclouds.config.unit.chunks": "%s chunk",
+  "betterclouds.config.entry.writeDepth": "Mélységpuffer írása",
+  "betterclouds.config.entry.writeDepth.description": "§7Csak OpenGL megjelenítővel§r Egyes shaderhatásokhoz szükséges",
+  "betterclouds.message.irisIncompatibleMessage": "A Better Clouds Blaze3D megjelenítője jelenleg nem működik együtt az Irisszel. Válts §nOpenGL§r megjelenítőre a teljesítménybeállításokban, és indítsd újra a játékot.",
+  "betterclouds.config.entry.tint": "Színezés",
+  "betterclouds.config.entry.tint.description": "A felhők színét állítja be"
 }

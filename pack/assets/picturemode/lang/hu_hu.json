@@ -47,5 +47,6 @@
   "picturemode.config.screenshotSettings.frameDelay.desc": "Hány képkockát várjon a képernyőkép elkészítése előtt.\n\nÁllíts ezen, ha grafikai hibák látszanak a képernyőképeken.",
   "picturemode.config.format.jpg.settings": "JPEG formátum beállításai",
   "picturemode.config.format.jpg.quality.name": "Minőség",
-  "picturemode.config.format.jpg.quality.desc": "A képernyőkép minősége JPEG használatakor. A jobb minőségű képek több lemezterületet foglalnak.\n\n(A 0 a legrosszabb, a 100 a legjobb minőség.)"
+  "picturemode.config.format.jpg.quality.desc": "A képernyőkép minősége JPEG használatakor. A jobb minőségű képek több lemezterületet foglalnak.\n\n(A 0 a legrosszabb, a 100 a legjobb minőség.)",
+  "gui.picturemode.shader.incompatible": "A szűrők nem működnek együtt a javított átlátszósággal. A szűrők használatához kapcsold ki."
 }

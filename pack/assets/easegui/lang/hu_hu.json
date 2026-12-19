@@ -168,5 +168,6 @@
   "easegui.screen_type.server_reconfig": "Szerver újrakonfigurálása",
   "easegui.screen_type.credits": "Közreműködők és licencek",
   "easegui.screen_type.container_generic": "Általános tárolók",
-  "easegui.screen_type.ease_gui_config": "EaseGUI beállításai"
+  "easegui.screen_type.ease_gui_config": "EaseGUI beállításai",
+  "easegui.screen_type.share_to_lan": "LAN-világ"
 }

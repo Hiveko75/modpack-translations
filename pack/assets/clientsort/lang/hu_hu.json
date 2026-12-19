@@ -204,5 +204,10 @@
   "payloadResult.clientsort.failure": "A szerveren váratlan hiba történt.",
   "payloadResult.clientsort.failure.unsupportedOp": "A szerver ebben a tárolóban nem támogatja ezt a műveletet.",
   "payloadResult.clientsort.failure.invalidData": "A szerver érvénytelen adatok miatt elutasította a műveletet.",
-  "payloadResult.clientsort.failure.inconsistentState": "A szerver a tároló ellentmondásos állapota miatt megszakította és kikapcsolta a műveletet."
+  "payloadResult.clientsort.failure.inconsistentState": "A szerver a tároló ellentmondásos állapota miatt megszakította és kikapcsolta a műveletet.",
+  "error.clientsort.resourceLocation.parse": "Érvénytelen erőforrás-azonosító",
+  "option.clientsort.bundlesUseLeftClick": "Batyuk bal kattintással",
+  "option.clientsort.bundlesUseLeftClick.tooltip": "Az 1.21.2-es és újabb verziókban a batyukba bal kattintással lehet pakolni, ami megzavarhatja a tárolóműveleteket. Ha 1.21.2-es vagy újabb szerveren játszol, kapcsold be.",
+  "option.clientsort.isolateKeybinds": "Billentyűk elkülönítése",
+  "option.clientsort.isolateKeybinds.tooltip": "Bekapcsolva a ClientSort megpróbálja kivenni a saját billentyűit a Minecraft billentyűtérképéből. Ez segíthet elkerülni az ütközéseket, de lehet, hogy nem működik együtt a billentyűrendszert módosító modokkal."
 }

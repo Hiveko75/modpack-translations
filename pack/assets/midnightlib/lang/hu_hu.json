@@ -11,5 +11,9 @@
   "midnightconfig.colorChooser.title": "Válassz színt",
   "midnightconfig.action.list_index": "Lista szerkesztése, index: %s",
   "midnightconfig.action.color_chooser": "Színválasztó megnyitása",
-  "midnightconfig.action.file_chooser": "Fájlválasztó megnyitása"
+  "midnightconfig.action.file_chooser": "Fájlválasztó megnyitása",
+  "midnightconfig.color_chooser.hue": "Árnyalat: %s",
+  "midnightconfig.color_chooser.saturation": "Telítettség: %s",
+  "midnightconfig.color_chooser.brightness": "Fényerő: %s",
+  "midnightconfig.color_chooser.title": "Válassz színt"
 }

@@ -217,5 +217,10 @@
   "options.salts_anti_aliasing.value.msaa_8x": "8x MSAA",
   "options.salts_anti_aliasing.tuning.hand_alpha_to_coverage": "Alpha to Coverage a kézben",
   "options.salts_anti_aliasing.tuning.hand_alpha_to_coverage.tooltip": "A kézben tartott, kivágott textúrájú tárgyakhoz (például levelekhez) MSAA-mintalefedettséget használ. A kevert átlátszóságú anyagok átlátszósága nem változik.",
-  "screen.salts_anti_aliasing.status.shader_pack": "Shadercsomag használata közben kikapcsolva"
+  "screen.salts_anti_aliasing.status.shader_pack": "Shadercsomag használata közben kikapcsolva",
+  "options.salts_anti_aliasing.mode.nis_sharpen": "NIS élesítés",
+  "options.salts_anti_aliasing.mode.nis_sharpen.summary": "A megjelenítés után élesítő lépést ad a képhez. Akkor válaszd, ha a kép kicsit lágynak tűnik, és a felbontás módosítása nélkül szeretnél élesebb képet. Előnye: határozottabb részletek és erősebb helyi kontraszt.",
+  "options.salts_anti_aliasing.mode.fsr1_rcas": "FSR1 + RCAS",
+  "options.salts_anti_aliasing.mode.fsr1_rcas.summary": "FSR1-gyel skáláz fel, majd adaptív élesítést ad hozzá. Akkor válaszd, ha az FSR1 gyorsítását szeretnéd, határozottabb végső képpel. Előnye: tisztább textúrák és élek, mint önmagában az FSR1-gyel.",
+  "options.salts_anti_aliasing.msaa_samples.tooltip.sodium": "Az MSAA ki van kapcsolva, amíg a Sodium be van töltve, mert a Sodium chunkmegjelenítője nem rajzol helyesen a mod MSAA-képpufferébe."
 }

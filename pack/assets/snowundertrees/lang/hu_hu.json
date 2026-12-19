@@ -1,0 +1,8 @@
+{
+  "snowundertrees.configuration.enable_biome_feature": "Biomfunkció bekapcsolása",
+  "snowundertrees.configuration.enable_biome_feature.tooltip": "Kapcsold ki, ha nem szeretnél havat a fák alá a chunkok első generálásakor.",
+  "snowundertrees.configuration.enable_when_snowing": "Bekapcsolás havazáskor",
+  "snowundertrees.configuration.enable_when_snowing.tooltip": "Kapcsold ki, ha nem szeretnéd, hogy havazáskor hó gyűljön a fák alatt.",
+  "snowundertrees.configuration.filtered_biomes": "Kizárt biomok",
+  "snowundertrees.configuration.filtered_biomes.tooltip": "Az ide írt azonosítójú biomokra nem hat a mod. Annak a biomnak az azonosítóját, amelyben éppen vagy, az F3 képernyőn találod. Például a Síkság biom azonosítója így néz ki: minecraft:plains"
+}

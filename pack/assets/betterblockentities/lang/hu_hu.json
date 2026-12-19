@@ -57,5 +57,8 @@
   "bbe.config.storage.main.misc.shademode.type.sodium": "Sodium",
   "bbe.config.storage.main.misc.shademode.type.vanilla": "Vanilla",
   "bbe.config.storage.main.misc.banner_pose": "Zászló állása",
-  "bbe.config.storage.main.misc.banner_pose.tooltip": "A zászló vásznát egy előre beállított helyzetbe forgatja"
+  "bbe.config.storage.main.misc.banner_pose.tooltip": "A zászló vásznát egy előre beállított helyzetbe forgatja",
+  "bbe.config.sodium.pagetext": "BBE beállításai",
+  "bbe.config.storage.main.optimize.bed": "Ágy optimalizálása",
+  "bbe.config.storage.main.optimize.bed.tooltip": "Az ágyak optimalizálásának be- vagy kikapcsolása"
 }

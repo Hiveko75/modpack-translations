@@ -33,5 +33,9 @@
   "config.emojitype.default_pack_name": "Saját csomag",
   "config.emojitype.default_pack_description": "Saját készítésű emojicsomag",
   "config.emojitype.pack_duplicate_title": "Már létező csomag",
-  "config.emojitype.pack_duplicate_message": "Már van ilyen nevű csomag: '%s'"
+  "config.emojitype.pack_duplicate_message": "Már van ilyen nevű csomag: '%s'",
+  "modmenu.descriptionTranslation.emojitype": "Mod, amellyel könnyebben írhatsz Minecraft-emojikat!",
+  "config.emojitype.title": "Emoji Type beállításai",
+  "config.emojitype.reset_all": "Visszaállítás",
+  "config.emojitype.save_and_quit": "Mentés és kilépés"
 }

@@ -31,10 +31,20 @@
   "rconfig.color.preset.defaults": "Alap",
   "rconfig.color.preset.recents": "Legutóbbiak",
   "rconfig.color.preset.mc_colors": "Szöveg színei",
-  "rconfig.ui.constant.select": "Kiválasztás",
+  "rconfig.ui.constant.link": "%s",
+  "rconfig.ui.constant.keybind.open": ">",
+  "rconfig.ui.constant.keybind.close": "<",
+  "rconfig.ui.constant.range": "%s",
+  "rconfig.ui.constant.range.max": "%s",
+  "rconfig.ui.constant.range.min": "%s",
+  "rconfig.ui.constant.eyedropper": "%s",
+  "rconfig.ui.constant.preset_selector.open": "[",
+  "rconfig.ui.constant.preset_selector.close": "]",
+  "rconfig.ui.constant.preset_selector": "%s",
+  "rconfig.ui.constant.link.open": "Hivatkozás megnyitása",
+  "rconfig.ui.constant.link.verification": "Biztos, hogy meg akarod nyitni ezt a hivatkozást?",
   "rconfig.ui.constant.none": "Nincs",
   "rconfig.ui.constant.remove": "Eltávolítás",
   "rconfig.ui.constant.search_placeholder": "Keresés...",
-  "rconfig.ui.constant.link.open": "Hivatkozás megnyitása",
-  "rconfig.ui.constant.link.verification": "Biztos, hogy meg akarod nyitni ezt a hivatkozást?"
+  "rconfig.ui.constant.select": "Kiválasztás"
 }

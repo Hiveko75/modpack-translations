@@ -40,10 +40,11 @@
   "neoforge.configuration.uitext.restart.server.text": "A módosított beállítások közül legalább egy csak a világ újratöltése után érvényesül.",
   "neoforge.configuration.uitext.restart.return": "Mellőzés",
   "neoforge.configuration.uitext.restart.return.tooltip": "A módosításaid csak újraindítás után érvényesülnek!",
-  "neoforge.configuration.uitext.type.synced": "Szinkronizált beállítások",
-  "neoforge.configuration.uitext.type.local": "Helyi beállítások",
-  "neoforge.configuration.uitext.title.synced": "%s szinkronizált beállításai",
-  "neoforge.configuration.uitext.title.local": "%s helyi beállításai",
+  "neoforge.configuration.uitext.breadcrumb": "%s §6§l>§r %s",
   "neoforge.configuration.uitext.local": "Helyi beállítások",
-  "neoforge.configuration.uitext.synced": "Szinkronizált beállítások"
+  "neoforge.configuration.uitext.synced": "Szinkronizált beállítások",
+  "neoforge.configuration.uitext.title.local": "%s helyi beállításai",
+  "neoforge.configuration.uitext.title.synced": "%s szinkronizált beállításai",
+  "neoforge.configuration.uitext.type.local": "Helyi beállítások",
+  "neoforge.configuration.uitext.type.synced": "Szinkronizált beállítások"
 }

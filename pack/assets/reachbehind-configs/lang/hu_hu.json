@@ -1,0 +1,19 @@
+{
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_block_clicks_through.tooltip": "§eAzok a felakasztott blokkok, amelyek átengedik a kattintást arra a blokkra, amelyhez rögzítve vannak.§r\n§6Csak akkor számít, ha olyan többjátékos szerveren játszol, amelyen nincs fent ez a mod. Minden más esetben a megfelelő címkét állítsd be.§r\n§eAlapérték: [#minecraft:banners, #fastitemframes:item_frames, #minecraft:wall_signs]§r",
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_entity_clicks_through.tooltip": "§eAzok a felakasztott entitások, amelyek átengedik a kattintást arra a blokkra, amelyhez rögzítve vannak.§r\n§6Csak akkor számít, ha olyan többjátékos szerveren játszol, amelyen nincs fent ez a mod. Minden más esetben a megfelelő címkét állítsd be.§r\n§eAlapérték: [minecraft:glow_item_frame, minecraft:item_frame, #fastitemframes:item_frames]§r",
+  "reachbehind.configuration.option.reachbehind.common.toml.requires_empty_hand.tooltip": "§eCsak üres kézzel kattinthatsz át a rögzített blokkokon.§r\n§6Így a rögzített blokkot továbbra is használhatod, például festéket vagy tintát tehetsz a táblákra.§r\n§eAlapérték: true§r\n§6Újraindítást igényel: világ§r",
+  "reachbehind.configuration.pass_clicks_to_attached_block.tooltip": "§eHa egy rögzített blokkra kattintasz, előbb a tartóblokkal próbál meg kölcsönhatásba lépni, és csak utána a megkattintott blokkal.§r\n§6Így a rögzített ládákat és barkácsasztalokat is kinyithatod anélkül, hogy közvetlenül rájuk kattintanál.§r",
+  "reachbehind.configuration.section.reachbehind.client.toml": "%s kliensbeállításai",
+  "reachbehind.configuration.section.reachbehind.common.toml": "%s közös beállításai",
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_block_clicks_through": "Átengedő blokkok",
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_block_clicks_through.button": "Szerkesztés",
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_entity_clicks_through": "Átengedő entitások",
+  "reachbehind.configuration.option.reachbehind.client.toml.passes_entity_clicks_through.button": "Szerkesztés",
+  "reachbehind.configuration.option.reachbehind.common.toml.requires_empty_hand": "Csak üres kézzel",
+  "reachbehind.configuration.option.reachbehind.common.toml.requires_empty_hand.button": "Szerkesztés",
+  "reachbehind.configuration.pass_clicks_to_attached_block": "Kattintás a tartóblokkra",
+  "reachbehind.configuration.pass_clicks_to_attached_block.button": "Szerkesztés",
+  "reachbehind.configuration.section.reachbehind.client.toml.title": "%s kliensbeállításai",
+  "reachbehind.configuration.section.reachbehind.common.toml.title": "%s közös beállításai",
+  "reachbehind.configuration.title": "%s beállításai"
+}

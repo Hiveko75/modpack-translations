@@ -88,5 +88,6 @@
   "pf.update.text": "Presence Footsteps %s",
   "pf.update.checking": "Frissítések keresése...",
   "pf.update.updates_available": "Frissítés érhető el!\n Presence Footsteps %s, MC%s",
-  "pf.update.up_to_date": "Nincs újabb verzió"
+  "pf.update.up_to_date": "Nincs újabb verzió",
+  "key.category.presencefootsteps": "Presence Footsteps"
 }

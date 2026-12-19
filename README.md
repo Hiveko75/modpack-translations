@@ -68,9 +68,11 @@ had typos or Title Case (Xaero's Minimap, Iris, Mod Menu).
   subtitles, death messages) are changed to match, and so is the Pale Garden: Fakó liget ("fakó" as on Bedrock's
   camp map, "liget" as in Java's Sápadt liget), also in mod texts. Armor trims take Bedrock's short names as
   "… páncéldísz" (Villám-páncéldísz, Torony-páncéldísz…). Kept from Java on purpose: the "páncél" names
-  (lópáncél, farkaspáncél, páncélállvány; Bedrock says vértezet), Lángpallos (Fire Aspect), Sorvadás (the
+  (lópáncél, farkaspáncél, páncélállvány; Bedrock says vértezet), Sorvadás (the
   Wither effect), Netheritrúd, and "nether" wherever Bedrock wrongly wrote "netherit" (Nethertégla,
   Netherrügyek). "Nether" stays Nether; only Traveler's Titles shows "Alvilág" when you enter it.
+  Lure, Wind Burst and Fire Aspect (Műcsali, Széllöket, Tűzpenge) are named in the packs' Blob's Ench Icons
+  file, with its icons, not here.
 
 ## What is translated
 

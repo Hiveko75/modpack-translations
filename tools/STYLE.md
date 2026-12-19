@@ -22,6 +22,11 @@ buttons, in tooltips, on the HUD, in toasts and in chat, next to Minecraft's own
 3. **Names of blocks, items, mobs, effects and biomes**:
    - in the pack and in our mods: the names the pack uses. The pack changes about 240 Java names to Minecraft
      Bedrock's (Boldog Ghast, Sorvasztó, Fakótölgy…); the source is `pack/assets/minecraft/lang/hu_hu.json`.
+   - three enchantment names are ours too but are **not** in the pack: Lure = **Műcsali**, Wind Burst =
+     **Széllöket**, Fire Aspect = **Tűzpenge** (Hiveko, 28 Nov 2026; Java says Csalétek, Förgeteg, Lángpallos).
+     They live in the patched `Blob's Ench Icons 1.2.2.zip` of every Vanilla Finest pack (all six), because
+     that pack sets the enchantment names with their icons. The six copies must carry the same three names;
+     never "correct" them back to Java's. Mending stays Önjavítás.
    - in the shader menus, which also go to players without our pack: Java's names, except Fakó liget (Pale
      Garden) and Endportál (End Portal), as in our pack.
 4. **Don't translate names**: mod and product names (Sodium, Iris, Voxy, Jade, Xaero's Minimap, Mod Menu,

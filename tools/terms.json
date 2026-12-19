@@ -294,7 +294,15 @@
       "en": "\\bsingle ?player\\b",
       "game": [
         "menu.singleplayer"
-      ]
+      ],
+      "extra": {
+        "cs_cz": [
+          "hře jednoho hráče"
+        ],
+        "uk_ua": [
+          "грі наодинці"
+        ]
+      }
     },
     "multiplayer": {
       "en": "\\bmulti ?player\\b",
@@ -615,6 +623,18 @@
       "en": "\\braids?\\b",
       "game": [
         "event.minecraft.raid"
+      ]
+    },
+    "enderman": {
+      "en": "\\benderm[ae]n\\b",
+      "game": [
+        "entity.minecraft.enderman"
+      ]
+    },
+    "open to lan": {
+      "en": "\\bopen to lan\\b",
+      "game": [
+        "menu.shareToLan"
       ]
     }
   },

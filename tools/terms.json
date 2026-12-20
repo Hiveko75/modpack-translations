@@ -765,6 +765,61 @@
           "半磚"
         ]
       }
+    },
+    "walking speed": {
+      "en": "\\bwalking speed\\b",
+      "game": [],
+      "_note": "Not a text of the game. The forms are the ones the Keycaps tip for Scroll Walk has used in the packs since November 2026 ('change your walking speed'), kept so that Convenience Tweaks' walking speed tweak and the tips say the same.",
+      "extra": {
+        "hu_hu": [
+          "járási sebesség"
+        ],
+        "cs_cz": [
+          "rychlost chůze"
+        ],
+        "de_de": [
+          "Gehgeschwindigkeit"
+        ],
+        "es_es": [
+          "velocidad al andar"
+        ],
+        "fr_fr": [
+          "vitesse de marche"
+        ],
+        "it_it": [
+          "velocità di camminata"
+        ],
+        "ja_jp": [
+          "歩く速さ"
+        ],
+        "ko_kr": [
+          "걷는 속도"
+        ],
+        "nl_nl": [
+          "loopsnelheid"
+        ],
+        "pl_pl": [
+          "prędkość chodu"
+        ],
+        "pt_br": [
+          "velocidade de caminhada"
+        ],
+        "ru_ru": [
+          "скорость ходьбы"
+        ],
+        "tr_tr": [
+          "yürüme hızı"
+        ],
+        "uk_ua": [
+          "швидкість ходьби"
+        ],
+        "zh_cn": [
+          "行走速度"
+        ],
+        "zh_tw": [
+          "行走速度"
+        ]
+      }
     }
   },
   "_dropped": {

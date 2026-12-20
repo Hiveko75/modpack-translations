@@ -820,6 +820,67 @@
           "行走速度"
         ]
       }
+    },
+    "mace": {
+      "en": "\\bmaces?\\b",
+      "game": [
+        "item.minecraft.mace"
+      ]
+    },
+    "pvp": {
+      "en": "\\bpvp\\b",
+      "game": [],
+      "_note": "The game writes it PvP or PVP in most languages (gamerule.pvp, mco.configure.world.pvp) and spells it out in a few (Italian 'Combattimento tra giocatori', Chinese, Korean, German and Spanish beside the short form). Our texts keep the short form everywhere, as players know it; Spanish adds the game's JcJ.",
+      "extra": {
+        "hu_hu": [
+          "PvP"
+        ],
+        "cs_cz": [
+          "PvP"
+        ],
+        "de_de": [
+          "PvP"
+        ],
+        "es_es": [
+          "PvP"
+        ],
+        "fr_fr": [
+          "PvP"
+        ],
+        "it_it": [
+          "PvP"
+        ],
+        "ja_jp": [
+          "PvP"
+        ],
+        "ko_kr": [
+          "PvP"
+        ],
+        "nl_nl": [
+          "PvP"
+        ],
+        "pl_pl": [
+          "PvP"
+        ],
+        "pt_br": [
+          "PvP"
+        ],
+        "ru_ru": [
+          "PvP"
+        ],
+        "tr_tr": [
+          "PvP"
+        ],
+        "uk_ua": [
+          "PvP"
+        ],
+        "zh_cn": [
+          "PvP"
+        ],
+        "zh_tw": [
+          "PvP"
+        ]
+      }
     }
   },
   "_dropped": {

@@ -881,6 +881,195 @@
           "PvP"
         ]
       }
+    },
+    "armor": {
+      "en": "\\barmou?r\\b(?! trims?| stands?)",
+      "game": [],
+      "_note": "Worn armor as gear. The game's attribute.name.armor means armor points in several languages (fr points d'armure, nl harnaspunten, ja 防御力, zh_cn 护甲值), so the forms are the word for the gear in advancements.story.obtain_armor.description. Hungarian: tools/STYLE.md.",
+      "extra": {
+        "hu_hu": [
+          "páncél"
+        ],
+        "cs_cz": [
+          "zbroj"
+        ],
+        "de_de": [
+          "Rüstung"
+        ],
+        "es_es": [
+          "armadura"
+        ],
+        "fr_fr": [
+          "armure"
+        ],
+        "it_it": [
+          "armatura"
+        ],
+        "ja_jp": [
+          "防具"
+        ],
+        "ko_kr": [
+          "갑옷"
+        ],
+        "nl_nl": [
+          "harnas"
+        ],
+        "pl_pl": [
+          "zbroja"
+        ],
+        "pt_br": [
+          "armadura"
+        ],
+        "ru_ru": [
+          "броня"
+        ],
+        "tr_tr": [
+          "zırh"
+        ],
+        "uk_ua": [
+          "обладунки"
+        ],
+        "zh_cn": [
+          "盔甲"
+        ],
+        "zh_tw": [
+          "盔甲"
+        ]
+      }
+    },
+    "durability": {
+      "en": "\\bdurability\\b",
+      "game": [
+        "item.durability"
+      ],
+      "_note": "The game's text is 'Durability: %s / %s'; the four languages checked as whole strings get the bare word. Ukrainian: the genitive міцності changes the vowel, so the shortened game word would not match it.",
+      "extra": {
+        "ja_jp": [
+          "耐久値"
+        ],
+        "ko_kr": [
+          "내구도"
+        ],
+        "zh_cn": [
+          "耐久度"
+        ],
+        "zh_tw": [
+          "耐久度"
+        ],
+        "uk_ua": [
+          "міцност"
+        ]
+      }
+    },
+    "boots": {
+      "en": "\\bboots\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in its boots names (item.minecraft.iron_boots: Iron Boots).",
+      "extra": {
+        "hu_hu": [
+          "csizma"
+        ],
+        "cs_cz": [
+          "boty"
+        ],
+        "de_de": [
+          "Stiefel"
+        ],
+        "es_es": [
+          "botas"
+        ],
+        "fr_fr": [
+          "bottes"
+        ],
+        "it_it": [
+          "stivali"
+        ],
+        "ja_jp": [
+          "ブーツ"
+        ],
+        "ko_kr": [
+          "부츠"
+        ],
+        "nl_nl": [
+          "laarzen"
+        ],
+        "pl_pl": [
+          "buty"
+        ],
+        "pt_br": [
+          "botas"
+        ],
+        "ru_ru": [
+          "ботинки"
+        ],
+        "tr_tr": [
+          "çizme"
+        ],
+        "uk_ua": [
+          "чоботи"
+        ],
+        "zh_cn": [
+          "靴子"
+        ],
+        "zh_tw": [
+          "靴子"
+        ]
+      }
+    },
+    "helmet": {
+      "en": "\\bhelmets?\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in its helmet names (item.minecraft.iron_helmet: Iron Helmet).",
+      "extra": {
+        "hu_hu": [
+          "sisak"
+        ],
+        "cs_cz": [
+          "helma"
+        ],
+        "de_de": [
+          "Helm"
+        ],
+        "es_es": [
+          "casco"
+        ],
+        "fr_fr": [
+          "casque"
+        ],
+        "it_it": [
+          "elmo"
+        ],
+        "ja_jp": [
+          "ヘルメット"
+        ],
+        "ko_kr": [
+          "투구"
+        ],
+        "nl_nl": [
+          "helm"
+        ],
+        "pl_pl": [
+          "hełm"
+        ],
+        "pt_br": [
+          "capacete"
+        ],
+        "ru_ru": [
+          "шлем"
+        ],
+        "tr_tr": [
+          "miğfer"
+        ],
+        "uk_ua": [
+          "шолом"
+        ],
+        "zh_cn": [
+          "头盔"
+        ],
+        "zh_tw": [
+          "頭盔"
+        ]
+      }
     }
   },
   "_dropped": {

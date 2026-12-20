@@ -692,6 +692,79 @@
           "盔甲紋樣"
         ]
       }
+    },
+    "fire": {
+      "en": "(?<!\\bcan )\\bfire\\b",
+      "game": [
+        "block.minecraft.fire"
+      ],
+      "_note": "The fire block, not the verb (Keycaps: 'two actions ... can fire at the same time'), which the pattern leaves out. Polish, Russian and Ukrainian need their other case forms (ognia, огня, вогню), which the stem of the game's word does not cover.",
+      "extra": {
+        "pl_pl": [
+          "ogni"
+        ],
+        "ru_ru": [
+          "огн"
+        ],
+        "uk_ua": [
+          "вогн"
+        ]
+      }
+    },
+    "slab": {
+      "en": "\\bslabs?\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in its slab names (block.minecraft.oak_slab: Oak Slab).",
+      "extra": {
+        "hu_hu": [
+          "lap"
+        ],
+        "cs_cz": [
+          "půlblok"
+        ],
+        "de_de": [
+          "Stufe"
+        ],
+        "es_es": [
+          "losa"
+        ],
+        "fr_fr": [
+          "dalle"
+        ],
+        "it_it": [
+          "lastra"
+        ],
+        "ja_jp": [
+          "ハーフブロック"
+        ],
+        "ko_kr": [
+          "반 블록"
+        ],
+        "nl_nl": [
+          "plaat"
+        ],
+        "pl_pl": [
+          "płyt"
+        ],
+        "pt_br": [
+          "laje"
+        ],
+        "ru_ru": [
+          "плит"
+        ],
+        "tr_tr": [
+          "basamak"
+        ],
+        "uk_ua": [
+          "плит"
+        ],
+        "zh_cn": [
+          "台阶"
+        ],
+        "zh_tw": [
+          "半磚"
+        ]
+      }
     }
   },
   "_dropped": {

@@ -636,6 +636,62 @@
       "game": [
         "menu.shareToLan"
       ]
+    },
+    "armor trim": {
+      "en": "\\barmou?r trims?\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in the game's armor trim names (trim_pattern.minecraft.*: Coast Armor Trim and the others). Languages whose trim names say only 'ornament' (cs, fr, it, ja, pt_br, ru) may add the word for armor.",
+      "extra": {
+        "hu_hu": [
+          "páncéldísz"
+        ],
+        "cs_cz": [
+          "ornament"
+        ],
+        "de_de": [
+          "Rüstungsbesatz",
+          "Rüstungsbesätze"
+        ],
+        "es_es": [
+          "diseño de armadura"
+        ],
+        "fr_fr": [
+          "ornement"
+        ],
+        "it_it": [
+          "ornament"
+        ],
+        "ja_jp": [
+          "装飾"
+        ],
+        "ko_kr": [
+          "갑옷 장식"
+        ],
+        "nl_nl": [
+          "harnasversiering"
+        ],
+        "pl_pl": [
+          "zdobienie zbroi"
+        ],
+        "pt_br": [
+          "enfeite"
+        ],
+        "ru_ru": [
+          "отделк"
+        ],
+        "tr_tr": [
+          "zırh süsleme"
+        ],
+        "uk_ua": [
+          "орнамент обладунків"
+        ],
+        "zh_cn": [
+          "盔甲纹饰"
+        ],
+        "zh_tw": [
+          "盔甲紋樣"
+        ]
+      }
     }
   },
   "_dropped": {

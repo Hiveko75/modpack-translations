@@ -81,7 +81,7 @@ instance). The module maps such an English name back to the block (from the en_u
 the current language's name. Only the shown text changes; ESM's saved names and muffled blocks stay as they are.
 Searching still matches ESM's saved (English) names.
 
-## Gnetum module (needs Gnetum 4.6.5; all versions)
+## Gnetum module (needs Gnetum 4.7.0; all versions)
 
 Gnetum's page in Sodium's Video Settings (*Gnetum*: General, Elements) follows the current language. Gnetum
 builds the page once, when the game has loaded, and turns its HUD element names and their tooltips into

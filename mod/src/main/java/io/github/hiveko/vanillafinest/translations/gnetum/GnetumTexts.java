@@ -5,7 +5,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 
 /**
- * Gnetum module: Gnetum 4.6.5 builds its page in Sodium's Video Settings once, when the game has loaded, and
+ * Gnetum module: Gnetum (4.6.5 and 4.7.0 alike) builds its page in Sodium's Video Settings once, when the game has loaded, and
  * turns its HUD element names (and their tooltips) into plain text then. A language chosen later, like the
  * one the setup screen adds on a first start, or a resource pack added later, never reached them until a
  * restart. {@code mixin.gnetum.GnetumSodiumPageMixin} gives Sodium texts that are looked up each time they are

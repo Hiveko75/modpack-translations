@@ -39,6 +39,11 @@
   ("Lépésenkénti görgetések összevonása").
 - **Gnetum 4.7.0** (14 Dec): Hungarian for its new option "Auto-Disable If Slower" and its tooltip
   ("Kikapcsolás, ha lassít").
+- **Gnetum module works with Gnetum 4.7.0** (20 Dec): since the packs took Gnetum 4.7.0 on 14 Dec the module was
+  off, because it only accepts the version it was made for (4.6.5), so Gnetum's page in Video Settings showed its
+  element list in the language the game had loaded with. In 4.7.0 the "3 passes" formatter has another internal
+  name (`lambda$registerConfigLate$5`, was `$2`); the rest of the page code is the same in all six Minecraft
+  versions. The module now needs 4.7.0.
 - **Emoji Type instead of Twemoji:** the packs replaced Twemoji and BaguetteLib with Emoji Type, so their Hungarian
   is gone (Twemoji's texts, its Mod Menu description and Gnetum's "Emojieső" element, BaguetteLib's description) and
   Emoji Type's emoji pack screens (35 texts) and Mod Menu description are in Hungarian.

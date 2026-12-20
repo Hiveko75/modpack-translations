@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Map;
 
 /**
- * Gnetum 4.6.5's page in Sodium's Video Settings follows the current language ({@link GnetumTexts}): the HUD
+ * Gnetum 4.7.0's page in Sodium's Video Settings follows the current language ({@link GnetumTexts}): the HUD
  * element names and their tooltips, which Gnetum made into plain text when the game loaded, and the page
  * names "General" / "Elements" and the "3 passes" value, which are English in its code. Targeted by name
  * (the targets name no Minecraft class, so nothing needs remapping on 1.21.x); "gnetum" module.
@@ -36,8 +36,12 @@ public abstract class GnetumSodiumPageMixin {
         return GnetumTexts.text("page.elements", name.getString());
     }
 
-    /** "Number of Passes" value: "3 passes". */
-    @Inject(method = "lambda$registerConfigLate$2", at = @At("HEAD"), cancellable = true)
+    /**
+     * "Number of Passes" value: "3 passes". The formatter is a lambda, so its name depends on the Gnetum version:
+     * lambda$registerConfigLate$5 in 4.7.0 (it was $2 in 4.6.5, before the "Auto-Disable If Slower" option added
+     * three lambdas in front of it). The module only runs with the version in the modules list.
+     */
+    @Inject(method = "lambda$registerConfigLate$5", at = @At("HEAD"), cancellable = true)
     private static void vanillaFinest$passes(int passes, CallbackInfoReturnable<Component> cir) {
         cir.setReturnValue(GnetumTexts.text("passes", passes + " passes", passes));
     }

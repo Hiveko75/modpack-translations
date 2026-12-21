@@ -635,7 +635,12 @@
       "en": "\\bopen to lan\\b",
       "game": [
         "menu.shareToLan"
-      ]
+      ],
+      "extra": {
+        "ko_kr": [
+          "LAN 서버로 연"
+        ]
+      }
     },
     "armor trim": {
       "en": "\\barmou?r trims?\\b",
@@ -1068,6 +1073,89 @@
         ],
         "zh_tw": [
           "頭盔"
+        ]
+      }
+    },
+    "happy ghast": {
+      "en": "\\bhappy ghasts?\\b",
+      "game": [
+        "entity.minecraft.happy_ghast"
+      ],
+      "_note": "The pack's Hungarian name is Boldog Ghast (Bedrock's), Java's is Vidám Ghast; our mods use the pack's. Czech: the game's own name is spelled Štastný ghast; running text uses the regular spelling šťastný and its cases.",
+      "extra": {
+        "hu_hu": [
+          "Boldog Ghast"
+        ],
+        "cs_cz": [
+          "šťastný ghast",
+          "šťastného ghasta"
+        ]
+      }
+    },
+    "lead": {
+      "en": "\\bleads?\\b",
+      "game": [
+        "item.minecraft.lead"
+      ]
+    },
+    "walk forward": {
+      "en": "\\bwalk forward\\b",
+      "game": [
+        "key.forward"
+      ]
+    },
+    "harness": {
+      "en": "\\bharness(es|ed)?\\b",
+      "game": [],
+      "_note": "The game only has the sixteen coloured harness items (item.minecraft.white_harness and so on); the forms are those names without the colour.",
+      "extra": {
+        "hu_hu": [
+          "hám"
+        ],
+        "cs_cz": [
+          "postroj"
+        ],
+        "de_de": [
+          "Geschirr"
+        ],
+        "es_es": [
+          "arnés"
+        ],
+        "fr_fr": [
+          "harnais"
+        ],
+        "it_it": [
+          "imbracatura"
+        ],
+        "ja_jp": [
+          "ハーネス"
+        ],
+        "ko_kr": [
+          "하네스"
+        ],
+        "nl_nl": [
+          "tuig"
+        ],
+        "pl_pl": [
+          "uprząż"
+        ],
+        "pt_br": [
+          "arreio"
+        ],
+        "ru_ru": [
+          "упряжь"
+        ],
+        "tr_tr": [
+          "dizgin"
+        ],
+        "uk_ua": [
+          "упряж"
+        ],
+        "zh_cn": [
+          "挽具"
+        ],
+        "zh_tw": [
+          "帽鞍"
         ]
       }
     }

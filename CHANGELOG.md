@@ -3,7 +3,7 @@
 ## 1.1.0
 
 - **Mod icon of its own:** a globe with a speech bubble on orange, in the pixel style of the other Vanilla Finest mods, in
-  place of the modpack's grass block. (22 Dec, not in the released files yet.)
+  place of the modpack's grass block. (22 Dec.)
 - **Every mod text of the six packs has Hungarian now**: 1,284 texts in 63 mods were added. (Added on 19 Dec with
   the four entries below it; the 1.1.0 files were replaced.) The mod files
   of all six packs (26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1) were read; a text counts as missing when neither

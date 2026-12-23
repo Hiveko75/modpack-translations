@@ -1104,6 +1104,78 @@
         "selectWorld.gameMode"
       ]
     },
+    "banner": {
+      "en": "\\bbanners?\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "zászló"
+        ],
+        "de_de": [
+          "Banner"
+        ],
+        "es_es": [
+          "estandarte"
+        ],
+        "fr_fr": [
+          "bannière"
+        ],
+        "it_it": [
+          "stendardo"
+        ],
+        "pl_pl": [
+          "sztandar"
+        ],
+        "cs_cz": [
+          "prapor"
+        ],
+        "ru_ru": [
+          "флаг"
+        ],
+        "uk_ua": [
+          "стяг"
+        ],
+        "tr_tr": [
+          "sancak"
+        ],
+        "nl_nl": [
+          "banier"
+        ],
+        "pt_br": [
+          "estandarte"
+        ],
+        "ja_jp": [
+          "旗"
+        ],
+        "ko_kr": [
+          "현수막"
+        ],
+        "zh_cn": [
+          "旗帜"
+        ],
+        "zh_tw": [
+          "旗幟"
+        ]
+      }
+    },
+    "furnace": {
+      "en": "\\bfurnaces?\\b",
+      "game": [
+        "block.minecraft.furnace"
+      ]
+    },
+    "item frame": {
+      "en": "(?<!new )\\bitem frames?\\b",
+      "game": [
+        "item.minecraft.item_frame"
+      ]
+    },
+    "sign": {
+      "en": "\\bsigns?\\b",
+      "game": [
+        "item.minecraft.sign"
+      ]
+    },
     "night vision": {
       "en": "\\bnight vision\\b",
       "game": [

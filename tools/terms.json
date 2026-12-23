@@ -1098,6 +1098,18 @@
         "item.minecraft.lead"
       ]
     },
+    "game mode": {
+      "en": "\\bgame modes?\\b",
+      "game": [
+        "selectWorld.gameMode"
+      ]
+    },
+    "night vision": {
+      "en": "\\bnight vision\\b",
+      "game": [
+        "effect.minecraft.night_vision"
+      ]
+    },
     "walk forward": {
       "en": "\\bwalk forward\\b",
       "game": [

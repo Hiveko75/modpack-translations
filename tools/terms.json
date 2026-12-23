@@ -1242,6 +1242,121 @@
           "帽鞍"
         ]
       }
+    },
+    "rain": {
+      "en": "\\brain\\b",
+      "game": [],
+      "_note": "The game's words from 'Set the weather to rain' and the 'Rain falls' subtitle, in the form a sentence uses.",
+      "extra": {
+        "hu_hu": [
+          "eső"
+        ],
+        "de_de": [
+          "Regen"
+        ],
+        "fr_fr": [
+          "pluie"
+        ],
+        "es_es": [
+          "lluvia"
+        ],
+        "it_it": [
+          "pioggia",
+          "piove"
+        ],
+        "pl_pl": [
+          "deszcz"
+        ],
+        "cs_cz": [
+          "déšť",
+          "dešti",
+          "deště"
+        ],
+        "ru_ru": [
+          "дожд"
+        ],
+        "uk_ua": [
+          "дощ"
+        ],
+        "tr_tr": [
+          "yağmur"
+        ],
+        "nl_nl": [
+          "regen"
+        ],
+        "pt_br": [
+          "chuva"
+        ],
+        "ja_jp": [
+          "雨"
+        ],
+        "ko_kr": [
+          "비가",
+          "비의",
+          "빗"
+        ],
+        "zh_cn": [
+          "雨"
+        ],
+        "zh_tw": [
+          "雨"
+        ]
+      }
+    },
+    "thunderstorm": {
+      "en": "\\bthunderstorms?\\b",
+      "game": [],
+      "_note": "The game's words from 'Set the weather to rain and thunder' (/weather thunder).",
+      "extra": {
+        "hu_hu": [
+          "vihar"
+        ],
+        "de_de": [
+          "Gewitter"
+        ],
+        "fr_fr": [
+          "orage"
+        ],
+        "es_es": [
+          "tormenta"
+        ],
+        "it_it": [
+          "temporale"
+        ],
+        "pl_pl": [
+          "burz"
+        ],
+        "cs_cz": [
+          "bouřk"
+        ],
+        "ru_ru": [
+          "гроз"
+        ],
+        "uk_ua": [
+          "гроз"
+        ],
+        "tr_tr": [
+          "fırtına"
+        ],
+        "nl_nl": [
+          "onweer"
+        ],
+        "pt_br": [
+          "temporal"
+        ],
+        "ja_jp": [
+          "雷雨"
+        ],
+        "ko_kr": [
+          "폭풍우"
+        ],
+        "zh_cn": [
+          "雷雨"
+        ],
+        "zh_tw": [
+          "雷雨"
+        ]
+      }
     }
   },
   "_dropped": {

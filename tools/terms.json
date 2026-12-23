@@ -1293,7 +1293,9 @@
         "ko_kr": [
           "비가",
           "비의",
-          "빗"
+          "빗",
+          "비와",
+          "검은 비"
         ],
         "zh_cn": [
           "雨"
@@ -1302,6 +1304,13 @@
           "雨"
         ]
       }
+    },
+    "pale garden": {
+      "en": "\\bpale gardens?\\b",
+      "game": [
+        "biome.minecraft.pale_garden"
+      ],
+      "extra": {}
     },
     "thunderstorm": {
       "en": "\\bthunderstorms?\\b",

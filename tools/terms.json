@@ -1366,6 +1366,226 @@
           "雷雨"
         ]
       }
+    },
+    "crosshair": {
+      "en": "\\bcrosshairs?\\b",
+      "game": [
+        "options.attack.crosshair"
+      ]
+    },
+    "stairs": {
+      "en": "\\bstairs\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in its block names (block.minecraft.oak_stairs: Oak Stairs).",
+      "extra": {
+        "hu_hu": [
+          "lépcső"
+        ],
+        "cs_cz": [
+          "schod"
+        ],
+        "de_de": [
+          "Treppe"
+        ],
+        "es_es": [
+          "escalera"
+        ],
+        "fr_fr": [
+          "escalier"
+        ],
+        "it_it": [
+          "scalini"
+        ],
+        "ja_jp": [
+          "階段"
+        ],
+        "ko_kr": [
+          "계단"
+        ],
+        "nl_nl": [
+          "trap"
+        ],
+        "pl_pl": [
+          "schod"
+        ],
+        "pt_br": [
+          "escada"
+        ],
+        "ru_ru": [
+          "ступеньк"
+        ],
+        "tr_tr": [
+          "merdiven"
+        ],
+        "uk_ua": [
+          "сход"
+        ],
+        "zh_cn": [
+          "楼梯"
+        ],
+        "zh_tw": [
+          "階梯"
+        ]
+      }
+    },
+    "fence": {
+      "en": "\\bfences?\\b",
+      "game": [],
+      "_note": "The game has no text with only this word; the forms are the word in its block names (block.minecraft.oak_fence: Oak Fence).",
+      "extra": {
+        "hu_hu": [
+          "kerítés"
+        ],
+        "cs_cz": [
+          "plot"
+        ],
+        "de_de": [
+          "Zaun",
+          "Zäun"
+        ],
+        "es_es": [
+          "valla"
+        ],
+        "fr_fr": [
+          "barrière"
+        ],
+        "it_it": [
+          "staccionat"
+        ],
+        "ja_jp": [
+          "フェンス"
+        ],
+        "ko_kr": [
+          "울타리"
+        ],
+        "nl_nl": [
+          "hek"
+        ],
+        "pl_pl": [
+          "płot"
+        ],
+        "pt_br": [
+          "cerca"
+        ],
+        "ru_ru": [
+          "забор"
+        ],
+        "tr_tr": [
+          "çit"
+        ],
+        "uk_ua": [
+          "паркан"
+        ],
+        "zh_cn": [
+          "栅栏"
+        ],
+        "zh_tw": [
+          "柵欄"
+        ]
+      }
+    },
+    "torch": {
+      "en": "\\btorch(?:es)?\\b",
+      "game": [
+        "block.minecraft.torch"
+      ]
+    },
+    "off hand": {
+      "en": "\\boff[ -]?hand\\b",
+      "game": [],
+      "_note": "The word in item.modifiers.offhand (When in Off Hand:), without the rest of that text. Hungarian as in our pack: másik kéz.",
+      "extra": {
+        "hu_hu": [
+          "másik kéz"
+        ],
+        "cs_cz": [
+          "druhé ru"
+        ],
+        "de_de": [
+          "Zweithand"
+        ],
+        "es_es": [
+          "mano secundaria"
+        ],
+        "fr_fr": [
+          "main secondaire"
+        ],
+        "it_it": [
+          "mano secondaria"
+        ],
+        "ja_jp": [
+          "オフハンド"
+        ],
+        "ko_kr": [
+          "다른 손"
+        ],
+        "nl_nl": [
+          "secundaire hand"
+        ],
+        "pl_pl": [
+          "drugiej ręk"
+        ],
+        "pt_br": [
+          "mão secundária"
+        ],
+        "ru_ru": [
+          "второстепенной рук"
+        ],
+        "tr_tr": [
+          "diğer el"
+        ],
+        "uk_ua": [
+          "іншої рук"
+        ],
+        "zh_cn": [
+          "副手"
+        ],
+        "zh_tw": [
+          "非慣用手"
+        ]
+      }
+    },
+    "armor stand": {
+      "en": "\\barmou?r stands?\\b",
+      "game": [
+        "item.minecraft.armor_stand"
+      ]
+    },
+    "bucket": {
+      "en": "\\bbuckets?\\b",
+      "game": [
+        "item.minecraft.bucket"
+      ],
+      "_note": "Chinese names the plain bucket 铁桶 and 鐵桶 (iron bucket); every kind of bucket is 桶.",
+      "extra": {
+        "ru_ru": [
+          "вёдр"
+        ],
+        "zh_cn": [
+          "桶"
+        ],
+        "zh_tw": [
+          "桶"
+        ]
+      }
+    },
+    "spawn egg": {
+      "en": "\\bspawn eggs?\\b",
+      "game": [
+        "itemGroup.spawnEggs"
+      ],
+      "_note": "Spanish names the tab Criaturas; the eggs in a list of items are huevos generadores.",
+      "extra": {
+        "es_es": [
+          "huevo generador"
+        ]
+      }
+    },
+    "attack key": {
+      "en": "\\battack/destroy\\b",
+      "game": [
+        "key.attack"
+      ]
     }
   },
   "_dropped": {

@@ -149,6 +149,7 @@ buttons only (tooltips: égbolt, or "egyéni égbolt" for a resource pack's or m
 | Glow / Glowing, Emissive / Emission | ragyogás / világító (Világító ércek, Világító virágok) / fénykibocsátás |
 | Fog / Atmosphere / Atmospheric fog / Border fog / Cave fog | köd / légkör / légköri köd / peremköd / barlangi köd |
 | Water fog / Underwater fog | Víz opálossága / Víz alatti opálosság (not köd) |
+| Haze / Haze ring / Band of haze | pára (Alvilági pára, Felszíni pára, légpára) / páragyűrű (the setting of Presentation Tweaks and Sky Fade, and every text that means it) / párasáv (only where the English describes a band of haze at the horizon) (24 Dec) |
 | Smoke | "füst" only where something burns; swirling haze is pára or köd ("Párás fénynyalábok", Nether Storm "füstszerű, térhatású pára", "Gomolygó barlangi köd"; 13 Dec) |
 | Volumetric / Volumetrics | térhatású (térhatású köd, felhők) / Térhatás (Térhatás felbontása); Bliss's Volumetrics screen: Térhatású köd és felhők (6 Dec) |
 | Light shafts, god rays | fénynyalábok ("Nyalábok erőssége délben", "Nyalábok színe napnyugtakor") |

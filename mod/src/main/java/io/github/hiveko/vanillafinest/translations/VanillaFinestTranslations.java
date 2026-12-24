@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
  * Vanilla Finest Translations: everything the Vanilla Finest modpacks need to show other mods, shader
  * packs and data packs in the player's language. The code makes texts translatable that are not (the
  * modules below); the translations themselves are resource packs, and the Hungarian ones are built into
- * the 26.3 jar ({@code HungarianPacks}). English corrections are not here: they are in Vanilla Finest Fixes.
+ * the 26.3 jar ({@code HungarianPacks}). English corrections are not here: they are in Modpack Patches.
  *
  * <ul>
  *   <li><b>Hard-coded texts</b> (texts/, 26.3): texts written into other mods' code become translatable

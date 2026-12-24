@@ -13,7 +13,7 @@ player's language. It has two halves that only work together, which is why they 
 
 One jar per Minecraft version (26.3, 26.2, 26.1.2, 1.21.11, 1.21.1). The Hungarian packs and most modules are
 in the 26.3 jar; the older jars only have the Gnetum module. English corrections (for example the subtitle
-"Chick hurts") are not here: they are in [Vanilla Finest Fixes](https://github.com/Hiveko75/vanilla-finest-fixes).
+"Chick hurts") are not here: they are in [Modpack Patches](https://github.com/Hiveko75/vanilla-finest-fixes).
 
 ## What the mod does
 

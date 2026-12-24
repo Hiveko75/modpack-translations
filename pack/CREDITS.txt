@@ -1,4 +1,4 @@
-Hungarian Translations (Vanilla Finest) by Hiveko
+Hungarian Translations (Modpack Translations) by Hiveko
 
 Some texts start from these MIT-licensed Hungarian packs (mostly Jade, Xaero's World Map and Balm), reviewed
 and changed where needed:

@@ -8,7 +8,7 @@ It applies to:
 - the mod texts of this resource pack (`pack/`), which add `hu_hu` to mods that have none;
 - the shader menus in `shaders/` (Bliss, Complementary, Eclipse, Euphoria Patches, Mellow);
 - the Hungarian files of our own mods: Convenience Tweaks, Modpack Patches, Modpack Setup, Keycaps, Sky Fade,
-  Vanilla Finest Atmosphere (`assets/<mod>/lang/hu_hu.json` in each repository).
+  Atmosphere (`assets/<mod>/lang/hu_hu.json` in each repository).
 
 The readers are Hungarian players, from children to adults. The texts appear on settings screens, on narrow
 buttons, in tooltips, on the HUD, in toasts and in chat, next to Minecraft's own Hungarian, and must read like it.

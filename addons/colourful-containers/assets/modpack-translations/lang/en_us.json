@@ -1,0 +1,22 @@
+{
+  "modpack-translations.emf_compat.off": "§cOff",
+  "modpack-translations.emf_compat.on": "§aOn",
+  "modpack-translations.ghastcontrols.automatic_pitch.off": "Automatic Pitch: §cOFF",
+  "modpack-translations.ghastcontrols.automatic_pitch.on": "Automatic Pitch: §aON",
+  "modpack-translations.ghastcontrols.disable_ambient_sound.off": "Disable Ambient Sound: §cOFF",
+  "modpack-translations.ghastcontrols.disable_ambient_sound.on": "Disable Ambient Sound: §aON",
+  "modpack-translations.ghastcontrols.disable_mining_penalty.off": "Disable Mining Penalty: §cOFF",
+  "modpack-translations.ghastcontrols.disable_mining_penalty.on": "Disable Mining Penalty: §aON",
+  "modpack-translations.ghastcontrols.disable_roaming.off": "Disable Roaming: §cOFF",
+  "modpack-translations.ghastcontrols.disable_roaming.on": "Disable Roaming: §aON",
+  "modpack-translations.ghastcontrols.fixed_rotation.off": "Fixed Rotation: §cOFF",
+  "modpack-translations.ghastcontrols.fixed_rotation.on": "Fixed Rotation: §aON",
+  "modpack-translations.ghastcontrols.off": "§cOFF",
+  "modpack-translations.ghastcontrols.smooth_glide.off": "Smooth Glide: §cOFF",
+  "modpack-translations.ghastcontrols.smooth_glide.on": "Smooth Glide: §aON",
+  "modpack-translations.macos_input_fixes-values.off": "§cOFF",
+  "modpack-translations.macos_input_fixes-values.on": "§aON",
+  "modpack-translations.puzzleslib_config.default_false": "Default Value: §cfalse",
+  "modpack-translations.puzzleslib_config.default_true": "Default Value: §atrue",
+  "modpack-translations.screenshotgallery.select_on": "Select: §aON"
+}

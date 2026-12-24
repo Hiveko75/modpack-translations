@@ -49,7 +49,7 @@ public final class EsmSearch {
             // the entry is then only found the way ESM finds it
             if (!warned) {
                 warned = true;
-                LoggerFactory.getLogger("Vanilla Finest Translations")
+                LoggerFactory.getLogger("Modpack Translations")
                         .warn("Extreme Sound Muffler module: search by shown name failed for an entry: {}", e.toString());
             }
             return false;

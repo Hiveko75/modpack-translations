@@ -1,7 +1,7 @@
 # Colourful Containers Fixes
 
 A small add-on pack for **Darkmode Colourful Containers** (by Kingybu, Chris_XENO and BurntToast_), built into
-Vanilla Finest Translations as `vanilla-finest-translations:hungarian_colourful_containers` (its id from the time
+Modpack Translations as `modpack-translations:hungarian_colourful_containers` (its id from the time
 it was called Hungarian Translations - Colourful Containers). Unlike the Hungarian packs it is always listed,
 because it also colours values in English.
 That pack gives every language a copy of its English file, so with Magyar the creative tabs, options and
@@ -14,7 +14,7 @@ add-on has its texts in Hungarian (143), with the same colours:
 - its Respackopts settings screen in Hungarian.
 - the mods' own on/off values in the same colours, in Hungarian and in English (all English variants of
   the pack): BE/ON green, KI/OFF red, Gnetum's AUTO yellow (Sodium, Iris, Jade, Voxy, Xaero, Atmospherics,
-  Presence Footsteps, the masa mods' messages, Modpack Patches, Vanilla Finest Translations and others).
+  Presence Footsteps, the masa mods' messages, Modpack Patches, Modpack Translations and others).
 - Video Settings: Particles "Minden"/"All" green and Texture Filtering "Nincs"/"None" red, also in English
   (`assets/minecraft/lang/en_us.json`).
 

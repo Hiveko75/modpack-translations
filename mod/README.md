@@ -1,6 +1,6 @@
 # The mod
 
-Vanilla Finest Translations' code: what each module does and how. The overview is in the
+Modpack Translations' code: what each module does and how. The overview is in the
 [repository's README](../README.md).
 
 ## Iris texts (26.3)
@@ -13,7 +13,7 @@ Vanilla Finest Translations' code: what each module does and how. The overview i
 - **Shader menu texts from resource packs (26.3, Iris 1.11).** A shader pack's settings menu is
   translated by the language files inside the pack, and a pack without one for the game's language
   shows English (Complementary only has English). A resource pack can now supply the missing texts:
-  `assets/vanilla-finest-translations/shader_lang/index.json` lists which shader pack names (regular
+  `assets/modpack-translations/shader_lang/index.json` lists which shader pack names (regular
   expressions) use which folder, and `shader_lang/<folder>/<language>.lang` holds the texts in the
   shader's own file format. The shader pack is never opened, copied or changed; Iris is only handed
   the texts when it asks for them, and a text the shader pack has itself always wins.
@@ -23,7 +23,7 @@ Vanilla Finest Translations' code: what each module does and how. The overview i
 Some mods write their texts straight into their code instead of a language file, so no resource pack can
 translate them and English players sometimes see raw option ids. This module makes them normal texts:
 when one of the listed classes loads and its mod is installed, each listed text the class uses is looked
-up under a `vanilla-finest-translations.<mod>.<name>` key, with the mod's own text as the fallback. The English
+up under a `modpack-translations.<mod>.<name>` key, with the mod's own text as the fallback. The English
 is in this mod's `en_us.json` (readable names where the mod showed ids); other languages come from
 resource packs (the built-in Hungarian Translations pack has them).
 
@@ -56,7 +56,7 @@ resource packs (the built-in Hungarian Translations pack has them).
   paste and placement notices, the decorated pot notices of Tinker and the blocked image annotation warning.
   The "[Axiom]" prefix stays. Messages the server sends (also in single player) stay English.
 
-The list is `platform/mc26.3/resources/vanilla-finest-translations.texts.json`; `mixin.texts.HardcodedTextsMixin`
+The list is `platform/mc26.3/resources/modpack-translations.texts.json`; `mixin.texts.HardcodedTextsMixin`
 lists the same classes. Texts not in the list are not touched, and when a mod update changes a text, that
 text simply stays in the mod's words. A text built from values ("Delete 3 screenshots?") is listed with
 `%s` and keeps its values in the translation (`%1$s` lets a translation leave out the English plural "s").
@@ -67,10 +67,10 @@ Many data packs write their advancement titles and descriptions, and some chat o
 English text instead of a translation key, so no resource pack can translate them and changing the data packs
 would mean editing other people's work. This module looks at those texts as the game receives them
 (`DisplayInfo.title()/description()`, the system chat, action bar, title and subtitle packets): each plain part
-is looked up under `vanilla-finest-translations.dp.<the exact English text>`, and when the current language has that
+is looked up under `modpack-translations.dp.<the exact English text>`, and when the current language has that
 key, the part becomes a translatable text with the English as its fallback, keeping its colour. Without a
 translation nothing changes, so English is untouched. The keys are written with the English text itself, e.g.
-`"vanilla-finest-translations.dp.Angry Bee": "Dühös méh"` (Hungarian Translations has them in
+`"modpack-translations.dp.Angry Bee": "Dühös méh"` (Hungarian Translations has them in
 `assets/vanilla_finest/lang/hu_hu.json`). The mixins are in the optional list (`mixin.datapacktexts`).
 
 ## Extreme Sound Muffler module (needs Extreme Sound Muffler 4.06; 26.3)
@@ -93,7 +93,7 @@ first start) or a resource pack added later only reached them after a restart. N
 - their tooltips use `gnetum.config.element.<id>.tooltip` the same way, also when a tooltip only exists in
   the current language;
 - the page names "General" and "Elements" and the "3 passes" value of *Number of Passes*, which are
-  English in Gnetum's code, are `vanilla-finest-translations.gnetum.page.general`, `.page.elements` and
+  English in Gnetum's code, are `modpack-translations.gnetum.page.general`, `.page.elements` and
   `.passes` ("%s passes"), so resource packs can translate them.
 
 The Hungarian Translations pack has all of them.

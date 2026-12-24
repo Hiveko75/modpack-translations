@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * mixins only touch Minecraft's own classes and always apply (the editor module checks its mods itself).
  *
  * <p>mixin.texts.HardcodedTextsMixin is empty: it only brings the classes listed in
- * vanilla-finest-translations.texts.json here, applied to those whose mod is installed, and
+ * modpack-translations.texts.json here, applied to those whose mod is installed, and
  * {@link #postApply} lets {@link TextPatcher} make their hard-coded texts translatable.
  */
 public class MixinPlugin implements IMixinConfigPlugin {

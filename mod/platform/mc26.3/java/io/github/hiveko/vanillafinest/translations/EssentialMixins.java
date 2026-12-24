@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.Mixins;
  * its jar into the game in its own preLaunch entrypoint, after Mixin has read every mixin config, so a config that
  * names Essential's classes from the start never finds them. This entrypoint runs after Essential's (the loader
  * calls the preLaunch entrypoints in mod order, and Essential's loader comes first) and adds
- * vanilla-finest-translations.essential.mixins.json then. Mixin only reads late configs on its own while no class
+ * modpack-translations.essential.mixins.json then. Mixin only reads late configs on its own while no class
  * has been changed yet, so, like Essential's loader does for its own configs, the new config is read at once by
  * calling the mixin processor's {@code select}. Essential's classes are loaded later (menus, settings), so they
  * all pass through it.
  */
 public class EssentialMixins implements PreLaunchEntrypoint {
-    private static final Logger LOG = LoggerFactory.getLogger("Vanilla Finest Translations");
-    static final String CONFIG = "vanilla-finest-translations.essential.mixins.json";
+    private static final Logger LOG = LoggerFactory.getLogger("Modpack Translations");
+    static final String CONFIG = "modpack-translations.essential.mixins.json";
 
     @Override
     public void onPreLaunch() {

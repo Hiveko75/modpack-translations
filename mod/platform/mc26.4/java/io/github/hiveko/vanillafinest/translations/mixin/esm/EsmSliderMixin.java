@@ -53,12 +53,12 @@ public abstract class EsmSliderMixin {
             // only this row keeps ESM's own text; the next rows are still named
             if (!vanillaFinest$warned) {
                 vanillaFinest$warned = true;
-                org.slf4j.LoggerFactory.getLogger("Vanilla Finest Translations")
+                org.slf4j.LoggerFactory.getLogger("Modpack Translations")
                         .warn("Extreme Sound Muffler module: a list row keeps ESM's own text: {}", e.toString());
             }
         } catch (LinkageError e) {
             vanillaFinest$failed = true;
-            org.slf4j.LoggerFactory.getLogger("Vanilla Finest Translations")
+            org.slf4j.LoggerFactory.getLogger("Modpack Translations")
                     .warn("Extreme Sound Muffler module: could not rename the list rows, they keep ESM's own text: {}", e.toString());
         }
     }

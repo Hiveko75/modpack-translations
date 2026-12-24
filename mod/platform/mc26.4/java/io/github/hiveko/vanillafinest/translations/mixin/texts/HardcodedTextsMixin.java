@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /**
  * Empty on purpose: it only makes these classes pass through {@code MixinPlugin}, where
  * {@link io.github.hiveko.vanillafinest.translations.texts.TextPatcher} makes their hard-coded texts translatable.
- * Keep the list the same as the classes in vanilla-finest-translations.texts.json. The plugin applies it only to
+ * Keep the list the same as the classes in modpack-translations.texts.json. The plugin applies it only to
  * classes whose mod is installed. Priority 2000: after other mods' mixins (Head Tracker puts its compass
  * letters into LocatorBar with one).
  */

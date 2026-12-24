@@ -21,7 +21,7 @@ import java.util.Set;
  * The resource packs built into the jar (26.3) and listed under Resource Packs like any other pack, so the
  * translations always match the code that makes the texts translatable:
  * <ul>
- *   <li>{@code vanilla-finest-translations:hungarian}: Hungarian Translations, the main pack. On by default;
+ *   <li>{@code modpack-translations:hungarian}: Hungarian Translations, the main pack. On by default;
  *       it can be moved or switched off in the list.</li>
  *   <li>{@code …:hungarian_axiom_editor} and {@code …:hungarian_flashback_editor}: its editor add-ons, off by
  *       default.</li>
@@ -77,7 +77,7 @@ public class HungarianPacks implements ClientModInitializer {
         return ok;
     }
 
-    /** The pack id as the pack list knows it ({@code vanilla-finest-translations:<path>}). */
+    /** The pack id as the pack list knows it ({@code modpack-translations:<path>}). */
     static String packId(String path) {
         return VanillaFinestTranslations.MOD_ID + ":" + path;
     }

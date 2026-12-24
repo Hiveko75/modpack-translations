@@ -6,16 +6,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Vanilla Finest Translations: everything the Vanilla Finest modpacks need to show other mods, shader
+ * Modpack Translations: everything the Vanilla Finest modpacks need to show other mods, shader
  * packs and data packs in the player's language. The code makes texts translatable that are not (the
  * modules below); the translations themselves are resource packs, and the Hungarian ones are built into
  * the 26.3 jar ({@code HungarianPacks}). English corrections are not here: they are in Modpack Patches.
  *
  * <ul>
  *   <li><b>Hard-coded texts</b> (texts/, 26.3): texts written into other mods' code become translatable
- *       ({@code vanilla-finest-translations.<mod>.<name>}; the list is vanilla-finest-translations.texts.json).</li>
+ *       ({@code modpack-translations.<mod>.<name>}; the list is modpack-translations.texts.json).</li>
  *   <li><b>Data pack texts</b> (26.3): plain advancement, chat, action bar and title texts from data packs
- *       ({@code vanilla-finest-translations.dp.<the English text>}).</li>
+ *       ({@code modpack-translations.dp.<the English text>}).</li>
  *   <li><b>Shader menus</b> (26.3): shader pack menu texts from resource packs, and resource packs' Iris
  *       texts win over Iris' own language files again.</li>
  *   <li><b>Extreme Sound Muffler</b> (26.3): block and sound names in the game's language.</li>
@@ -25,8 +25,8 @@ import org.slf4j.LoggerFactory;
  * Each module only runs when its mod is installed in a version it was made for ({@link ModuleCheck}).
  */
 public class VanillaFinestTranslations implements ClientModInitializer {
-    public static final String MOD_ID = "vanilla-finest-translations";
-    public static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
+    public static final String MOD_ID = "modpack-translations";
+    public static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
 
     @Override
     public void onInitializeClient() {

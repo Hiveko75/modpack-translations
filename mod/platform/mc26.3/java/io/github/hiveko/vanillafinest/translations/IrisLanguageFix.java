@@ -14,7 +14,7 @@ import java.util.Map;
 
 /** See {@link io.github.hiveko.vanillafinest.translations.mixin.iris.IrisLanguageMixin}. */
 public final class IrisLanguageFix {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
     private static boolean logged;
 
     private IrisLanguageFix() {

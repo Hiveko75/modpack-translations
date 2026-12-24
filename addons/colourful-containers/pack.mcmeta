@@ -5,7 +5,7 @@
     "min_format": 34,
     "max_format": 110,
     "description": {
-      "translate": "vanilla-finest-translations.pack.colourful_containers_fixes.description",
+      "translate": "modpack-translations.pack.colourful_containers_fixes.description",
       "fallback": "§fColoured ON/OFF and other values\n§7Put it above Colourful Containers"
     }
   }

@@ -18,18 +18,18 @@ import net.minecraft.resources.Identifier;
  * ({@link io.github.hiveko.vanillafinest.translations.mixin.esm.EsmSliderMixin}), in the game's language; the sound id
  * stays in the row's tooltip. In this order:
  * <ol>
- *   <li>our own name, {@code vanilla-finest-translations.esm.sound.<namespace>.<path>} (sounds without a subtitle);</li>
+ *   <li>our own name, {@code modpack-translations.esm.sound.<namespace>.<path>} (sounds without a subtitle);</li>
  *   <li>names built from the game's own texts: music ("Music – Lush Caves", from the biome name), music discs
  *       (the jukebox song's text, else the disc's text; any mod's discs), the Nether biomes' ambient loops, and AmbientSounds' numbered sounds
- *       ({@code vanilla-finest-translations.esm.sound.ambientsounds.<path without the number>} + the number);</li>
+ *       ({@code modpack-translations.esm.sound.ambientsounds.<path without the number>} + the number);</li>
  *   <li>the sound's subtitle (what the game shows with subtitles on). When other sounds share that subtitle, the
  *       part of the id that tells them apart is added: "Footsteps – Grass" (a block, item or mob of that name, or
- *       {@code vanilla-finest-translations.esm.part.<word>}).</li>
+ *       {@code modpack-translations.esm.part.<word>}).</li>
  * </ol>
  * Anything else keeps its id. Only the shown text changes: ESM keeps the ids, so muffled sounds stay muffled.
  */
 public final class EsmSoundNames {
-    private static final String P = "vanilla-finest-translations.esm.";
+    private static final String P = "modpack-translations.esm.";
     private static final Pattern NUMBERED = Pattern.compile("^(.*?)(\\d+)$");
     private static Map<String, Integer> subtitleUses;
     private static SoundManager countedFor;

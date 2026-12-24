@@ -29,7 +29,7 @@ import java.util.Map;
  * {@link ModuleCheck}. See {@link io.github.hiveko.vanillafinest.translations.mixin.editors.EditorLanguageMixin}.
  */
 public final class EditorEnglish {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
 
     private static final class Editor {
         final String module, namespace, prefix, uiClass, marker, name;

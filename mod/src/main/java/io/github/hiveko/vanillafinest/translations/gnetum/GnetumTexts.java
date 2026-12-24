@@ -41,9 +41,9 @@ public final class GnetumTexts {
         return Language.getInstance().getOrDefault("gnetum.config.element." + id.replace(':', '.') + ".tooltip", null);
     }
 
-    /** A page name or value text of ours ({@code vanilla-finest-translations.gnetum.<name>}), or Gnetum's English. */
+    /** A page name or value text of ours ({@code modpack-translations.gnetum.<name>}), or Gnetum's English. */
     public static Component text(String name, String english, Object... args) {
-        return Component.translatableWithFallback("vanilla-finest-translations.gnetum." + name, english, args);
+        return Component.translatableWithFallback("modpack-translations.gnetum." + name, english, args);
     }
 
     /**

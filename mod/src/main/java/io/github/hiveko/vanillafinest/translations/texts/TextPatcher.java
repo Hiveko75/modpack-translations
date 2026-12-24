@@ -37,7 +37,7 @@ import java.util.Set;
  * {@link #patch} changes the class before it is used:
  * <ul>
  *   <li>a text constant from the list is passed through {@link Texts#tr}, which returns the translation of
- *       {@code vanilla-finest-translations.<group>.<name>}, or the mod's own text when there is none;</li>
+ *       {@code modpack-translations.<group>.<name>}, or the mod's own text when there is none;</li>
  *   <li>a text the mod builds with values ({@code "Delete " + n + " screenshots?"}, listed as
  *       {@code "Delete %s screenshots?"}) is passed through {@link Texts#concat}, which puts the same values
  *       into the translation;</li>
@@ -59,8 +59,8 @@ import java.util.Set;
  * and a mod update that changes a text only means that text stays in the mod's own words.
  */
 public final class TextPatcher {
-    static final String FILE = "vanilla-finest-translations.texts.json";
-    private static final Logger LOG = LoggerFactory.getLogger("Vanilla Finest Translations");
+    static final String FILE = "modpack-translations.texts.json";
+    private static final Logger LOG = LoggerFactory.getLogger("Modpack Translations");
     private static final String TEXTS = "io/github/hiveko/vanillafinest/translations/texts/Texts";
     private static final String STRING = "Ljava/lang/String;";
     private static final String COMPONENT = "net/minecraft/network/chat/Component";
@@ -86,7 +86,7 @@ public final class TextPatcher {
                 JsonObject o = e.getValue().getAsJsonObject();
                 Map<String, String> texts = new LinkedHashMap<>();
                 for (Map.Entry<String, JsonElement> t : o.getAsJsonObject("texts").entrySet()) {
-                    texts.put(t.getKey(), "vanilla-finest-translations." + e.getKey() + "." + t.getValue().getAsString());
+                    texts.put(t.getKey(), "modpack-translations." + e.getKey() + "." + t.getValue().getAsString());
                 }
                 Group g = new Group(e.getKey(), o.get("mod").getAsString(),
                         o.has("methods") ? o.get("methods").getAsString() : null,

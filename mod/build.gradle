@@ -33,7 +33,7 @@ processResources {
     filesMatching("fabric.mod.json") { expand props }
 
     // The Hungarian resource packs (../pack and ../addons), built into the jar as Fabric built-in
-    // resource packs: resourcepacks/<name> is the pack vanilla-finest-translations:<name> (HungarianPacks).
+    // resource packs: resourcepacks/<name> is the pack modpack-translations:<name> (HungarianPacks).
     if (v.getProperty('hungarian_packs') == 'true') {
         from('../pack') { into 'resourcepacks/hungarian' }
         ['colourful-containers', 'axiom-editor', 'flashback-editor'].each { addon ->

@@ -1,4 +1,7 @@
-# Vanilla Finest Translations
+# Modpack Translations
+
+This mod was called Vanilla Finest Translations (id `vanilla-finest-translations`) until 24 December 2026. It updates the
+saved resource pack ids on the first start, and Fabric Loader leaves the old jar out when both are in the mods folder.
 
 A Fabric mod for the Vanilla Finest modpacks that shows other mods, shader packs and data packs in the
 player's language. It has two halves that only work together, which is why they are one mod:
@@ -18,14 +21,14 @@ in the 26.3 jar; the older jars only have the Gnetum module. English corrections
 ## What the mod does
 
 Each module only runs when its mod is installed in a version it was made for
-(`mod/platform/mc<version>/resources/vanilla-finest-translations.modules.properties`); otherwise it does
+(`mod/platform/mc<version>/resources/modpack-translations.modules.properties`); otherwise it does
 nothing and the log says why.
 
 | Module | Minecraft | What it does |
 |---|---|---|
-| Hard-coded texts | 26.3 | Texts that mods write into their code become translatable, as `vanilla-finest-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `vanilla-finest-translations.texts.json`; a text that isn't in it is left alone. |
-| Data pack texts | 26.3 | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `vanilla-finest-translations.dp.<the exact English text>`. |
-| Shader menus | 26.3, Iris 1.11 | A shader pack's settings menu takes missing texts from resource packs (`assets/vanilla-finest-translations/shader_lang/`), without opening or changing the shader pack. With Iris 1.11.7, resource packs' Iris texts win over Iris' own language file again. |
+| Hard-coded texts | 26.3 | Texts that mods write into their code become translatable, as `modpack-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `modpack-translations.texts.json`; a text that isn't in it is left alone. |
+| Data pack texts | 26.3 | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
+| Shader menus | 26.3, Iris 1.11 | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With Iris 1.11.7, resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | 26.3, 26.4 | Its block and sound lists use the game's language, and its search field also finds those names (with or without accents). |
 | Editors | 26.3 | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |
 | Gnetum | all | Gnetum's page in Video Settings follows the game's language. |
@@ -36,10 +39,10 @@ In the 26.3 jar (needs Fabric API). Their ids, for `options.txt` and pack profil
 
 | Pack | Id | Default |
 |---|---|---|
-| Hungarian Translations | `vanilla-finest-translations:hungarian` | on; can be moved or switched off |
-| Hungarian Translations - Axiom Editor | `vanilla-finest-translations:hungarian_axiom_editor` | off |
-| Hungarian Translations - Flashback Editor | `vanilla-finest-translations:hungarian_flashback_editor` | off |
-| Colourful Containers Fixes | `vanilla-finest-translations:hungarian_colourful_containers` (id kept from its old name) | off; the Vanilla Finest profiles switch it on |
+| Hungarian Translations | `modpack-translations:hungarian` | on; can be moved or switched off |
+| Hungarian Translations - Axiom Editor | `modpack-translations:hungarian_axiom_editor` | off |
+| Hungarian Translations - Flashback Editor | `modpack-translations:hungarian_flashback_editor` | off |
+| Colourful Containers Fixes | `modpack-translations:hungarian_colourful_containers` (id kept from its old name) | off; the Vanilla Finest profiles switch it on |
 
 The three Hungarian packs are listed only while Hungarian is one of the chosen languages (the game's language or
 one of Language Reload's further languages). Otherwise they are left out of the pack list, so neither the Resource
@@ -95,7 +98,7 @@ add-on, **Hungarian Translations - Axiom Editor** (see below). Not planned: Fabr
 names, and biome names of mods that aren't in the packs. Config option ids that MaLiLib mods show as option names
 (e.g. `tweakFlexibleBlockPlacement`) stay as they are; their readable names and descriptions are Hungarian.
 Texts that mods write into their code can't be translated by a resource pack alone; the mod's hard-coded
-texts module makes them translatable, and they are in Hungarian here (`assets/vanilla-finest-translations`):
+texts module makes them translatable, and they are in Hungarian here (`assets/modpack-translations`):
 Screenshot Gallery (the gallery, its menus, messages and settings), Better Advancements' settings screen,
 Head Tracker's compass letters (É, K, D, Ny), Cloth Config's "Érték:" and "Keresés...", macOS Input Fixes'
 options on the Mouse Settings screen, Better Happy Ghast Controls' settings screen, Debugify's bug titles,
@@ -138,7 +141,7 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
 
 - `mod/` is the Fabric mod: `src/main/java` (all versions), `platform/mc<version>/` (per Minecraft version),
   `versions/` and `mc1.21.1/`, `mc1.21.11/` (build settings). Its English texts are in
-  `mod/src/main/resources/assets/vanilla-finest-translations/lang/en_us.json`.
+  `mod/src/main/resources/assets/modpack-translations/lang/en_us.json`.
 - `pack/` is the Hungarian Translations resource pack (`pack.mcmeta` at its root), with
   `assets/<mod>/lang/hu_hu.json`, `CREDITS.txt` and `LICENSE.txt`. The 26.3 build copies it into the jar as
   `resourcepacks/hungarian`.

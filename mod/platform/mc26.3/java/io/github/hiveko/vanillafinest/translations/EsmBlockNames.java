@@ -25,7 +25,7 @@ import java.util.Set;
  * namespaces (built once, on first use), and gives the name in the current language.
  */
 public final class EsmBlockNames {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
     private static Map<String, String> englishToKey;
     private static Map<String, String> lowerEnglishToKey;
 

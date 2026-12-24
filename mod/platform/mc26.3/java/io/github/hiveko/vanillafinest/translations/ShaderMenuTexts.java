@@ -33,18 +33,18 @@ import java.util.regex.PatternSyntaxException;
  * language (Complementary only has English) shows English. This gives Iris the missing texts from
  * resource packs instead, so the shader pack itself is never opened, copied or changed:
  * <ul>
- * <li>{@code assets/vanilla-finest-translations/shader_lang/index.json}:
+ * <li>{@code assets/modpack-translations/shader_lang/index.json}:
  * {@code {"packs": [{"name": "<regular expression for the shader pack's file or folder name>",
  * "texts": "<folder>"}]}}; the first entry whose expression is found in the name is used.</li>
- * <li>{@code assets/vanilla-finest-translations/shader_lang/<folder>/<language>.lang}: the same format as the
+ * <li>{@code assets/modpack-translations/shader_lang/<folder>/<language>.lang}: the same format as the
  * shader's own files ({@code hu_hu.lang}).</li>
  * </ul>
  * A text the shader pack has itself for that language always wins; the resource pack only fills what is
  * missing. See {@link io.github.hiveko.vanillafinest.translations.mixin.iris.ShaderMenuTextsMixin}.
  */
 public final class ShaderMenuTexts {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Vanilla Finest Translations");
-    private static final String NAMESPACE = "vanilla-finest-translations";
+    private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
+    private static final String NAMESPACE = "modpack-translations";
     /** Returned when there is nothing to add: the caller keeps what Iris found. */
     public static final Map<String, String> NONE = Map.of();
 

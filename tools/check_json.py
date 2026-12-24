@@ -1,5 +1,6 @@
 """Checks that every JSON file of the packs is valid JSON (pack.mcmeta and the lang files of pack/ and
-addons/), and that no text key still uses the old vanilla-finest-fixes.<mod> names.
+addons/), and that no text key still uses the mod's
+old names (vanilla-finest-fixes. and vanilla-finest-translations.).
 python3 tools/check_json.py"""
 import glob, json, os, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,8 +17,8 @@ for f in files:
     except Exception as e:
         print(f'ERROR {os.path.relpath(f, root)}: {e}'); bad += 1; continue
     if f.endswith('.json') and isinstance(data, dict):
-        old = [k for k in data if k.startswith('vanilla-finest-fixes.')]
+        old = [k for k in data if k.startswith(('vanilla-finest-fixes.', 'vanilla-finest-translations.'))]
         if old:
-            print(f'ERROR {os.path.relpath(f, root)}: {len(old)} keys start with vanilla-finest-fixes. (now vanilla-finest-translations.), e.g. {old[0]}'); bad += 1
+            print(f'ERROR {os.path.relpath(f, root)}: {len(old)} keys start with an old name (now modpack-translations.), e.g. {old[0]}'); bad += 1
 print(f'{len(files)} files checked, {bad} with errors')
 sys.exit(1 if bad else 0)

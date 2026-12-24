@@ -2,6 +2,9 @@
 
 ## 1.1.0
 
+- **New name: Modpack Translations** (was Vanilla Finest Translations). The mod id is now `modpack-translations`. The
+  built-in resource packs keep their place and stay on or off as they were: their saved ids are updated on the first
+  start. When the old jar is still in the mods folder, only the new one is loaded. (24 Dec, not built yet.)
 - **Mod icon of its own:** a globe with a speech bubble on orange, in the pixel style of the other Vanilla Finest mods, in
   place of the modpack's grass block. (22 Dec.)
 - **Every mod text of the six packs has Hungarian now**: 1,284 texts in 63 mods were added. (Added on 19 Dec with

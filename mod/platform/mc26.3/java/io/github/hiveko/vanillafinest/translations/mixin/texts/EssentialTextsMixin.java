@@ -4,10 +4,10 @@ import org.spongepowered.asm.mixin.Mixin;
 
 /**
  * Like {@link HardcodedTextsMixin}, for Essential 1.5.3 (its menus: settings, social menu, wardrobe, pictures,
- * world hosting, notices and messages). In its own config, vanilla-finest-translations.essential.mixins.json,
+ * world hosting, notices and messages). In its own config, modpack-translations.essential.mixins.json,
  * which {@link io.github.hiveko.vanillafinest.translations.EssentialMixins} adds once Essential's loader has put
  * Essential into the game; before that, Essential's classes cannot be found. Keep the list the same as the classes
- * of the essential groups in vanilla-finest-translations.texts.json.
+ * of the essential groups in modpack-translations.texts.json.
  */
 @Mixin(targets = {
         "gg.essential.commands.impl.CommandInvite",

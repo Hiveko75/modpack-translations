@@ -1,0 +1,22 @@
+{
+  "modpack-translations.emf_compat.off": "§cKI",
+  "modpack-translations.emf_compat.on": "§aBE",
+  "modpack-translations.ghastcontrols.automatic_pitch.off": "Nézés szerinti emelkedés: §cKI",
+  "modpack-translations.ghastcontrols.automatic_pitch.on": "Nézés szerinti emelkedés: §aBE",
+  "modpack-translations.ghastcontrols.disable_ambient_sound.off": "Ghasthangok némítása: §cKI",
+  "modpack-translations.ghastcontrols.disable_ambient_sound.on": "Ghasthangok némítása: §aBE",
+  "modpack-translations.ghastcontrols.disable_mining_penalty.off": "Bányászási lassítás tiltása: §cKI",
+  "modpack-translations.ghastcontrols.disable_mining_penalty.on": "Bányászási lassítás tiltása: §aBE",
+  "modpack-translations.ghastcontrols.disable_roaming.off": "Kóborlás tiltása: §cKI",
+  "modpack-translations.ghastcontrols.disable_roaming.on": "Kóborlás tiltása: §aBE",
+  "modpack-translations.ghastcontrols.fixed_rotation.off": "Rögzített forgás: §cKI",
+  "modpack-translations.ghastcontrols.fixed_rotation.on": "Rögzített forgás: §aBE",
+  "modpack-translations.ghastcontrols.off": "§cKI",
+  "modpack-translations.ghastcontrols.smooth_glide.off": "Sima siklás: §cKI",
+  "modpack-translations.ghastcontrols.smooth_glide.on": "Sima siklás: §aBE",
+  "modpack-translations.macos_input_fixes-values.off": "§cKI",
+  "modpack-translations.macos_input_fixes-values.on": "§aBE",
+  "modpack-translations.puzzleslib_config.default_false": "Alapérték: §cKI",
+  "modpack-translations.puzzleslib_config.default_true": "Alapérték: §aBE",
+  "modpack-translations.screenshotgallery.select_on": "Kijelölés: §aBE"
+}

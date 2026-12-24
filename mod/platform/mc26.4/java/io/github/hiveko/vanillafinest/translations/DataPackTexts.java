@@ -14,12 +14,12 @@ import net.minecraft.network.chat.contents.PlainTextContents;
  * Plain texts from data packs (advancement titles and descriptions, chat, action bar and title messages)
  * made translatable. Data packs often write plain English ({@code "text": "Angry Bee"}) instead of a
  * translation key, so no resource pack can reach it. Each plain part of such a text is looked up under
- * {@code vanilla-finest-translations.dp.<the exact English text>}; when the current language has that key, the part
+ * {@code modpack-translations.dp.<the exact English text>}; when the current language has that key, the part
  * becomes a translatable text with the English as its fallback, keeping its colour and formatting. Without a
  * translation (English, or a text nobody translated) nothing changes.
  */
 public final class DataPackTexts {
-    public static final String PREFIX = "vanilla-finest-translations.dp.";
+    public static final String PREFIX = "modpack-translations.dp.";
 
     /** Results by text; a text that needs no change maps to {@link #UNCHANGED} (a value must not hold its own key). */
     private static final Map<Component, Object> CACHE = new WeakHashMap<>();

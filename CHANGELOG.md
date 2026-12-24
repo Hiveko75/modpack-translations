@@ -4,9 +4,11 @@
 
 - **New name: Modpack Translations** (was Vanilla Finest Translations). The mod id is now `modpack-translations`. The
   built-in resource packs keep their place and stay on or off as they were: their saved ids are updated on the first
-  start. When the old jar is still in the mods folder, only the new one is loaded. (24 Dec, not built yet.)
+  start. When the old jar is still in the mods folder, only the new one is loaded. (24 Dec.)
 - **Mod icon of its own:** a globe with a speech bubble on orange, in the pixel style of the other Vanilla Finest mods, in
   place of the modpack's grass block. (22 Dec.)
+- **Better Block Entities 1.5.1:** Hungarian for the new choices of the Christmas chest setting (Vanilla, On, Off).
+  (24 Dec.)
 - **Every mod text of the six packs has Hungarian now**: 1,284 texts in 63 mods were added. (Added on 19 Dec with
   the four entries below it; the 1.1.0 files were replaced.) The mod files
   of all six packs (26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1) were read; a text counts as missing when neither

@@ -2,6 +2,12 @@
 
 ## 1.1.0
 
+- **26.4: the modules follow the pack's new mod versions** (27 Dec; the 1.1.0 file for 26.4 was replaced). Gnetum 4.8.0:
+  its page in Video Settings follows the game's language again (the class the module changes is the same as in 4.7.0
+  apart from the version number). Iris 1.12.5: resource packs' Iris texts win over Iris' own language file, and shader
+  menus take missing texts from resource packs; both were off, because the lists named Iris 1.11 only, and Iris 1.12.5
+  has the same code in the two classes involved. Axiom 6.2: the editor stays English while its Hungarian add-on is
+  off, as on 26.3. No text changed.
 - **New name: Modpack Translations** (was Vanilla Finest Translations). The mod id is now `modpack-translations`. The
   built-in resource packs keep their place and stay on or off as they were: their saved ids are updated on the first
   start. When the old jar is still in the mods folder, only the new one is loaded. (24 Dec.)

@@ -28,9 +28,9 @@ nothing and the log says why.
 |---|---|---|
 | Hard-coded texts | 26.3 | Texts that mods write into their code become translatable, as `modpack-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `modpack-translations.texts.json`; a text that isn't in it is left alone. |
 | Data pack texts | 26.3 | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
-| Shader menus | 26.3, Iris 1.11 | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With Iris 1.11.7, resource packs' Iris texts win over Iris' own language file again. |
+| Shader menus | 26.3 with Iris 1.11, 26.4 with Iris 1.12 | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With Iris 1.11.7 (26.3) and 1.12.5 (26.4), resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | 26.3, 26.4 | Its block and sound lists use the game's language, and its search field also finds those names (with or without accents). |
-| Editors | 26.3 | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |
+| Editors | 26.3, 26.4 | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |
 | Gnetum | all | Gnetum's page in Video Settings follows the game's language. |
 
 ## Built-in resource packs

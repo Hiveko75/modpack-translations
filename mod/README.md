@@ -3,14 +3,14 @@
 Modpack Translations' code: what each module does and how. The overview is in the
 [repository's README](../README.md).
 
-## Iris texts (26.3)
+## Iris texts (26.3, 26.4)
 
-- **Resource packs can translate Iris again (26.3, Iris 1.11.7).** Iris copies its own language file
+- **Resource packs can translate Iris again (26.3 with Iris 1.11.7, 26.4 with Iris 1.12.5).** Iris copies its own language file
   into Minecraft's texts again each time the next mod's language file is read, so a resource pack's
   Iris texts were always overwritten (in Hungarian, Iris's own "Be-" / "Ki-" stayed on every shader
   on/off button). When the texts are finished, Iris's language files are read once more in the normal
   order, Iris's own first and resource packs on top. Only Iris's own texts are affected.
-- **Shader menu texts from resource packs (26.3, Iris 1.11).** A shader pack's settings menu is
+- **Shader menu texts from resource packs (26.3 with Iris 1.11, 26.4 with Iris 1.12).** A shader pack's settings menu is
   translated by the language files inside the pack, and a pack without one for the game's language
   shows English (Complementary only has English). A resource pack can now supply the missing texts:
   `assets/modpack-translations/shader_lang/index.json` lists which shader pack names (regular
@@ -81,7 +81,7 @@ instance). The module maps such an English name back to the block (from the en_u
 the current language's name. Only the shown text changes; ESM's saved names and muffled blocks stay as they are.
 Searching still matches ESM's saved (English) names.
 
-## Gnetum module (needs Gnetum 4.7.0; all versions)
+## Gnetum module (needs Gnetum 4.7.0, or 4.8.0 on 26.4; all versions)
 
 Gnetum's page in Sodium's Video Settings (*Gnetum*: General, Elements) follows the current language. Gnetum
 builds the page once, when the game has loaded, and turns its HUD element names and their tooltips into

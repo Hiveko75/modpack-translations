@@ -1173,6 +1173,18 @@
         "item.minecraft.item_frame"
       ]
     },
+    "creeper": {
+      "en": "\\bcreepers?\\b",
+      "game": [
+        "entity.minecraft.creeper"
+      ]
+    },
+    "tnt": {
+      "en": "\\bTNT\\b",
+      "game": [
+        "block.minecraft.tnt"
+      ]
+    },
     "sign": {
       "en": "\\bsigns?\\b",
       "game": [

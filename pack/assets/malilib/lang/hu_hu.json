@@ -534,5 +534,8 @@
   "malilib.gui.label.test_pos_editor.vec3d_inputs": "Vec3d mezők",
   "malilib.config.test_enum.comment.testTestLines": "[X] testTestLines megjegyzés.",
   "malilib.config.test_enum.name.testTestLines": "testTestLines /X",
-  "malilib.config.test_enum.prettyName.testTestLines": "Teszt: szövegsorok"
+  "malilib.config.test_enum.prettyName.testTestLines": "Teszt: szövegsorok",
+  "malilib.gui.tooltip.lore.is_age_locked": "§6Nem nő fel§r",
+  "malilib.gui.tooltip.lore.is_baby": "§dKölyök§r",
+  "malilib.message.error.failed_to_create_writeable_directory": "Nem sikerült létrehozni az írható mappát:\n  §e'%s'§r"
 }

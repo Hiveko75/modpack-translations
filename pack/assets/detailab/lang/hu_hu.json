@@ -79,7 +79,7 @@
   "option.detailarmorbar.toggle.armor_trims": "Páncéldíszek megjelenítése",
   "context.detailarmorbar.toggle.armor_trims": "Díszített páncél viselésekor a páncéldísz színei fedőrétegként megjelennek a páncélsávon.",
   "option.detailarmorbar.toggle.durability_overlay": "Élettartam-HUD",
-  "context.detailarmorbar.toggle.durability_overlay": "A páncéldarabok ikonjait jeleníti meg az élettartam százalékával a képernyő bal alsó sarkában.",
+  "context.detailarmorbar.toggle.durability_overlay": "A viselt páncélt mutatja az élettartamával. A HUD elrendezése beállításnál áthelyezheted vagy átméretezheted.",
   "option.detailarmorbar.toggle.inventory_overlay": "Fedőréteg a felszerelésben",
   "context.detailarmorbar.toggle.inventory_overlay": "A felszerelésben lévő páncélokon megjeleníti a védelem típusának fedőrétegét. Ugyanazokat a varázslateffekteket mutatja, mint a páncélsáv.",
   "option.detailarmorbar.effects.uniform_color": "Egységes szín típusa",
@@ -139,5 +139,17 @@
   "context.detailarmorbar.durability_hud.position": "Válaszd ki az élettartam-HUD alapértelmezett helyét a képernyőn.",
   "context.detailarmorbar.durability_hud.offset_x": "Kattints az élettartam-HUD egyéni X eltolásának megadásához. A negatív értékek balra, a pozitívak jobbra mozgatják.",
   "context.detailarmorbar.durability_hud.offset_y": "Kattints az élettartam-HUD egyéni Y eltolásának megadásához. A negatív értékek felfelé, a pozitívak lefelé mozgatják.",
-  "context.detailarmorbar.durability_hud.scale": "Kattints az élettartam-HUD méretének váltásához (0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x)."
+  "context.detailarmorbar.durability_hud.scale": "Kattints az élettartam-HUD méretének váltásához (0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x).",
+  "option.detailarmorbar.title.hud": "HUD",
+  "option.detailarmorbar.hud_layout": "HUD elrendezése",
+  "context.detailarmorbar.hud_layout": "Húzd a páncélsávot és az élettartam-HUD-ot oda, ahová szeretnéd, a méretüket pedig görgetéssel állíthatod, ha föléjük viszed az egeret. Az élettartam-HUD csak akkor látszik itt, ha be van kapcsolva.",
+  "option.detailarmorbar.hud_layout.edit": "Szerkesztés",
+  "option.detailarmorbar.hud_layout.armor_bar": "Páncélsáv",
+  "option.detailarmorbar.toggle.durability_hud_held_items": "Kézben lévő tárgyak",
+  "context.detailarmorbar.toggle.durability_hud_held_items": "Az élettartam-HUD a kezedben lévő tárgyak élettartamát is mutatja.",
+  "option.detailarmorbar.durability_hud.display": "Élettartam formátuma",
+  "context.detailarmorbar.durability_hud.display": "Válaszd ki, hogyan mutassa az élettartam-HUD az élettartamot.",
+  "option.detailarmorbar.durability_hud.display.percentage": "Százalék",
+  "option.detailarmorbar.durability_hud.display.remaining": "Hátralévő",
+  "option.detailarmorbar.durability_hud.display.remaining_and_max": "Hátralévő / Teljes"
 }

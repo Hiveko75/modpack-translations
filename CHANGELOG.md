@@ -2,6 +2,17 @@
 
 ## 1.1.0
 
+- **The mod updates of 28 December** (the 1.1.0 files were replaced):
+  - Gnetum 4.8.0 is accepted on every version, not only on 26.4. The class the module changes is the same as in 4.7.0
+    apart from the version number in all six files (26.4.1, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1), and 4.8.0 has no new
+    text.
+  - Detail Armor Bar Reconstructed 5.4.0 (26.3, 26.4): Hungarian for its 12 new texts (HUD Layout, Show Held Items,
+    Durability Format) and the changed description of the durability HUD. Its sliders and the number input are gone, so
+    the module's six texts for them and the two classes it changed there were removed.
+  - EclipseUI 1.1.0 (26.3, 26.4): Hungarian for its 15 new texts (the HUD editor, its anchor names, Reset All, Cancel,
+    Open).
+  - 26.4 only: Litematica 0.30.3 (five new texts, two descriptions with a new last line), MaLiLib 0.31.2 (three),
+    MiniHUD 0.42.2 (four, the speed averaging setting).
 - **26.4: the modules follow the pack's new mod versions** (27 Dec; the 1.1.0 file for 26.4 was replaced). Gnetum 4.8.0:
   its page in Video Settings follows the game's language again (the class the module changes is the same as in 4.7.0
   apart from the version number). Iris 1.12.5: resource packs' Iris texts win over Iris' own language file, and shader

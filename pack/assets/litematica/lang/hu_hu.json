@@ -1213,9 +1213,14 @@
   "litematica.tool_mode.name.schematic_placement": "Séma-elhelyezés",
   "litematica.warning.area_editor.area_rendering_disabled": "Megjegyzés: A területkijelölés dobozainak megjelenítése jelenleg ki van kapcsolva\nLásd: Megjelenítés -> %s vagy Gyorsbillentyűk -> %s ['%s']",
   "modmenu.descriptionTranslation.litematica": "Modern sémamod LiteLoaderhez, Rifthez, Fabrichez stb.",
-  "litematica.config.generic.comment.materialListEntityDataWhitelist": "Engedélyezőlista azokhoz a tárgyakhoz, amelyekre nem vonatkozik a §bmaterialListIgnoreEntityData§r.\nHasznos lehet például az elnevezett játékosfejeknél vagy zászlóknál",
-  "litematica.config.generic.comment.materialListIgnoreEntityData": "Nem követel pontos adategyezést, amikor az anyaglistához\na blokkentitások elérhető mennyiségét számolja.",
+  "litematica.config.generic.comment.materialListEntityDataWhitelist": "Engedélyezőlista azokhoz a tárgyakhoz, amelyekre nem vonatkozik a §bmaterialListIgnoreEntityData§r.\nHasznos lehet például az elnevezett játékosfejeknél vagy zászlóknál.\nEhhez be kell kapcsolni a §dmaterialListBlockEntityData§r beállítást.",
+  "litematica.config.generic.comment.materialListIgnoreEntityData": "Nem követel pontos adategyezést, amikor az anyaglistához\na blokkentitások elérhető mennyiségét számolja.\nEhhez be kell kapcsolni a §dmaterialListBlockEntityData§r beállítást.",
   "litematica.config.generic.name.materialListEntityDataWhitelist": "materialListEntityDataWhitelist",
   "litematica.config.generic.name.materialListIgnoreEntityData": "materialListIgnoreEntityData",
-  "litematica.message.warn.sandbox_enabled": "Megjegyzés: A sémák saját mappája a Minecraft-mappádon kívül van beállítva, és a Modrinth homokozója (Sandbox) be van kapcsolva.\nGyőződj meg róla, hogy ez a mappa engedélyezve van a kliensedben."
+  "litematica.message.warn.sandbox_enabled": "Megjegyzés: A sémák saját mappája a Minecraft-mappádon kívül van beállítva, és a Modrinth homokozója (Sandbox) be van kapcsolva.\nGyőződj meg róla, hogy ez a mappa engedélyezve van a kliensedben.",
+  "litematica.config.generic.comment.materialListBlockEntityData": "Bekapcsolja a blokkentitás-adatok átnézését és tárolását\n§6MEGJEGYZÉS: Ha nagyon nagy, sok tárolót tartalmazó sémáknál\n§6kapcsolod be, az anyaglista lassú lesz.",
+  "litematica.config.generic.name.materialListBlockEntityData": "materialListBlockEntityData",
+  "litematica.info.schematic_export.task_submitted": "Séma exportálása a háttérben: '%s' ...",
+  "litematica.info.schematic_import.task_submitted": "Séma importálása a háttérben: '%s' ...",
+  "litematica.info.schematic_load.task_submitted": "Séma betöltése a háttérben: '%s' ..."
 }

@@ -8,5 +8,20 @@
   "eclipseui.button.save": "Mentés",
   "eclipseui.button.reset": "Visszaállítás",
   "eclipseui.button.done": "Kész",
-  "eclipseui.colorpicker.title": "Színválasztó"
+  "eclipseui.colorpicker.title": "Színválasztó",
+  "eclipseui.button.reset_all": "Mindet vissza",
+  "eclipseui.button.cancel": "Mégse",
+  "eclipseui.button.open": "Megnyitás",
+  "eclipseui.hud.title": "HUD-szerkesztő",
+  "eclipseui.hud.hint": "Húzással mozgathatod, görgetéssel átméretezheted. A Shift nyomva tartása kikapcsolja az illesztést, a nyílbillentyűkkel kis lépésekben mozgathatod.",
+  "eclipseui.hud.anchor.auto": "Automatikus",
+  "eclipseui.hud.anchor.top_left": "Bal felső",
+  "eclipseui.hud.anchor.top_center": "Fent középen",
+  "eclipseui.hud.anchor.top_right": "Jobb felső",
+  "eclipseui.hud.anchor.middle_left": "Bal középen",
+  "eclipseui.hud.anchor.center": "Középen",
+  "eclipseui.hud.anchor.middle_right": "Jobb középen",
+  "eclipseui.hud.anchor.bottom_left": "Bal alsó",
+  "eclipseui.hud.anchor.bottom_center": "Lent középen",
+  "eclipseui.hud.anchor.bottom_right": "Jobb alsó"
 }

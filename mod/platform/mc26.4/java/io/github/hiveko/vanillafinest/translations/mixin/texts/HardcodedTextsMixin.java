@@ -106,9 +106,6 @@ import org.spongepowered.asm.mixin.Mixin;
         "com.qendolin.betterclouds.config.gui.NoisePresetGUI",
         // CreativeCore 2.14 (the empty ingredient picker)
         "team.creative.creativecore.common.util.ingredient.GuiCreativeIngredientHandler$4",
-        // Detail Armor Bar Reconstructed 5.3 (its slider names and the number input)
-        "com.redlimerl.detailab.screen.OptionsScreen",
-        "com.redlimerl.detailab.screen.TextInputScreen",
         // EclipseUI 1.0 (the default title and category name of its settings screens)
         "dev.eclipseui.impl.ConfigScreenBuilderImpl",
         "dev.eclipseui.impl.ConfigScreenBuilderImpl$CategoryBuilderImpl",

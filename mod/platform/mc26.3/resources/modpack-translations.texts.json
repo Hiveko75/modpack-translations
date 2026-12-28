@@ -1113,21 +1113,6 @@
         "Nothing to select": "nothing_to_select"
       }
     },
-    "detailab": {
-      "mod": "detailabreconst",
-      "classes": [
-        "com.redlimerl.detailab.screen.OptionsScreen",
-        "com.redlimerl.detailab.screen.TextInputScreen"
-      ],
-      "texts": {
-        "HUD Scale": "hud_scale",
-        "HUD X Offset": "hud_offset_x",
-        "HUD Y Offset": "hud_offset_y",
-        "X Offset": "offset_x",
-        "Y Offset": "offset_y",
-        "Enter a number (positive or negative)": "enter_number"
-      }
-    },
     "eclipseui": {
       "mod": "eclipseui",
       "classes": [

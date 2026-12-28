@@ -1265,5 +1265,9 @@
   "minihud.config.generic.name.salmonTooltips": "salmonTooltips",
   "minihud.label.salmon_tooltip.label_large": "§7Méret: §rnagy",
   "minihud.label.salmon_tooltip.label_medium": "§7Méret: §rközepes",
-  "minihud.label.salmon_tooltip.label_small": "§7Méret: §rkicsi"
+  "minihud.label.salmon_tooltip.label_small": "§7Méret: §rkicsi",
+  "minihud.config.generic.comment.speedAverage": "Kisimítja a sebesség kijelzését: a legutóbbi mozgás átlagát mutatja.\nÍgy akkor is látod a sebességed, amikor párnák vagy csónakok között ugrálsz.",
+  "minihud.config.generic.comment.speedAverageTicks": "Ennyi kliensoldali tick alapján számolja a sebesség átlagát (20 tick = 1 másodperc).\nÉrvényes tartomány: 2 - 100. Alapértelmezés: 20.\nNagyobb értéknél egyenletesebb a kijelzés, de lassabban követi a változást.",
+  "minihud.config.generic.name.speedAverage": "speedAverage",
+  "minihud.config.generic.name.speedAverageTicks": "speedAverageTicks"
 }

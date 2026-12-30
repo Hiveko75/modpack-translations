@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
 - Added Hungarian text for mod settings, shortcuts and messages including Respackopts, LibJF, AsyncParticles

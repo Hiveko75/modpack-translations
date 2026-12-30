@@ -1,5 +1,4 @@
-# Builds every jar (one per Minecraft version) and uploads them as one artifact. The 26.3 jar has the
-# Hungarian resource packs built in (pack/ and addons/).
+# Check all six jars and their built-in resource packs before uploading the combined artifact.
 name: Build
 
 # Started by hand only (Actions -> Run workflow): no builds on push or pull requests.
@@ -49,12 +48,13 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: jar-*
           merge-multiple: true
           path: dist
-      - run: ls -l dist
+      - run: python3 tools/check_jars.py dist
       - uses: actions/upload-artifact@v4
         with:
           name: modpack-translations

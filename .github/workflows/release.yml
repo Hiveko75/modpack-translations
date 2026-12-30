@@ -1,6 +1,6 @@
 # Builds every jar and publishes them as a GitHub release, with the version's section of
 # CHANGELOG.md as the notes. Run from the Actions tab: Release -> Run workflow.
-# The version is mod_version in mod/gradle.properties. The 26.3 jar has the Hungarian resource
+# The version is mod_version in mod/gradle.properties. All six jars have the Hungarian resource
 # packs built in (pack/ and addons/); they are no longer released as separate zips.
 name: Release
 
@@ -44,16 +44,19 @@ jobs:
             cp mc$mc/build/libs/*+mc$mc.jar ../dist/
           done
           ls -l ../dist
-          # the 26.3 jar must carry the four packs
-          for p in hungarian hungarian_colourful_containers hungarian_axiom_editor hungarian_flashback_editor; do
-            unzip -l ../dist/*+mc26.3.jar "resourcepacks/$p/pack.mcmeta" >/dev/null || { echo "missing pack $p"; exit 1; }
-          done
+      - name: Verify the four built-in packs in every release jar
+        run: python3 tools/check_jars.py dist
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(grep '^mod_version=' mod/gradle.properties | cut -d= -f2)
           TAG="$VERSION"
+          if [ "${{ inputs.replace }}" != "true" ]; then
+            # A tag without a release can still point at an older published file.
+            existing=$(git ls-remote --tags origin "refs/tags/$TAG")
+            [ -z "$existing" ] || { echo "tag $TAG exists"; exit 1; }
+          fi
           # Notes: the "## <version>" section of CHANGELOG.md
           awk -v v="$VERSION" '/^## /{f = (index($0, "## " v " ") == 1 || $0 == "## " v)} f' CHANGELOG.md | tail -n +2 > notes.md
           [ -s notes.md ] || { echo "No CHANGELOG section for $VERSION"; exit 1; }

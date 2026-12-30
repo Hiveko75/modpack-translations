@@ -1975,6 +1975,85 @@
       "game": [
         "block.minecraft.lantern"
       ]
+    },
+    "player head": {
+      "en": "\\bplayer heads?\\b",
+      "game": [
+        "block.minecraft.player_head"
+      ]
+    },
+    "structure block": {
+      "en": "\\bstructure blocks?\\b",
+      "game": [
+        "block.minecraft.structure_block"
+      ]
+    },
+    "mob spawner": {
+      "en": "\\bmob spawners?\\b",
+      "game": [
+        "block.minecraft.spawner"
+      ]
+    },
+    "mending": {
+      "en": "\\bmending\\b",
+      "game": [
+        "enchantment.minecraft.mending"
+      ]
+    },
+    "horse": {
+      "en": "\\bhorses?\\b",
+      "game": [
+        "entity.minecraft.horse"
+      ],
+      "extra": {
+        "hu_hu": [
+          "lovat",
+          "lovon",
+          "lovak"
+        ]
+      }
+    },
+    "villager": {
+      "en": "\\bvillagers?\\b",
+      "game": [
+        "entity.minecraft.villager"
+      ]
+    },
+    "chest": {
+      "en": "\\bchests?\\b",
+      "game": [
+        "block.minecraft.chest"
+      ]
+    },
+    "snow": {
+      "en": "\\bsnow\\b",
+      "game": [
+        "block.minecraft.snow"
+      ]
+    },
+    "sand": {
+      "en": "\\bsand\\b",
+      "game": [
+        "block.minecraft.sand"
+      ]
+    },
+    "ice": {
+      "en": "\\bice\\b",
+      "game": [
+        "block.minecraft.ice"
+      ]
+    },
+    "water": {
+      "en": "\\bwater\\b",
+      "game": [
+        "block.minecraft.water"
+      ]
+    },
+    "lava": {
+      "en": "\\blava\\b",
+      "game": [
+        "block.minecraft.lava"
+      ]
     }
   },
   "_dropped": {

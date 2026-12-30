@@ -1,6 +1,6 @@
 {
   "searchstats.name": "SearchStats",
-  "modmenu.descriptionTranslation.searchstats": "Keresősávot ad a statisztikák képernyőjéhez, hogy gyorsan megtaláld a keresett bejegyzéseket.",
-  "fml.menu.mods.info.description.searchstats": "Keresősávot ad a statisztikák képernyőjéhez, hogy gyorsan megtaláld a keresett bejegyzéseket.",
+  "modmenu.descriptionTranslation.searchstats": "Keresősávot ad a statisztikák képernyőjéhez.",
+  "fml.menu.mods.info.description.searchstats": "Keresősávot ad a statisztikák képernyőjéhez.",
   "searchstats.hint": "Statisztikák keresése..."
 }

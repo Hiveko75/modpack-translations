@@ -50,7 +50,7 @@
   "bigsignwriter.config.buttonsAlignmentY": "Gombok igazítása Y",
   "bigsignwriter.config.buttonsAlignmentY.desc": "A mod gombjainak függőleges igazítása a képernyőn (0%: fent, 100%: lent)",
   "bigsignwriter.config.fontSelectorCoversDoneButton": "Betűtípus-választó takarja a Kész gombot",
-  "bigsignwriter.config.fontSelectorCoversDoneButton.desc": "Elrejti a \"Kész\" gombot, amíg a betűtípus-választó vagy a szimbólummenü nyitva van",
+  "bigsignwriter.config.fontSelectorCoversDoneButton.desc": "A betűtípus-választó alsó széle legfeljebb a \"Kész\" gomb tetejéig érhet, így nem takarja el a gombot",
   "bigsignwriter.config.fontSelectorOpensScrolledUp": "Betűtípus-választó felülről nyílik",
   "bigsignwriter.config.fontSelectorOpensScrolledUp.desc": "Megnyitáskor a betűtípus-választó a lista tetejére görget, így dupla kattintással visszatérhetsz a vanilla íráshoz",
   "bigsignwriter.config.displayFontHeights": "Betűmagasságok mutatása",

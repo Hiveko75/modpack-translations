@@ -312,5 +312,7 @@
   "flashback.projection.perspective": "Perspektivikus",
   "flashback.projection.orthographic": "Ortografikus",
   "flashback.projection.cube_map": "Cube map",
-  "flashback.projection.equirectangular": "Ekvirektanguláris"
+  "flashback.projection.equirectangular": "Ekvirektanguláris",
+  "flashback.keybinds.timeline_move_scroll2": "Idővonal mozgatása (görgetés)",
+  "flashback.keybinds.timeline_zoom_scroll2": "Idővonal nagyítása (görgetés)"
 }

@@ -1,0 +1,41 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+// Called by the 26.x project and both standalone 1.21.x projects.
+ext.includeHungarianPacks = { File repo, String target ->
+    def mainPath = 'resourcepacks/hungarian'
+    def overrides = new File(repo, 'overrides/hu_hu.json')
+    tasks.named('processResources') {
+        inputs.file(overrides)
+        inputs.property('translationTarget', target)
+        from(new File(repo, 'pack')) { into mainPath }
+        ['colourful-containers', 'axiom-editor', 'flashback-editor'].each { addon ->
+            from(new File(repo, "addons/${addon}")) {
+                into "resourcepacks/hungarian_${addon.replace('-', '_')}"
+                exclude 'README.md'
+            }
+        }
+
+        // Keep a single file per namespace. Minecraft's namespace order must
+        // never decide which version of a message (or its placeholders) wins.
+        doLast { task ->
+            def groups = new JsonSlurper().parse(overrides, 'UTF-8')
+                    .findAll { target in it.versions }.groupBy { it.namespace }
+            groups.each { namespace, entries ->
+                def path = "assets/${namespace}/lang/hu_hu.json"
+                def source = new File(repo, "pack/${path}")
+                def texts = new JsonSlurper().parse(source, 'UTF-8')
+                def changed = new HashSet()
+                entries.each { group ->
+                    group.texts.each { key, value ->
+                        if (!texts.containsKey(key) || !changed.add(key)) {
+                            throw new GradleException("Unknown or duplicate override for ${target}: ${key}")
+                        }
+                        texts[key] = value
+                    }
+                }
+                new File(task.destinationDir, "${mainPath}/${path}").setText(JsonOutput.toJson(texts), 'UTF-8')
+            }
+        }
+    }
+}

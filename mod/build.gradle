@@ -31,19 +31,13 @@ processResources {
                  prelaunch_entrypoints: v.getProperty('prelaunch_entrypoints') ?: '']
     inputs.properties props
     filesMatching("fabric.mod.json") { expand props }
-
-    // The Hungarian resource packs (../pack and ../addons), built into the jar as Fabric built-in
-    // resource packs: resourcepacks/<name> is the pack modpack-translations:<name> (HungarianPacks).
-    if (v.getProperty('hungarian_packs') == 'true') {
-        from('../pack') { into 'resourcepacks/hungarian' }
-        ['colourful-containers', 'axiom-editor', 'flashback-editor'].each { addon ->
-            from("../addons/${addon}") {
-                into "resourcepacks/hungarian_${addon.replace('-', '_')}"
-                exclude 'README.md'
-            }
-        }
-    }
 }
+
+if (mc in ['26.1.2', '26.2']) {
+    sourceSets.main.java.srcDir 'platform/legacy-v1/java'
+}
+apply from: 'hungarian.gradle'
+includeHungarianPacks(file('..'), mc)
 
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"

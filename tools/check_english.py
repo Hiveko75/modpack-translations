@@ -12,6 +12,7 @@ the 26.3 version does not use.
 Usage: python3 tools/check_english.py   (exit code 1 when something is missing)
 """
 import glob, json, sys
+from pathlib import Path
 
 KNOWN_UNUSED = ("clienttweaks", "headbrowser", "horseman", "reachbehind")
 
@@ -24,7 +25,7 @@ for f in glob.glob("mod/**/lang/en_us.json", recursive=True) + glob.glob("addons
 
 missing = []
 for f in sorted(glob.glob("pack/assets/*/lang/hu_hu.json") + glob.glob("addons/*/assets/*/lang/hu_hu.json")):
-    ns = f.split("/assets/")[1].split("/")[0]
+    ns = Path(f).parents[1].name
     if ns == "minecraft" or ns in KNOWN_UNUSED:
         continue
     for k in json.load(open(f, encoding="utf-8")):

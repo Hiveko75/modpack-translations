@@ -1,0 +1,11 @@
+{
+  "libjf-config-ui-tiny.entry.error.fallback": "§cÉrvénytelen bemenet. A helyettesítő érték: %1$s",
+  "libjf-config-ui-tiny.entry.error.length.maximum": "§cMaximális hossz: %1$s",
+  "libjf-config-ui-tiny.entry.error.length.minimum": "§cMinimális hossz: %1$s",
+  "libjf-config-ui-tiny.entry.error.value.maximum": "§cLegnagyobb érték: %1$s",
+  "libjf-config-ui-tiny.entry.error.value.minimum": "§cLegkisebb érték: %1$s",
+  "libjf-config-ui-tiny.entry.json.read.fail.description": "A bejegyzést nem sikerült szövegből beolvasni. Szerkeszd kézzel a beállításfájlt",
+  "libjf-config-ui-tiny.entry.json.read.fail.title": "Sikertelen olvasás",
+  "libjf-config-ui-tiny.entry.json.write.fail.description": "A bejegyzést nem sikerült szöveggé alakítani. Szerkeszd kézzel a beállításfájlt",
+  "libjf-config-ui-tiny.entry.json.write.fail.title": "Sikertelen írás"
+}

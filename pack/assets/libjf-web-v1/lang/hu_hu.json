@@ -1,0 +1,13 @@
+{
+  "libjf-web-v1.jfconfig.enableFileHost": "Fájlkiszolgálás",
+  "libjf-web-v1.jfconfig.enableFileHost.tooltip": "Statikus fájlokként elérhetővé teszi a config/wwwroot mappa tartalmát",
+  "libjf-web-v1.jfconfig.maxConnections": "Kapcsolatok felső határa",
+  "libjf-web-v1.jfconfig.maxConnections.tooltip": "Egyszerre legfeljebb ennyi kapcsolatot fogad a szerver",
+  "libjf-web-v1.jfconfig.port": "Port",
+  "libjf-web-v1.jfconfig.port.tooltip": "A tartalom kiszolgálásához használt port. A 0 véletlenszerű portot választ, a -1 a Minecraft portját használja a szerveren (újraindítás szükséges)",
+  "libjf-web-v1.jfconfig.portOverride": "Port felülírása",
+  "libjf-web-v1.jfconfig.portOverride.tooltip": "A klienseknek küldött port fordított proxy használatakor. A -1 kikapcsolja",
+  "libjf-web-v1.jfconfig.serverIp": "Szerver IP-címe",
+  "libjf-web-v1.jfconfig.serverIp.tooltip": "A klienseknek küldött nyilvános IP-cím vagy gépnév",
+  "libjf-web-v1.jfconfig.title": "LibJF Web v0"
+}

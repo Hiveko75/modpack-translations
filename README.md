@@ -11,11 +11,10 @@ player's language. It has two halves that only work together, which is why they 
   [What the mod does](#what-the-mod-does).
 - **The translations**, as resource packs built into the jar. For now that is Hungarian: **Hungarian
   Translations** (`pack/`), its two editor add-ons and **Colourful Containers Fixes** (`addons/`). They show up
-  under Options → Resource Packs like any other pack; the Hungarian ones only while Hungarian is one of the
-  chosen languages. See [Built-in resource packs](#built-in-resource-packs).
+  under Options → Resource Packs. See [Built-in resource packs](#built-in-resource-packs).
 
-One jar per Minecraft version (26.3, 26.2, 26.1.2, 1.21.11, 1.21.1). The Hungarian packs and most modules are
-in the 26.3 jar; the older jars only have the Gnetum module. English corrections (for example the subtitle
+All six targets (26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1) include the Hungarian resource packs.
+The four older versions also include the Gnetum module. English corrections (for example the subtitle
 "Chick hurts") are not here: they are in [Modpack Patches](https://github.com/Hiveko75/modpack-patches).
 
 ## What the mod does
@@ -35,7 +34,7 @@ nothing and the log says why.
 
 ## Built-in resource packs
 
-In the 26.3 jar (needs Fabric API). Their ids, for `options.txt` and pack profiles:
+These packs require Fabric API. Their ids for `options.txt` and pack profiles:
 
 | Pack | Id | Default |
 |---|---|---|
@@ -44,7 +43,8 @@ In the 26.3 jar (needs Fabric API). Their ids, for `options.txt` and pack profil
 | Hungarian Translations - Flashback Editor | `modpack-translations:hungarian_flashback_editor` | off |
 | Colourful Containers Fixes | `modpack-translations:hungarian_colourful_containers` (id kept from its old name) | off; the Vanilla Finest profiles switch it on |
 
-The three Hungarian packs are listed only while Hungarian is one of the chosen languages (the game's language or
+On 1.21.1 through 26.2 the packs stay listed in every language. Only the main pack is enabled by default.
+On 26.3 and 26.4 the three Hungarian packs are listed only while Hungarian is one of the chosen languages (the game's language or
 one of Language Reload's further languages). Otherwise they are left out of the pack list, so neither the Resource
 Packs screen nor Packed Packs shows them, and pack profiles that name them skip them. When Hungarian is added
 later, the list is refreshed and Hungarian Translations is switched on right below Colourful Containers Fixes
@@ -60,7 +60,9 @@ Magyar fordítás a Vanilla Finest modpackok modjaihoz: the built-in resource pa
 texts to the mods of the Vanilla Finest packs that have none, and improves the mods' own Hungarian where it
 had typos or Title Case (Xaero's Minimap, Iris, Mod Menu).
 
-- The texts were made from the mods of the 26.3 pack, and the pack is built into the 26.3 jar.
+- The shared Hungarian files cover all six packs. When a mod uses different wording or placeholders across versions,
+  `overrides/hu_hu.json` lists the affected targets. The resource processing step merges those keys into the
+  matching namespace in the built-in pack. Keep the shared file and each affected version in sync.
 - Only does anything when the game language is Magyar. Mods without a Hungarian text stay in English.
 - Wording follows vanilla Minecraft's own Hungarian (informal "te", the same words for options and menus);
   [tools/STYLE.md](tools/STYLE.md) has the rules and the word list for every Hungarian text (mods, shader menus,

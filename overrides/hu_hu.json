@@ -1,0 +1,653 @@
+[
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "better-snow-coverage",
+    "texts": {
+      "better-snow-coverage.config.excluded-blocks.name": "Kizárt blokkok",
+      "better-snow-coverage.config.excluded-blocks.description": "Ezeken a blokkokon nem jelenik meg hóréteg.",
+      "better-snow-coverage.config.excluded-tags.name": "Kizárt címkék",
+      "better-snow-coverage.config.excluded-tags.description": "Az ilyen címkéjű blokkokon nem jelenik meg hóréteg."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "clientsort",
+    "texts": {
+      "error.clientsort.resourceLocation.parse": "Érvénytelen azonosító"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "forgeconfigapiport",
+    "texts": {
+      "neoforge.configuration.uitext.notonline": "§cAz itteni beállításokat a szerver határozza meg, és online nem módosíthatók.§r",
+      "neoforge.configuration.uitext.notlan": "§cAz itteni beállítások nem szerkeszthetők, amíg a játékod meg van osztva LAN-ra. Lépj vissza a főmenübe, és töltsd be újra a világot.§r",
+      "neoforge.configuration.uitext.notloaded": "§cAz itteni beállítások csak betöltött világnál érhetők el.§r",
+      "neoforge.configuration.uitext.unsupportedelement": "§cEz az érték nem szerkeszthető a felületen. Kérd meg a mod készítőjét, hogy készítsen hozzá egyéni felületet.§r",
+      "neoforge.configuration.uitext.rangetooltip": "§7\n\nTartomány: §r%s",
+      "neoforge.configuration.uitext.filenametooltip": "§7Fájl: \"§r%s§7\"§r",
+      "neoforge.configuration.uitext.restart.return.tooltip": "§c§lA módosításaid csak újraindítás után érvényesülnek!§r"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "headbrowser",
+    "texts": {
+      "text.config.headbrowser.section.advanced": "Speciális (csak akkor módosítsd, ha tudod, mit csinálsz)"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "horseman",
+    "texts": {
+      "gui.horseman.summoning.cannot_summon.no_bound_horse": "§cEhhez a hangszerhez nincs állat kötve",
+      "gui.horseman.summoning.cannot_summon.wrong_or_defective_horse": "§cAz állat elfelejtette a hangszert",
+      "horseman.jei.info.copper_horn2": "A [Lopakodás+Használat] kombinációval kötheted a lovat a hangszerhez, majd a [Használat] gombbal hívhatod magadhoz.",
+      "item.horseman.copper_horn.tooltip.bind": "§8[§7Lopakodás+Használat§8] egy lovon: a ló hozzákötése a hangszerhez."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "jade",
+    "texts": {
+      "key.jade.narrate": "Felolvasás",
+      "narration.jade.blockpos": "X %s Y %s Z %s ",
+      "narration.jade.negative": "mínusz %s",
+      "narration.jade.distance": "Távolság: %s",
+      "narration.jade.adjusting_position": "Húzással állítsd be a helyét. Kilépés: Esc",
+      "config.jade.display_fluids_extra_msg": "folyadék,forrás,csak,liquid,source,only",
+      "config.jade.overlay_pos.exit": "Kilépéshez kattints az üres területre",
+      "config.jade.plugin_minecraft.next_entity_drop_extra_msg": "tojás,szarulemez,egg,scute",
+      "config.jade.plugin_minecraft.waxed_desc": "Megmutatja, ha a blokk viaszolt, például egy viaszolt tábla.",
+      "jade.access.block.door_open": "%s",
+      "jade.access.block.door_closed": "%s, zárva",
+      "jade.access.block.waterlogged": "%s, vízzel elárasztva",
+      "jade.access.block.lit": "%s, ég",
+      "jade.access.block.inverted": "%s, fordított",
+      "jade.access.block.eye": "%s, szemmel",
+      "jade.access.block.ominous": "%s, vészjósló",
+      "jade.access.block.active": "%s, aktív",
+      "jade.access.block.hydrated": "%s, nedves",
+      "jade.access.block.locked": "%s, zárolva",
+      "jade.access.block.extended": "%s, kitolva",
+      "jade.access.block.powered": "%s, jelet kap",
+      "jade.access.block.summonable": "%s, idézésre képes",
+      "jade.access.block.hatch.1": "%s, kissé repedt",
+      "jade.access.block.hatch.2": "%s, repedt",
+      "jade.access.block.amount": "Mennyiség: %s",
+      "jade.access.block.level": "Szint: %s",
+      "jade.access.block.layers": "Rétegek: %s",
+      "jade.access.block.bites": "Harapások: %s",
+      "jade.access.creeper.powered": "%s, feltöltött",
+      "jade.access.zombie_villager.curing": "%s, gyógyul",
+      "jade.access.goat.hornless": "%s, szarv nélkül",
+      "jade.access.wither.powered": "%s, páncélozott",
+      "jade.access.entity.sheared": "%s, megnyírva",
+      "jade.access.entity.saddled": "%s, felnyergelve",
+      "jade.access.entity.baby": "%s, kölyök",
+      "jade.access.entity.angry": "%s, dühös",
+      "jade.access.bee.nectar": "%s, nektárral",
+      "jade.access.entity.white": "%s, fehér",
+      "jade.access.entity.light_gray": "%s, világosszürke",
+      "jade.access.entity.gray": "%s, szürke",
+      "jade.access.entity.black": "%s, fekete",
+      "jade.access.entity.brown": "%s, barna",
+      "jade.access.entity.red": "%s, vörös",
+      "jade.access.entity.orange": "%s, narancssárga",
+      "jade.access.entity.yellow": "%s, sárga",
+      "jade.access.entity.lime": "%s, világoszöld",
+      "jade.access.entity.green": "%s, zöld",
+      "jade.access.entity.cyan": "%s, türkizkék",
+      "jade.access.entity.light_blue": "%s, világoskék",
+      "jade.access.entity.blue": "%s, kék",
+      "jade.access.entity.purple": "%s, lila",
+      "jade.access.entity.magenta": "%s, bíbor",
+      "jade.access.entity.pink": "%s, rózsaszín"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "litematica",
+    "texts": {
+      "litematica.config.colors.name.hightlightBlockInInventoryColor": "hightlightBlockInInventoryColor",
+      "litematica.config.info_overlays.name.verifierErrorHilightAlpha": "verifierErrorHilightAlpha",
+      "litematica.config.info_overlays.name.verifierErrorHilightMaxPositions": "verifierErrorHilightMaxPositions"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "malilib",
+    "texts": {
+      "malilib.config.test.comment.testBoolean": "[X] testBoolean megjegyzés.",
+      "malilib.config.test.comment.testBooleanHotkeyed": "[X] testBooleanHotkeyed megjegyzés!",
+      "malilib.config.test.comment.testColor": "[X] testColor megjegyzés!",
+      "malilib.config.test.comment.testColorList": "[X] testColorList megjegyzés!",
+      "malilib.config.test.comment.testDateTimeList": "[X] testDateTimeList megjegyzés!",
+      "malilib.config.test.comment.testDouble": "[X] testDouble megjegyzés!",
+      "malilib.config.test.comment.testDurationList": "[X] testDurationList megjegyzés!",
+      "malilib.config.test.comment.testFloat": "[X] testFloat megjegyzés!",
+      "malilib.config.test.comment.testGuiEditorKeybind": "[X] testGuiEditorKeybind megjegyzés!",
+      "malilib.config.test.comment.testGuiFileBrowserKeybind": "[X] testGuiFileBrowserKeybind megjegyzés!",
+      "malilib.config.test.comment.testGuiKeybind": "[X] testGuiKeybind megjegyzés!",
+      "malilib.config.test.comment.testHotkey": "[X] testHotkey megjegyzés!",
+      "malilib.config.test.comment.testInteger": "[X] testInteger megjegyzés!",
+      "malilib.config.test.comment.testInventoryOverlay": "[X] testInventoryOverlay megjegyzés.",
+      "malilib.config.test.comment.testInventoryOverlayOG": "[X] testInventoryOverlayOG megjegyzés.",
+      "malilib.config.test.comment.testInventoryOverlayToggle": "[X] testInventoryOverlayToggle megjegyzés.",
+      "malilib.config.test.comment.testLockedConfigList": "[X] testLockedConfigList megjegyzés!",
+      "malilib.config.test.comment.testOptionList": "[X] testOptionList megjegyzés!",
+      "malilib.config.test.comment.testRunDateTimeTest": "[X] testRunDateTimeTest megjegyzés!",
+      "malilib.config.test.comment.testString": "[X] testString megjegyzés!",
+      "malilib.config.test.comment.testStringList": "[X] testStringList megjegyzés!",
+      "malilib.config.test.comment.testTable1": "[X] testTable1 megjegyzés!",
+      "malilib.config.test.comment.testTable2": "[X] testTable2 megjegyzés!",
+      "malilib.config.test.comment.testTable3": "[X] testTable3 megjegyzés!",
+      "malilib.config.test.comment.testTable4": "[X] testTable4 megjegyzés!",
+      "malilib.config.test.comment.testTable5": "[X] testTable5 megjegyzés!",
+      "malilib.config.test.name.testBoolean": "testBoolean /X",
+      "malilib.config.test.name.testBooleanHotkeyed": "testBooleanHotkeyed /X",
+      "malilib.config.test.name.testColor": "testColor /X",
+      "malilib.config.test.name.testColorList": "testColorList /X",
+      "malilib.config.test.name.testDateTimeList": "testDateTimeList /X",
+      "malilib.config.test.name.testDouble": "testDouble /X",
+      "malilib.config.test.name.testDurationList": "testDurationList /X",
+      "malilib.config.test.name.testFloat": "testFloat /X",
+      "malilib.config.test.name.testGuiEditorKeybind": "testGuiEditorKeybind /X",
+      "malilib.config.test.name.testGuiFileBrowserKeybind": "testGuiFileBrowserKeybind /X",
+      "malilib.config.test.name.testHotkey": "testHotkey /X",
+      "malilib.config.test.name.testInteger": "testInteger /X",
+      "malilib.config.test.name.testInventoryOverlay": "testInventoryOverlay /X",
+      "malilib.config.test.name.testInventoryOverlayOG": "testInventoryOverlayOG /X",
+      "malilib.config.test.name.testInventoryOverlayToggle": "testInventoryOverlayToggle /X",
+      "malilib.config.test.name.testLockedConfigList": "testLockedConfigList /X",
+      "malilib.config.test.name.testOptionList": "testOptionList /X",
+      "malilib.config.test.name.testRunDateTimeTest": "testRunDateTimeTest /X",
+      "malilib.config.test.name.testString": "testString /X",
+      "malilib.config.test.name.testStringList": "testStringList /X",
+      "malilib.config.test.name.testTable1": "testTable1 /X",
+      "malilib.config.test.name.testTable2": "testTable2 /X",
+      "malilib.config.test.name.testTable3": "testTable3 /X",
+      "malilib.config.test.name.testTable4": "testTable4 /X",
+      "malilib.config.test.name.testTable5": "testTable5 /X",
+      "malilib.config.test_enum.comment.testEnumConfig": "[X] testEnumConfig megjegyzés.",
+      "malilib.config.test_enum.comment.testEnumSinglePlayer": "[X] testEnumSinglePlayer megjegyzés.",
+      "malilib.config.test_enum.comment.testSelectorHotkey": "[X] testSelectorHotkey megjegyzés.",
+      "malilib.config.test_enum.comment.testWallsHotkey": "[X] testWallsHotkey megjegyzés.",
+      "malilib.config.test_enum.name.testEnumConfig": "testEnumConfig /X",
+      "malilib.config.test_enum.name.testEnumSinglePlayer": "testEnumSinglePlayer /X",
+      "malilib.config.test_enum.name.testSelectorHotkey": "testSelectorHotkey /X",
+      "malilib.config.test_enum.name.testWallsHotkey": "testWallsHotkey /X",
+      "malilib.gui.button.hover.directory_widget.root": "A gyökér-/alapmappába"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "minihud",
+    "texts": {
+      "minihud.config.info_toggle.comment.infoServux": "Megjeleníti a Servux verzióját, a protokoll statisztikáit vagy a kapcsolat állapotát.\n§bHUD Data Sync:§r\n§7sR: a világ kezdőpontjának sugara\n§7sP: a világ kezdőpontja\n§7wS: a világ kezdőértéke\n§bEntity Data Sync:§r\n§7cB: gyorsítótárazott blokkentitás\n§7pB: függőben lévő blokkentitás\n§7cE: gyorsítótárazott entitás\n§7pE: függőben lévő entitás\n§bStruktúraadatok:§r\n§7sC: struktúrák száma\n§7sP: a világ kezdőpontja\n§7wS: a világ kezdőértéke\n§7sC: struktúrák száma\n§7sD: struktúrák legnagyobb távolsága chunkban\n§7sR: a szerver látótávolsága chunkban",
+      "minihud.info_line.servux.hud_sync": "HudSync: sR: %s, sP: %s, wS: %s",
+      "minihud.info_line.servux.hud_sync.integrated": "HudSync (beépített szerver): sR: %s, sP: %s, wS: %s",
+      "minihud.message.no_spawn_chunk_radius": "MiniHUD: A kezdőchunkok sugara nem ismert (alapértelmezett: 2)"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "scribble",
+    "texts": {
+      "config.scribble.option.center_book_gui": "Könyvfelületek függőleges középre igazítása",
+      "config.scribble.option.edit_history_size": "Visszavonási és ismétlési előzmények mérete",
+      "text.scribble.action.insert_new_page": "Új oldal beszúrása",
+      "text.scribble.overwrite_warning.description": "A jelenlegi tartalom végleg elvész!"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "tweakeroo",
+    "texts": {
+      "tweakeroo.config.disable.comment.disableAtmosphericFog": "Kikapcsolja a játékos és a látótávolsági köd\nközötti összes légköri ködöt.",
+      "tweakeroo.config.disable.comment.disableBossFog": "Eltávolítja a főellenségek okozta ködöt",
+      "tweakeroo.config.disable.comment.disableNetherFog": "Eltávolítja a ködöt az Alvilágban",
+      "tweakeroo.config.disable.comment.disableRenderDistanceFog": "Kikapcsolja a látótávolság határa felé sűrűsödő ködöt",
+      "tweakeroo.config.disable.comment.disableSkyDarkness": "Kikapcsolja az ég elsötétülését y = 63 alatt\n\n(Úgy, hogy az y küszöböt 2 blokkal a világ alja alá helyezi)",
+      "tweakeroo.config.disable.comment.disableVillagerTradeLocking": "A falusiak ajánlatai nem zárulnak le, mert minden üzletkötéskor\na felhasználások felső határa is eggyel nő",
+      "tweakeroo.config.disable.comment.disableWorldViewBob": "Kikapcsolja a világ kamerabillegését, de a kézét nem.\nHa telepítve van az Iris, ez a beállítás nem működik.",
+      "tweakeroo.config.feature_toggle.comment.tweakDarknessVisibility": "Ha be van kapcsolva, jobban látsz,\namíg a Sötétség hatása alatt állsz.",
+      "tweakeroo.config.feature_toggle.comment.tweakLavaVisibility": "Ha be van kapcsolva, a Légzés és a Vízaffinitás varázslat szintje,\nvalamint az aktív Tűzállóság hatás\njelentősen javítja a látást a láva alatt.",
+      "tweakeroo.config.feature_toggle.comment.tweakMatchingSkyFog": "Ha be van kapcsolva, a Felszíni világ köde az ég színéhez igazodik,\nígy sokkal szebb, folytonos lesz az ég, főleg ha a\nlátótávolsági köd ki van kapcsolva.",
+      "tweakeroo.config.feature_toggle.comment.tweakRepairMode": "A kézben tartott, teljesen megjavított tárgyakat\nsérült, Önjavítással ellátott tárgyakra cseréli.",
+      "tweakeroo.config.feature_toggle.comment.tweakSignCopy": "Ha be van kapcsolva, a lerakott táblák az előzőleg\nlerakott tábla szövegét kapják.\nA tweakNoSignGui beállítással együtt gyorsan lerakhatod egy tábla\nmásolatait, ha azt az első tábla elkészítése után kapcsolod be.",
+      "tweakeroo.config.feature_toggle.comment.tweakStructureBlockLimit": "Felülírhatod a struktúrablokk korlátját.\nAz új korlát itt állítható: Általános -> structureBlockMaxSize",
+      "tweakeroo.config.feature_toggle.comment.tweakWaterVisibility": "Ha be van kapcsolva, a Légzés és a Vízaffinitás varázslat szintje\njelentősen javítja a látást a víz alatt.",
+      "tweakeroo.config.generic.comment.structureBlockMaxSize": "A struktúrablokk mentett területének legnagyobb mérete"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "viafabricplus",
+    "texts": {
+      "minecraftauth_library.viafabricplus.playfabtoken": "Hitelesítés a PlayFabnél...",
+      "minecraftauth_library.viafabricplus.xbldevicetoken": "Eszköz hitelesítése az Xbox Live-nál..."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11"
+    ],
+    "namespace": "jade",
+    "texts": {
+      "jade.loot_not_generated": "A zsákmány még nem jött létre"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11"
+    ],
+    "namespace": "mapdistancefix",
+    "texts": {
+      "config.mapdistancefix.option.distanceFormat.tooltip": "A távolság kiírásának formátuma. A távolság helyére ％d kerül.\nPélda: a \"％dm\" így jelenik meg: \"100m\""
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11"
+    ],
+    "namespace": "modernfix",
+    "texts": {
+      "modernfix.option.mixin.bugfix.concurrency": "Az ebben a csoportban lévő javítások a Minecraft és/vagy a Forge párhuzamossági hibáit javítják. A legtöbbjük ritka, nehezen felderíthető összeomlást okoz betöltés közben.",
+      "modernfix.option.mixin.bugfix.extra_experimental_screen": "Kijavítja, hogy a kísérleti funkciók figyelmeztetése akkor is megjelenik, amikor először nyitsz meg újra egy kísérletiként létrehozott világot.",
+      "modernfix.option.mixin.bugfix.missing_block_entities": "A Hypixel olyan chunkokat küld a kliensnek, amelyekből hiányzik néhány blokkentitás-adat, ezért a ládák stb. láthatatlanok. Ez úgy 'javítja' a hibát, hogy a kliensen létrehozza a szükséges adatokat. Rendesen működő szervereken és egyjátékos módban nincs hatása.",
+      "modernfix.option.mixin.bugfix.paper_chunk_patches": "1.18 és újabb. **Kulcsfontosságú optimalizálás.** Átvesz egy javítást a Paperből, amely megoldja az 1.17-es hibákat, amikor a chunkbetöltés óriási mennyiségű memóriát igényel, és rengeteg `CompletableFuture` példányt hoz létre. Az 1.18+ verziók így ismét képesek mindössze 400 MB memóriával világokat betölteni, ahogy az 1.16 tudta.",
+      "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches": "Kijavít különféle ConcurrentModificationException hibákat, amelyek tartalommodokban a blokkalakok kiszámításakor léphetnek fel",
+      "modernfix.option.mixin.feature.blockentity_incorrect_thread": "**Ez hibakeresési beállítás, rendes játékhoz ne kapcsold be.** Megpróbálja észlelni, ha egy mod rossz szálról nyúl a blokkentitásokhoz, és több információval omlasztja össze a játékot egy homályos ConcurrentModificationException helyett",
+      "modernfix.option.mixin.feature.integrated_server_watchdog": "A vanilla felügyelőt (watchdog) az egyjátékos világokhoz is hozzáadja, de csak kiírja a hívási vermeket, a világot nem állítja le erőszakkal. Ez a változat tartalmazza a Fullstack Watchdog funkcióit, de többjátékos módhoz továbbra is az utóbbi kell.",
+      "modernfix.option.mixin.feature.measure_time": "Néhány beszúrással méri a világ betöltési idejét, az adatcsomagok és az erőforrások újratöltési idejét, valamint a rendszerindítás idejét, és hozzáadja a szükséges kampókat, hogy beállítás esetén bekapcsolható legyen a vanilla nem használt profilozója az erőforrások újratöltéséhez.",
+      "modernfix.option.mixin.feature.remove_chat_signing": "Megakadályozza, hogy a Minecraft-kliens megszerezze a chataláíráshoz szükséges kulcspárt. Így a kliens nem tudja aláírni a chatüzeneteket (mint a No Chat Reports, csak egyszerűbb, bár kevésbé felhasználóbarát módon).",
+      "modernfix.option.mixin.feature.remove_telemetry": "Megakadályozza, hogy a Minecraft-kliens telemetriát küldjön a Mojangnak. Modolt játék esetén a telemetria amúgy sem igazán hasznos nekik.",
+      "modernfix.option.mixin.feature.spark_profile_launch": "Ha be van kapcsolva, és a Spark kompatibilis verziója telepítve van, a teljes indítási folyamatot profilozza egészen a főmenüig.",
+      "modernfix.option.mixin.feature.warn_missing_perf_mods": "Indításkor figyelmeztet, ha hiányoznak más, alapvetőnek és jól kompatibilisnek tartott teljesítménymodok",
+      "modernfix.option.mixin.perf.cache_blockstate_cache_arrays": "Minden verzió. Nem készít új másolatot az enum tömbökről minden alkalommal, amikor egy blokkállapot-gyorsítótár létrejön. Kisebb optimalizálás, de könnyű megcsinálni.",
+      "modernfix.option.mixin.perf.cache_profile_texture_url": "Nem hoz létre értelmetlenül URL-objektumot, és gyorsítja a fejblokkok megjelenítését.",
+      "modernfix.option.mixin.perf.cache_strongholds": "Minden verzió. Az erődök helyeinek legenerált listáját elmenti a világgal együtt, így nem kell minden világbetöltéskor újragenerálni. 1.16-on egy kevés, 1.18-on és 1.19-en jóval több időt spórol meg.",
+      "modernfix.option.mixin.perf.chunk_meshing": "Néhány kisebb optimalizálást ad a vanilla chunkháló-készítéshez (nincs hatásuk, ha egy mod teljesen lecseréli a chunkok megjelenítését).",
+      "modernfix.option.mixin.perf.clear_mixin_classinfo": "Az indítás végén kényszerítve betölti az összes mixint, majd kiüríti a mixin-adatszerkezeteket, hogy a Mixin memóriaigényének nagy része megszűnjön. Kompatibilitási okokból alapból ki van kapcsolva.",
+      "modernfix.option.mixin.perf.compact_mojang_registries": "(Fabric) Kísérleti beállítás, amely a nyilvántartások memóriahasználatát nagyjából 50%-kal csökkenti. A legtöbb modcsomagban nem hasznos, hacsak nincs bennük több millió blokk és tárgy.",
+      "modernfix.option.mixin.perf.dedicated_reload_executor": "Minden verzió. A forráscsomagok és adatcsomagok újratöltését egy külön munkaszálcsoportba helyezi át az alapértelmezett `Worker-Main` szálak helyett. Így a Smooth Boothoz hasonló modok továbbra is javíthatják az egyjátékos mód teljesítményét játék közben, miközben a korlátozott szálszám nem lassítja az indítást.",
+      "modernfix.option.mixin.perf.dynamic_dfu": "Minden verzió. Úgy módosítja a DFU inicializálását, hogy csak akkor történjen meg, amikor először kell valamit frissíteni. Ez a LazyDFU-ra hasonlít, de másképp működik: *semmilyen* DFU-osztályt vagy adatszerkezetet nem tölt be, míg a LazyDFU csak a szabályok optimalizálását kapcsolja ki. Lényegében ez a beállítás a DataFixerSlayer biztonságosabb változata, mert a DFU-t szükség esetén azért betölti.\n\nA LazyDFU-t általában érdemes ezzel a beállítással együtt is tovább használni, különben a DFU-szabályok optimalizálása akadozást okoz.",
+      "modernfix.option.mixin.perf.dynamic_resources": "Minden verzió. Lásd: https://github.com/embeddedt/ModernFix/wiki/Dynamic-Resources-FAQ.",
+      "modernfix.option.mixin.perf.dynamic_structure_manager": "Minden verzió. Lehetővé teszi, hogy a játék a generálás befejeztével kiürítse a struktúrafájlokat a memóriából, ahelyett hogy örökre betöltve tartaná őket.",
+      "modernfix.option.mixin.perf.faster_command_suggestions": "Enyhíti az akadozást, ha parancs beírása közben több százezer javaslat van",
+      "modernfix.option.mixin.perf.faster_item_rendering": "Minden verzió. Nem jeleníti meg a tárgyak oldalait a GUI-kban. (Igen, úgy tűnik, a vanilla megteszi.)\n\nGyengébb GPU-kon megháromszorozhatja az FPS-t, ha REI/JEI-hez hasonló mod van telepítve, és elég sok tárgy látszik. Alapból ki van kapcsolva, mert új és kevéssé tesztelt, de biztonságosnak kell lennie. A legvalószínűbb hiba az, hogy a tárgyak teljesen láthatatlanok a GUI-kban, vagy laposnak látszanak a világban.",
+      "modernfix.option.mixin.perf.faster_texture_stitching": "Minden verzió. Egy gyorsabb textúra-összeillesztő rendszert kapcsol be, amelyet eredetileg SuperCoder79 írt az 1.7.10-es lwjgl3ify-hoz, és amely némi időt spórolhat a betöltéskor. Ritkán furcsa képhibákat jelentettek blokkokon vagy GUI-kban; ez lehet, hogy Sodium-hiba.",
+      "modernfix.option.mixin.perf.model_optimizations": "Minden verzió. A modellbetöltés folyamatát gyorsító optimalizálások.",
+      "modernfix.option.mixin.perf.remove_biome_temperature_cache": "Minden verzió. Eltávolítja a biomhőmérséklet-gyorsítótárat, ahogy a Lithium teszi a modern verziókon.",
+      "modernfix.option.mixin.perf.resourcepacks": "Minden verzió. **Kulcsfontosságú optimalizálás.** A modern verziókon az indítás fő szűk keresztmetszete a fájlrendszer elérése. A játék sűrűn kéri a forráscsomagoktól az erőforrások listáját, vagy azt, hogy létezik-e egy adott erőforrás, és minden ilyen kérés egy nagyon lassú fájl-API-hívással jár.\n\nA ModernFix ennek a szűk keresztmetszetnek a nagy részét megszünteti azzal, hogy gyorsítótárazza a modok és a vanilla forráscsomagjaiban lévő összes erőforrás listáját. A gyorsítótár az erőforrások újratöltésekor épül újra (kivéve a vanilla erőforrásokat, mert azok játék közben sosem változhatnak).\n\nEnnek a javításnak nincs ismert kompatibilitási hibája, kivéve az OptiFine-t (a CTM erőforrásai nem töltődnek be helyesen). Az OptiFine használatát viszont semmilyen esetben sem ajánlom, mert önmagában több perccel növeli az indítási időt, és egyáltalán nincs tesztelve a ModernFixszel.",
+      "modernfix.option.mixin.perf.tag_id_caching": "Gyorsítja a címkebejegyzések használatát azzal, hogy gyorsítótárazza a helyobjektumot, ahelyett hogy mindig újra létrehozná",
+      "modernfix.option.mixin.perf.thread_priorities": "Minden verzió. A munkaszálak és a szerverszál prioritását a kliensszálénál alacsonyabbra állítja. Ez kevés CPU-maggal rendelkező gépeken stabilabb FPS-t ad, feltéve, hogy a használt Java-megvalósítás figyelembe veszi a prioritásokat.",
+      "modernfix.option.mixin.perf.ticking_chunk_alloc": "Optimalizálja a vanilla chunktickelést, hogy kevesebb legyen a memóriafoglalás.",
+      "modernfix.option.mixin.perf.worldgen_allocation": "Optimalizálja a vanilla világgenerálás egyes részeit, hogy kevesebb objektum jöjjön létre.",
+      "modernfix.option.mixin.safety": "Párhuzamossági javítások az indítás közbeni összeomlások megelőzésére"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11"
+    ],
+    "namespace": "packrule-menus",
+    "texts": {
+      "packrulemenus.gui.main.title": "Csomagok és játékszabályok menüi"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "armorstands",
+    "texts": {
+      "armorstands.requireSneakingToEdit.label": "A szerkesztőfelület csak lopakodáskor nyílik meg\n§oCsak egyjátékos módban érvényes"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "betterclouds",
+    "texts": {
+      "betterclouds.config.entry.writeDepth.description": "Egyes shaderhatásokhoz szükséges"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "elytratrails",
+    "texts": {
+      "key.elytratrails.continuous_twirl_r": "Folyamatos pörgés jobbra",
+      "text.elytratrails.option.twirl_l_continuous_key": "Billentyű: folyamatos pörgés balra",
+      "key.elytratrails.continuous_twirl_l": "Folyamatos pörgés balra",
+      "text.elytratrails.option.twirl_r_continuous_key": "Billentyű: folyamatos pörgés jobbra"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "iris",
+    "texts": {
+      "iris.keybind.reload": "Shaderek újratöltése"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "minihud",
+    "texts": {
+      "minihud.hotkeys.category.generic_hotkeys": "Általános gyorsbillentyűk"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "sodium",
+    "texts": {
+      "sodium.options.use_persistent_mapping.tooltip": "Csak hibakereséshez. A köztes puffer tartós memórialeképezéssel kerüli el a felesleges másolást. A kikapcsolása segíthet megtalálni a képhibák okát.\n\nOpenGL 4.4 vagy ARB_buffer_storage szükséges."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "detailab",
+    "texts": {
+      "context.detailarmorbar.toggle.durability_overlay": "A képernyő bal alsó sarkában mutatja a páncéldarabok ikonját és a hátralévő élettartamukat százalékban."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "jade",
+    "texts": {
+      "config.jade.plugin_minecraft.mob_spawner": "Idézőketrec típusa"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "leawind_third_person",
+    "texts": {
+      "config.leawind_third_person.option.rotation_half_life": "Egérforgatás felezési ideje"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "sodium",
+    "texts": {
+      "sodium.options.fullscreen_resolution.tooltip": "A monitor teljes képernyős módban használt felbontása és képfrissítési gyakorisága. A beállítás módosítása megzavarhat más alkalmazásokat, és késleltetheti az alkalmazások közötti váltást.\n\nCsak Windows és macOS rendszeren támogatott."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+    ],
+    "namespace": "cbbg",
+    "texts": {
+      "cbbg.command.format.rgba8_not_selectable": "Az rgba8 már nem választható; használd az rgba16f vagy az rgba32f formátumot (RGBA8 csak automatikus tartalékként kerül használatba).",
+      "cbbg.command.format.usage": "Használat: /cbbg format set <rgba16f | rgba32f>",
+      "cbbg.command.root.help.format_set": " - /cbbg format set <rgba16f | rgba32f>",
+      "cbbg.config.status.no_float_formats": "⚠ Nincs RGBA16F/32F támogatás: marad az RGBA8"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "26.2"
+    ],
+    "namespace": "bigsignwriter",
+    "texts": {
+      "bigsignwriter.config.fontSelectorCoversDoneButton.desc": "A betűtípus-választó megnyitásakor letiltja a \"Kész\" gombot."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "atmospherics",
+    "texts": {
+      "screen.ambientfog.cloud.story_fade": "Story Mode Clouds alsó halványulása (0..0.95)",
+      "screen.ambientfog.cloud.story_fade.slider": "Story Mode Clouds alsó halványulása: %s"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "detailab",
+    "texts": {
+      "context.detailarmorbar.toggle.visual_effect": "Alacsony élettartamnál vizuális effektet mutat a páncélsávon."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "elytra_physics",
+    "texts": {
+      "elytra_physics.configuration.elytra_lean_multiplier": "A kitinszárny dőlésének szorzója",
+      "elytra_physics.configuration.elytra_lean_multiplier.tooltip": "Azt szabályozza, mennyire dől hátra a kitinszárny."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "enchanteds_sodium_options",
+    "texts": {
+      "gui.enchanted_sodium_options.group.behaviour": "Viselkedés"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "headbrowser",
+    "texts": {
+      "text.config.headbrowser.option.tooltipHints": "Tippek a fejek leírásában"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "lss",
+    "texts": {
+      "lss.config.lod_source.tooltip": "Lehetővé teszi, hogy a Voxy megjelenítse az olyan, Distant Horizonst futtató szerverek terepét, amelyeken nincs VSS. A natív VSS mindig elsőbbséget élvez. Voxy szükséges hozzá; ne használd a Distant Horizons kliensmoddal együtt. Újracsatlakozáskor lép életbe. A DH-terep blokkfelbontású közelítés, és felülírhatja az elmentett Voxy-terepet."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "sodium",
+    "texts": {
+      "sodium.options.quad_splitting.name": "Pontos áttetszőség",
+      "sodium.options.quad_splitting.tooltip": "A felületeket kisebb részekre bontva helyesen rendezi az egymást metsző vagy szabálytalan alakú áttetsző blokkokat is, például a vízzel elárasztott színezett üvegtáblákat. Entitásokra és tárgyakra nincs hatással. A \"Biztonságos\" mód az összeomlás és a lassulás elkerülése érdekében korlátozza az új felületek számát. A \"Korlátlan\" módban nincs ilyen határ.",
+      "sodium.options.hidden_fluid_culling.name": "Rejtett folyadékok kihagyása",
+      "sodium.options.hidden_fluid_culling.tooltip": "Több rejtett folyadékfelületet hagy ki, így javulhat a teljesítmény elárasztott barlangokban és víz alatt. Nagyon lapos szögből nézve rések látszódhatnak a felszínen.",
+      "sodium.options.improved_fluid_shaping.name": "Javított folyadékfelszín",
+      "sodium.options.improved_fluid_shaping.tooltip": "Módosítja a folyadékok alakját a vízzel elárasztott blokkok körül. Így egyenletesebb lehet a felszín, bár néha nem a folyás irányába lejt. A folyadékok tényleges viselkedése nem változik.",
+      "sodium.options.closest_point_entity_sort.name": "Entitások rendezése a legközelebbi pont szerint",
+      "sodium.options.closest_point_entity_sort.tooltip": "Az entitások felületeit a kamerához legközelebbi pontjuk alapján rendezi. A különböző méretű áttetsző felületek így pontosabban jelennek meg, de kissé nő a processzor terhelése.",
+      "sodium.options.pixel_filtering_mode.tooltip": "A textúrák képpontjai közötti élek megjelenését szabályozza. A \"Legközelebbi\" módban élesek a képpontok határai, a \"Lineáris\" módban kissé elmosódnak. A \"Legközelebbi\" valamivel gyorsabb lehet."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "smoothscroll",
+    "texts": {
+      "smoothscroll.config.title": "Beállítóképernyő"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "voxy",
+    "texts": {
+      "voxy.config.general.environmental_fog": "Környezeti köd bekapcsolása",
+      "voxy.config.general.environmental_fog.tooltip": "A környezeti köd megjelenítését kapcsolja be vagy ki a Voxyban"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "atmospherics",
+    "texts": {
+      "screen.ambientfog.haze.strength": "Pára erőssége (0..2)",
+      "screen.ambientfog.start.label": "Köd kezdete (-100..256)",
+      "screen.ambientfog.comets.gradient.mixed": "Vegyes (az egyes üstökösök színátmenete eltér)",
+      "screen.ambientfog.night_sky.button": "Éjszakai ég: %s",
+      "screen.ambientfog.night_cloud.button": "Éjszakai felhők: %s",
+      "screen.ambientfog.preset.save_current": "Jelenlegi mentése",
+      "screen.ambientfog.bulk_apply.left_list": "Forrásbiom (egy)"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "betterblockentities",
+    "texts": {
+      "bbe.config.storage.main.misc.christmas_chest.tooltip": "A ládák karácsonyi textúrájának be- vagy kikapcsolása"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "headbrowser",
+    "texts": {
+      "alert.headbrowser.skin-fail-network": "Nem sikerült megváltoztatni a kinézetet (a hálózat nem érhető el)"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2",
+      "26.3"
+    ],
+    "namespace": "bigsignwriter",
+    "texts": {
+      "bigsignwriter.config.fontSelectorCoversDoneButton.desc": "Elrejti a \"Kész\" gombot, amíg a betűtípus-választó vagy a szimbólummenü nyitva van"
+    }
+  },
+  {
+    "versions": [
+      "26.1.2"
+    ],
+    "namespace": "lss",
+    "texts": {
+      "lss.status.dh.reason.no_dh_reply": "a szerver DH-csatornája nem válaszolt a 16-os protokollra; lehet, hogy DH 3.2.x fut rajta, vagy ki van kapcsolva a DH hálózatkezelése",
+      "lss.status.dh.reason.old_dh_protocol": "a szerver régebbi DH-protokollt futtat; kérd meg az admint, hogy frissítsen DH 3.3.x-re",
+      "lss.config.map_ingestion.tooltip": "A letöltött távoli terepet a telepített térképmodba menti (Xaero's World Map 1.42.0+ vagy JourneyMap 6.0.0+), így a térkép a látótávolságodon jóval túl is kitöltődik. A letöltés a térkép írási sebességéhez igazodik, hogy a térkép hiánytalan maradjon; nagy LOD-távolságnál a térképadatok sok lemezterületet foglalhatnak. Az Alkalmazás után csatlakozz újra az aktiváláshoz. A kikapcsolás leállítja a további írást; a meglévő térképadatokat nem törli.",
+      "lss.config.far_players_extend_far_plane": "Távoli játékosok megjelenítési távolságának növelése",
+      "lss.settings.privacy_no_channel": "A megosztási beállítás elküldése sikertelen, mert nincs egyeztetett szervercsatorna.",
+      "lss.settings.rebase": "Újraolvasás és mentés",
+      "lss.settings.conflict_detail": "A YAML-fájl megváltozott, vagy nem sikerült beolvasni. A módosításaid megmaradtak. A \"Újraolvasás és mentés\" újra beolvassa a fájlt, és csak az általad kiválasztott módosításokat alkalmazza rajta. Az elvetés megtartja a lemezen lévő fájlt. Semmi sem lett aktiválva.",
+      "lss.status.reception": "Fogadás: %s, fogadó mod: %s",
+      "lss.status.discovery.awaiting_negotiation": "egyeztetésre vár",
+      "lss.status.reason.awaiting_negotiation": "egyeztetésre vár"
+    }
+  },
+  {
+    "versions": [
+      "26.1.2",
+      "1.21.11"
+    ],
+    "namespace": "lss",
+    "texts": {
+      "lss.config.far_players_name_tags.tooltip": "Névtáblát mutat a távoli játékosok modelljei fölött, és a még szokásos távolságon belüli játékosok fölött is, ha már túl vannak a játék 64 blokkos névtábla-távolságán. Ez a mod rajzolja őket, ezért más modok névtábla-beállításai nem vonatkoznak rájuk."
+    }
+  },
+  {
+    "versions": [
+      "26.2"
+    ],
+    "namespace": "betterclouds",
+    "texts": {
+      "betterclouds.config.entry.saturation.description": "§7Csak OpenGL megjelenítővel§r Élénkíti vagy tompítja a színeket",
+      "betterclouds.config.entry.worldCurvatureSize.description": "§7Csak OpenGL megjelenítővel§r Bekapcsolja a világgörbületet, és kikapcsolja a látótér-selejtezést.\n§e§nMegjegyzés:§r\nHa a világgörbület a shaderedben be van kapcsolva, a Better Cloudsban viszont nincs, akkor a 'Teljesítmény' beállításai között kézzel kell kikapcsolnod a 'Látótér-selejtezés' beállítást."
+    }
+  }
+]

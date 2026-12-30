@@ -1,0 +1,7 @@
+{
+  "libjf-config-network-v0.modmenu.denied.description": "Ezen a szerveren nincs jogosultságod a beállítások módosításához",
+  "libjf-config-network-v0.modmenu.denied.title": "Hozzáférés megtagadva",
+  "libjf-config-network-v0.modmenu.unavailable.description": "A libjf-config-network-v0 szerver nem érhető el",
+  "libjf-config-network-v0.modmenu.unavailable.title": "Nem érhető el",
+  "overview.jfconfig.title": "Szerveroldali modok áttekintése"
+}

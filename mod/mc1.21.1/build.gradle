@@ -15,7 +15,7 @@ base {
 }
 
 sourceSets.main {
-    java.srcDirs = [new File(root, 'src/main/java')]
+    java.srcDirs = [new File(root, 'src/main/java'), new File(root, 'platform/mc1.21.1/java')]
     resources.srcDirs = [new File(root, 'src/main/resources'), new File(root, 'platform/mc1.21.1/resources')]
 }
 
@@ -34,6 +34,9 @@ processResources {
     inputs.properties props
     filesMatching("fabric.mod.json") { expand props }
 }
+
+apply from: new File(root, 'hungarian.gradle')
+includeHungarianPacks(root.parentFile, project.minecraft_version)
 
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"

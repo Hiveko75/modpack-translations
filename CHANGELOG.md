@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
+- Added Hungarian text for mod settings, shortcuts and messages including Respackopts, LibJF, AsyncParticles
+  and ModernFix. Flashback supports both sets of timeline scroll keys. Updated MaLiLib’s block state label.
+- Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
+
 ## 1.1.0
 
 - **The mod updates of 28 December** (the 1.1.0 files were replaced):

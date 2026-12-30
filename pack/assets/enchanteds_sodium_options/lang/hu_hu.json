@@ -33,5 +33,6 @@
   "gui.enchanted_sodium_options.report_button": "Hiba jelentése",
   "gui.enchanted_sodium_options.sodium_screen": "Tovább a Sodium képernyőjére",
   "gui.enchanted_sodium_options.ellipsis": "%s...",
-  "gui.enchanted_sodium_options.version": "v%s"
+  "gui.enchanted_sodium_options.version": "v%s",
+  "gui.enchanted_sodium_options.tab_bar.title": "Modbeállítások fülei"
 }

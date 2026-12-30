@@ -995,8 +995,6 @@
   "modpack-translations.esm.sound.ambientsounds.wind.light-wind": "Szél, enyhe",
   "modpack-translations.esm.sound.ambientsounds.wind.mesa": "Szél, badland",
   "modpack-translations.esm.sound.ambientsounds.wind.wind-in-leaves": "Szél a lombok között",
-  "modpack-translations.esm.sound.vf_atmosphere.sandstorm.soft_wind": "Homokvihar – gyenge szél",
-  "modpack-translations.esm.sound.vf_atmosphere.sandstorm.strong_wind": "Homokvihar – erős szél",
   "modpack-translations.axiom.tip_config": "Tipp: az Axiom beállításait a /axiomconfig paranccsal nyithatod meg",
   "modpack-translations.axiom.tip_context_menu": "Tipp: az Axiom helyi menüjét ennek nyomva tartásával nyithatod meg: [",
   "modpack-translations.axiom.tip_editor_ui": "Tipp: az Axiom szerkesztőfelületét ezzel nyithatod meg: [",

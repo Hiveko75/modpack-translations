@@ -1,0 +1,12 @@
+{
+  "libjf-translate-v1.jfconfig.libreTranslateHost": "LibreTranslate-szerver",
+  "libjf-translate-v1.jfconfig.libreTranslateHost.tooltip": "A LibreTranslate kiválasztásakor használt szerver",
+  "libjf-translate-v1.jfconfig.throttleMillis": "Várakozás (ms)",
+  "libjf-translate-v1.jfconfig.throttleMillis.tooltip": "Két fordítási kérés között ennyi ezredmásodperc telik el.\nÍgy a fordítószolgáltatás nem kap egyszerre túl sok kérést.",
+  "libjf-translate-v1.jfconfig.title": "LibJF Translate v1",
+  "libjf-translate-v1.jfconfig.translationService": "Fordítószolgáltatás",
+  "libjf-translate-v1.jfconfig.translationService.Google": "Google",
+  "libjf-translate-v1.jfconfig.translationService.LibreTranslate": "LibreTranslate",
+  "libjf-translate-v1.jfconfig.translationService.Noop": "NOOP",
+  "libjf-translate-v1.jfconfig.translationService.tooltip": "A fordításhoz használandó szolgáltatás.\nMás modok közvetlenül is elérhetik a szolgáltatásokat, de ajánlott ezt használni"
+}

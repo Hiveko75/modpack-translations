@@ -1,0 +1,17 @@
+{
+  "libjf-config-core-v2.default": "Alap",
+  "libjf-config-core-v2.edit": "Szerkesztés",
+  "libjf-config-core-v2.errored_entry": "Nem sikerült megjeleníteni a bejegyzést: %s",
+  "libjf-config-core-v2.false": "§cHamis",
+  "libjf-config-core-v2.jfconfig.title": "A LibJF beállításai",
+  "libjf-config-core-v2.jfconfig.watchForChanges": "Változások figyelése",
+  "libjf-config-core-v2.jfconfig.watchForChanges.tooltip": "Módosításkor automatikusan újratölti a beállításokat",
+  "libjf-config-core-v2.no-screen": "Nincs beállítóképernyő",
+  "libjf-config-core-v2.no-screen.description": "Nincs olyan mod, amely meg tudná jeleníteni a beállításokat.\nTelepítsd a LibJF modot.",
+  "libjf-config-core-v2.null": "§dNull",
+  "libjf-config-core-v2.overview": "Áttekintés",
+  "libjf-config-core-v2.presets": "Profilok",
+  "libjf-config-core-v2.reset": "Visszaállítás",
+  "libjf-config-core-v2.see-also": "Lásd még: %s",
+  "libjf-config-core-v2.true": "§aIgaz"
+}

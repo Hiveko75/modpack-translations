@@ -165,8 +165,8 @@
   "lss.status.dh.reason.transport_unavailable": "a DH-átvitel nem érhető el",
   "lss.status.dh.reason.restart_required": "indítsd újra a játékot a DH-csatorna regisztrálásához",
   "lss.status.dh.reason.no_dh_channel": "a szerver nem hirdet Distant Horizonst",
-  "lss.status.dh.reason.no_dh_reply": "a szerver DH-csatornája nem válaszolt a 16-os protokollra; lehet, hogy DH 3.2.x fut rajta, vagy ki van kapcsolva a DH hálózatkezelése",
-  "lss.status.dh.reason.old_dh_protocol": "a szerver régebbi DH-protokollt futtat; kérd meg az admint, hogy frissítsen DH 3.3.x-re",
+  "lss.status.dh.reason.no_dh_reply": "a szerver DH-csatornája nem válaszolt. Lehet, hogy DH 3.2.x fut rajta, vagy ki van kapcsolva a DH hálózatkezelése",
+  "lss.status.dh.reason.old_dh_protocol": "a szerver régebbi DH-protokollt használ. Kérd meg a rendszergazdát, hogy frissítsen a DH 3.3 vagy újabb verziójára",
   "lss.status.dh.reason.world_changed": "a logikai világ megváltozott; újra be kell lépned",
   "lss.status.dh.reason.vanilla_limit": "a vanilla chunkkövetés elérte a korlátját; a folytatáshoz csatlakozz újra",
   "lss.status.dh.reason.dimension_limit": "túl sok dimenzió ezen a kapcsolaton; a folytatáshoz csatlakozz újra",
@@ -243,5 +243,8 @@
   "lss.notice.renderer_unsupported": "A Voxy kikapcsolta magát, mert ennek a számítógépnek a grafikáján nem tud futni, így nem tud távoli terepet mutatni. A játék naplójában ott van a Voxy indoklása.",
   "lss.notice.server_off_everyone": "Ezen a szerveren ki van kapcsolva a távoli terep. A játékoddal nincs semmi baj.",
   "lss.notice.server_off_world": "Ezen a szerveren ebben a világban ki van kapcsolva a távoli terep. A játékoddal nincs semmi baj.",
-  "lss.notice.server_off_permission": "Itt a távoli terephez olyan jogosultság kell, amely neked nincs meg. A játékoddal nincs semmi baj."
+  "lss.notice.server_off_permission": "Itt a távoli terephez olyan jogosultság kell, amely neked nincs meg. A játékoddal nincs semmi baj.",
+  "lss.status.dh.notice.rejoin": "Csatlakozz újra a szerverhez, hogy megkapd a Distant Horizons terepadatait. Ezt általában szerverenként csak egyszer kell megtenned.",
+  "lss.status.dh.reason.new_dh_protocol": "a szerver a Distant Horizons újabb verzióját használja, mint amit a mod támogat. Frissítsd a modot",
+  "lss.status.dh.reason.rejoin_required": "most derült ki, melyik Distant Horizons-verzió fut a szerveren. Csatlakozz újra a terepadatok fogadásához"
 }

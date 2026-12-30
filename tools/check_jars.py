@@ -48,7 +48,7 @@ def verify(jar, target, version):
 
 def main(folder):
     properties = (ROOT / "mod/gradle.properties").read_text(encoding="utf-8")
-    release = next(line.split("=", 1)[1] for line in properties.splitlines() if line.startswith("mod_version="))
+    release = dict(line.split("=", 1) for line in properties.splitlines() if line.startswith("mod_version="))["mod_version"]
     expected = {f"modpack-translations-{release}+mc{v}.jar": v for v in TARGETS}
     difference = {p.name for p in folder.glob("*.jar")} ^ expected.keys()
     if difference:

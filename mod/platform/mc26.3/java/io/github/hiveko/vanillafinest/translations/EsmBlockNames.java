@@ -26,8 +26,11 @@ import java.util.Set;
  */
 public final class EsmBlockNames {
     private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
-    private static Map<String, String> englishToKey;
-    private static Map<String, String> lowerEnglishToKey;
+    private record Names(Map<String, String> original, Map<String, String> lower) {}
+
+    private static class Lookup {
+        static final Names NAMES = loadNames();
+    }
 
     private EsmBlockNames() {
     }
@@ -35,7 +38,7 @@ public final class EsmBlockNames {
     /** The block's name in the game's language when {@code text} is a block's English name, else {@code text}. */
     public static String shown(String text) {
         if (text == null || text.isEmpty() || text.indexOf(':') >= 0) return text;
-        String key = map().get(text);
+        String key = Lookup.NAMES.original().get(text);
         return key == null ? text : Language.getInstance().getOrDefault(key, text);
     }
 
@@ -45,13 +48,11 @@ public final class EsmBlockNames {
      */
     public static String shownForLowerCase(String lowerText) {
         if (lowerText == null || lowerText.isEmpty() || lowerText.indexOf(':') >= 0) return null;
-        map();
-        String key = lowerEnglishToKey.get(lowerText);
+        String key = Lookup.NAMES.lower().get(lowerText);
         return key == null ? null : Language.getInstance().getOrDefault(key, lowerText);
     }
 
-    private static synchronized Map<String, String> map() {
-        if (englishToKey != null) return englishToKey;
+    private static Names loadNames() {
         Map<String, String> english = new HashMap<>();
         Map<String, String> out = new HashMap<>();
         try {
@@ -78,8 +79,6 @@ public final class EsmBlockNames {
         }
         Map<String, String> lower = new HashMap<>();
         for (Map.Entry<String, String> e : out.entrySet()) lower.putIfAbsent(e.getKey().toLowerCase(Locale.ROOT), e.getValue());
-        lowerEnglishToKey = lower;
-        englishToKey = out;
-        return out;
+        return new Names(out, lower);
     }
 }

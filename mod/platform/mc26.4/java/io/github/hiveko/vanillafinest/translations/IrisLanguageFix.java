@@ -15,7 +15,7 @@ import java.util.Map;
 /** See {@link io.github.hiveko.vanillafinest.translations.mixin.iris.IrisLanguageMixin}. */
 public final class IrisLanguageFix {
     private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
-    private static boolean logged;
+    private static final java.util.concurrent.atomic.AtomicBoolean LOGGED = new java.util.concurrent.atomic.AtomicBoolean();
 
     private IrisLanguageFix() {
     }
@@ -43,8 +43,7 @@ public final class IrisLanguageFix {
                 }
             }
         }
-        if (!logged && packs > 0) {
-            logged = true;
+        if (packs > 0 && LOGGED.compareAndSet(false, true)) {
             LOGGER.info("Iris texts: resource packs win over Iris's own language file again ({} files read)", packs);
         }
         return packs > 0;

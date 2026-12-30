@@ -28,7 +28,7 @@ def check_overrides(repo):
     for group in json.loads((repo / 'overrides/hu_hu.json').read_text(encoding='utf-8')):
         namespace = group['namespace']
         path = repo / 'pack/assets' / namespace / 'lang/hu_hu.json'
-        base = json.loads(path.read_text(encoding='utf-8'))
+        shared = json.loads(path.read_text(encoding='utf-8'))
         if not group['versions'] or not group['texts']:
             raise ValueError(f'Empty override group for {namespace}')
         for version in group['versions']:
@@ -36,7 +36,7 @@ def check_overrides(repo):
                 raise ValueError(f'Unknown Minecraft version {version}')
             for key, text in group['texts'].items():
                 entry = (version, namespace, key)
-                if key not in base or entry in seen or not isinstance(text, str) or not text.strip():
+                if key not in shared or entry in seen or not isinstance(text, str) or not text.strip():
                     raise ValueError(f'Unknown, repeated or empty override: {entry}')
                 seen.add(entry)
     return len(seen)

@@ -22,10 +22,10 @@ import java.util.regex.Pattern;
 public final class EsmSearch {
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
     private static final Map<String, String> names = new HashMap<>();
-    private static Language namesFor;
-    private static String lastSearch;
-    private static String lastPlainSearch;
-    private static boolean warned;
+    private static Language namesFor = null;
+    private static String lastSearch = "";
+    private static String lastPlainSearch = "";
+    private static boolean warned = false;
 
     private EsmSearch() {
     }
@@ -34,7 +34,7 @@ public final class EsmSearch {
      * True when the name ESM's list shows for this entry contains the search text. Both come in lower case, as
      * ESM made them for its own comparison.
      */
-    public static boolean matches(String entry, String search) {
+    public static synchronized boolean matches(String entry, String search) {
         if (entry == null || search == null || search.isEmpty()) return false;
         try {
             String name = name(entry);
@@ -57,7 +57,7 @@ public final class EsmSearch {
     }
 
     /** The shown name in lower case, or "" when the row shows the entry as it is. */
-    private static String name(String entry) {
+    private static synchronized String name(String entry) {
         Language lang = Language.getInstance();
         if (lang != namesFor) {
             names.clear();

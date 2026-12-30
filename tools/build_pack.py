@@ -23,8 +23,10 @@ src_file = os.path.join(root, 'source', version, 'en_us.json')
 source = json.load(open(src_file, encoding='utf-8')) if os.path.exists(src_file) else {}
 added = {}
 for d in dirs:
-    if subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'check.py'), d],
-                      stdout=subprocess.DEVNULL).returncode != 0:
+    try:
+        subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'check.py'), d],
+                      stdout=subprocess.DEVNULL, check=True)
+    except subprocess.CalledProcessError:
         sys.exit(f'{d}: check.py reports errors, fix them first')
     inp = json.load(open(os.path.join(d, 'input.json'), encoding='utf-8'))
     hu = json.load(open(os.path.join(d, 'hu.json'), encoding='utf-8'))
@@ -42,8 +44,9 @@ for ns, keys in sorted(added.items()):
     cur = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     cur.update(keys)
     # same order as the English file the texts came from
-    order = list(source.get(ns, {}))
-    cur = {k: cur[k] for k in sorted(cur, key=lambda k: (order.index(k) if k in order else len(order), k))}
+    order = [key for key in source.get(ns, {}) if key in cur]
+    order.extend(sorted(cur.keys() - set(order)))
+    cur = {key: cur[key] for key in order}
     with open(f, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(cur, fh, ensure_ascii=False, indent=2)
         fh.write('\n')

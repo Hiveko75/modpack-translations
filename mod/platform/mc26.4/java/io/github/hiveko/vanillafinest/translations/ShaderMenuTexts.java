@@ -52,14 +52,14 @@ public final class ShaderMenuTexts {
     }
 
     private static MethodHandle currentPackName;
-    private static boolean packNameFailed;
-    private static String loggedFor;
+    private static boolean packNameFailed = false;
+    private static final java.util.concurrent.atomic.AtomicReference<String> LOGGED_FOR = new java.util.concurrent.atomic.AtomicReference<>();
 
     private ShaderMenuTexts() {
     }
 
     /** The name of the shader pack in use ("ComplementaryUnbound_r5.10.zip"), or null. */
-    public static String currentPack() {
+    public static synchronized String currentPack() {
         if (packNameFailed) return null;
         try {
             if (currentPackName == null) {
@@ -96,8 +96,7 @@ public final class ShaderMenuTexts {
             added = extra.size() - own.size();
         }
         String key = pack + '|' + language;
-        if (!key.equals(loggedFor)) {
-            loggedFor = key;
+        if (!key.equals(LOGGED_FOR.getAndSet(key))) {
             LOGGER.info("Shader menu texts: {} texts for {} ({}) come from resource packs", added, pack, language);
         }
         return extra;

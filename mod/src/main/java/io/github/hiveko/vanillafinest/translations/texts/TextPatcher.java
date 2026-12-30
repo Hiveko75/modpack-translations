@@ -163,66 +163,82 @@ public final class TextPatcher {
                 if (g.methods() != null && !m.name.contains(g.methods())) continue;
                 int before = count;
                 for (AbstractInsnNode insn : m.instructions.toArray()) {
-                    if (insn instanceof LdcInsnNode ldc && ldc.cst instanceof String text) {
-                        String key = g.texts().get(text);
-                        if (key == null) continue;
-                        if (isEnumConstantName(node, m, ldc)) {
-                            // the name of an enum constant ("Survival"): mods save and read it (Essential's world
-                            // settings), so it must stay as it is; a shown name is translated where it is shown
-                            LOG.warn("Hard-coded texts: left enum constant name \"{}\" in {} unchanged", text, node.name);
-                            continue;
-                        }
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(key));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "tr", "(" + STRING + STRING + ")" + STRING, false));
-                        m.instructions.insert(ldc, add);
-                        count++;
-                    } else if (insn instanceof InvokeDynamicInsnNode indy && isConcat(indy)) {
-                        String recipe = (String) indy.bsmArgs[0];
-                        String key = g.texts().get(recipe.replace("\u0001", "%s"));
-                        if (key == null) continue;
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(recipe));
-                        add.add(new LdcInsnNode(key));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "concat", "(" + STRING + STRING + STRING + ")" + STRING, false));
-                        m.instructions.insert(indy, add);
-                        count++;
-                    } else if (g.literal() && insn instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKESTATIC
-                            && call.owner.equals(COMPONENT) && call.name.equals("literal")
-                            && call.desc.startsWith("(" + STRING + ")")) {
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(g.id()));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
-                        m.instructions.insertBefore(call, add);
-                        count++;
-                    } else if (!g.calls().isEmpty() && insn instanceof MethodInsnNode call
-                            && call.desc.endsWith(")" + STRING) && g.calls().contains(call.owner + "." + call.name)) {
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(g.id()));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
-                        m.instructions.insert(call, add);
-                        count++;
-                    } else if (!g.fields().isEmpty() && insn instanceof FieldInsnNode read
-                            && read.getOpcode() == Opcodes.GETFIELD && read.desc.equals(STRING)
-                            && g.fields().contains(read.owner + "." + read.name)) {
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(g.id()));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
-                        m.instructions.insert(read, add);
-                        count++;
-                    } else if (g.arrays() && insn instanceof FieldInsnNode field && field.getOpcode() == Opcodes.GETSTATIC
-                            && field.desc.equals("[" + STRING)) {
-                        InsnList add = new InsnList();
-                        add.add(new LdcInsnNode(g.id()));
-                        add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "array", "([" + STRING + STRING + ")[" + STRING, false));
-                        m.instructions.insert(field, add);
-                        count++;
-                    }
+                    if (patchInstruction(node, m, g, insn)) count++;
                 }
                 if (count > before) m.maxStack += 3;
             }
         }
         return count;
+    }
+
+    private static boolean patchInstruction(ClassNode node, MethodNode m, Group g, AbstractInsnNode insn) {
+        if (insn instanceof LdcInsnNode ldc && ldc.cst instanceof String text) {
+            String key = g.texts().get(text);
+            if (key == null) return false;
+            if (isEnumConstantName(node, m, ldc)) {
+                // the name of an enum constant ("Survival"): mods save and read it (Essential's world
+                // settings), so it must stay as it is; a shown name is translated where it is shown
+                LOG.warn("Hard-coded texts: left enum constant name \"{}\" in {} unchanged", text, node.name);
+                return false;
+            }
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(key));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "tr", "(" + STRING + STRING + ")" + STRING, false));
+            m.instructions.insert(ldc, add);
+            return true;
+        } else if (insn instanceof InvokeDynamicInsnNode indy && isConcat(indy)) {
+            String recipe = (String) indy.bsmArgs[0];
+            String key = g.texts().get(recipe.replace("\u0001", "%s"));
+            if (key == null) return false;
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(recipe));
+            add.add(new LdcInsnNode(key));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "concat", "(" + STRING + STRING + STRING + ")" + STRING, false));
+            m.instructions.insert(indy, add);
+            return true;
+        }
+        if (insn instanceof MethodInsnNode call) return patchCall(m, g, call);
+        return patchField(m, g, insn);
+    }
+
+    private static boolean patchCall(MethodNode m, Group g, MethodInsnNode call) {
+        if (g.literal() && call.getOpcode() == Opcodes.INVOKESTATIC
+                && call.owner.equals(COMPONENT) && call.name.equals("literal")
+                && call.desc.startsWith("(" + STRING + ")")) {
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(g.id()));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
+            m.instructions.insertBefore(call, add);
+            return true;
+        } else if (!g.calls().isEmpty()
+                && call.desc.endsWith(")" + STRING) && g.calls().contains(call.owner + "." + call.name)) {
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(g.id()));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
+            m.instructions.insert(call, add);
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean patchField(MethodNode m, Group g, AbstractInsnNode insn) {
+        if (!g.fields().isEmpty() && insn instanceof FieldInsnNode read
+                && read.getOpcode() == Opcodes.GETFIELD && read.desc.equals(STRING)
+                && g.fields().contains(read.owner + "." + read.name)) {
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(g.id()));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
+            m.instructions.insert(read, add);
+            return true;
+        } else if (g.arrays() && insn instanceof FieldInsnNode field && field.getOpcode() == Opcodes.GETSTATIC
+                && field.desc.equals("[" + STRING)) {
+            InsnList add = new InsnList();
+            add.add(new LdcInsnNode(g.id()));
+            add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "array", "([" + STRING + STRING + ")[" + STRING, false));
+            m.instructions.insert(field, add);
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -239,6 +255,10 @@ public final class TextPatcher {
                 || !(created instanceof TypeInsnNode t) || t.getOpcode() != Opcodes.NEW || !t.desc.equals(node.name)) {
             return false;
         }
+        return isOrdinal(next);
+    }
+
+    private static boolean isOrdinal(AbstractInsnNode next) {
         int op = next.getOpcode();
         return (op >= Opcodes.ICONST_0 && op <= Opcodes.ICONST_5) || op == Opcodes.BIPUSH || op == Opcodes.SIPUSH
                 || (next instanceof LdcInsnNode n && n.cst instanceof Integer);

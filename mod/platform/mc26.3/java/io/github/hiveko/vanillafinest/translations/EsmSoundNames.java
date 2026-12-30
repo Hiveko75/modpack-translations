@@ -81,23 +81,26 @@ public final class EsmSoundNames {
                 if (lang.has(key)) return fmt(lang, "music_disc", lang.getOrDefault(key, key));
             }
         }
-        if (ns.equals("minecraft")) {
-            String[] parts = path.split("\\.");
-            if (parts.length == 3 && parts[0].equals("music") && (parts[1].equals("overworld") || parts[1].equals("nether"))) {
-                String biome = "biome.minecraft." + parts[2];
-                if (lang.has(biome)) return fmt(lang, "music", lang.getOrDefault(biome, biome));
-            }
-            if (parts.length == 3 && parts[0].equals("ambient") && lang.has("biome.minecraft." + parts[1])) {
-                String kind = lang.getOrDefault(P + "ambient." + parts[2], parts[2]);
-                return fmt(lang, "ambient", lang.getOrDefault("biome.minecraft." + parts[1], parts[1])) + " (" + kind + ")";
-            }
-        }
+        if (ns.equals("minecraft")) return minecraftName(lang, path);
         if (ns.equals("ambientsounds")) {
             Matcher m = NUMBERED.matcher(path);
             String base = m.matches() ? m.group(1) : path;
             String number = m.matches() ? " " + m.group(2) : "";
             String key = P + "sound.ambientsounds." + (base.endsWith("-") || base.endsWith("_") ? base.substring(0, base.length() - 1) : base);
             if (lang.has(key)) return lang.getOrDefault(key, key) + number;
+        }
+        return null;
+    }
+
+    private static String minecraftName(Language lang, String path) {
+        String[] parts = path.split("\\.");
+        if (parts.length == 3 && parts[0].equals("music") && (parts[1].equals("overworld") || parts[1].equals("nether"))) {
+            String biome = "biome.minecraft." + parts[2];
+            if (lang.has(biome)) return fmt(lang, "music", lang.getOrDefault(biome, biome));
+        }
+        if (parts.length == 3 && parts[0].equals("ambient") && lang.has("biome.minecraft." + parts[1])) {
+            String kind = lang.getOrDefault(P + "ambient." + parts[2], parts[2]);
+            return fmt(lang, "ambient", lang.getOrDefault("biome.minecraft." + parts[1], parts[1])) + " (" + kind + ")";
         }
         return null;
     }

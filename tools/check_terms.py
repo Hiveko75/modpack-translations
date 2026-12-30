@@ -17,7 +17,9 @@ import json
 import os
 import re
 import sys
-import urllib.request
+from http.client import HTTPSConnection
+from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = ("zh_cn", "zh_tw", "ja_jp", "ko_kr")
@@ -27,13 +29,12 @@ WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
 
 
 def load_json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def md_lines(path):
-    with open(path, encoding="utf-8") as f:
-        return {str(i): line for i, line in enumerate(f.read().split("\n")) if line.strip()}
+    lines = Path(path).read_text(encoding="utf-8").split("\n")
+    return {str(i): line for i, line in enumerate(lines) if line.strip()}
 
 
 def lang_of(path):
@@ -55,12 +56,35 @@ def texts(obj, prefix=""):
             yield from texts(v, f"{prefix}[{i}]")
 
 
+def fetch(url):
+    """Only fetch official HTTPS assets. Do not follow redirects to other origins."""
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc not in {
+        "piston-meta.mojang.com", "piston-data.mojang.com",
+        "resources.download.minecraft.net", "launchermeta.mojang.com",
+        "launcher.mojang.com",
+    }:
+        raise ValueError("Unexpected game asset origin")
+    connection = HTTPSConnection(parts.netloc, timeout=60)
+    try:
+        connection.request("GET", parts.path)
+        with connection.getresponse() as response:
+            if response.status != 200:
+                raise OSError(f"Game asset request failed: HTTP {response.status}")
+            return response.read()
+    finally:
+        connection.close()
+
+
 def download_game(version, langs, cache):
     os.makedirs(cache, exist_ok=True)
-    manifest = json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
-    url = next(v["url"] for v in manifest["versions"] if v["id"] == version)
-    meta = json.load(urllib.request.urlopen(url))
-    index = json.load(urllib.request.urlopen(meta["assetIndex"]["url"]))["objects"]
+    manifest = json.loads(fetch("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
+    versions = {entry["id"]: entry["url"] for entry in manifest["versions"]}
+    if version not in versions or not re.fullmatch(r"[a-zA-Z0-9._ -]+", version):
+        raise ValueError(f"Unknown Minecraft version: {version}")
+    url = versions[version]
+    meta = json.loads(fetch(url))
+    index = json.loads(fetch(meta["assetIndex"]["url"]))["objects"]
     client = meta["downloads"]["client"]["url"]
     out = {}
     for lang in langs:
@@ -69,11 +93,11 @@ def download_game(version, langs, cache):
             if lang == "en_us":
                 import io
                 import zipfile
-                data = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(client).read())).read(
-                    "assets/minecraft/lang/en_us.json")
+                with zipfile.ZipFile(io.BytesIO(fetch(client))) as archive:
+                    data = archive.read("assets/minecraft/lang/en_us.json")
             else:
                 h = index[f"minecraft/lang/{lang}.json"]["hash"]
-                data = urllib.request.urlopen(f"https://resources.download.minecraft.net/{h[:2]}/{h}").read()
+                data = fetch(f"https://resources.download.minecraft.net/{h[:2]}/{h}")
             with open(path, "wb") as f:
                 f.write(data)
         out[lang] = load_json(path)
@@ -93,6 +117,53 @@ def contains(text, term, lang):
     return all(s in text for s in word_stems(term, lang))
 
 
+def language_files(paths):
+    files = []
+    for p in paths:
+        if os.path.isdir(p):
+            for root, _, names in os.walk(p):
+                files += [os.path.join(root, n) for n in names
+                          if (LANG_FILE.match(n) and n != "en_us.json") or WELCOME_FILE.match(n)]
+        elif WELCOME_FILE.match(os.path.basename(p)) or (
+                LANG_FILE.match(os.path.basename(p)) and not p.endswith("en_us.json")):
+            files.append(p)
+    return files
+
+
+def check_file(path, game, terms, ignore):
+    errors = warnings = 0
+    lang = lang_of(path)
+    if WELCOME_FILE.match(os.path.basename(path)):
+        english = md_lines(os.path.join(os.path.dirname(path), "welcome.md"))
+        own = md_lines(path)
+        if sorted(own) != sorted(english):
+            # A language may add its own lines (Hungarian has a line about the translation); such a file
+            # can't be paired with welcome.md and has to be checked by eye.
+            print(f"NOTE    {path}: its lines don't pair with welcome.md, not checked")
+            return 0, 0
+        pairs = own.items()
+    else:
+        english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
+        pairs = texts(load_json(path))
+    for key, text in pairs:
+        if any(p.search(key) for p in ignore) or key not in english:
+            continue
+        allowed = terms.get("allow_keys", {}).get(key, [])
+        for name, c in terms["concepts"].items():
+            if not re.search(c["en"], english[key], 0 if c.get("case") else re.I):
+                continue
+            for bad in c.get("banned", {}).get(lang, []):
+                if bad.lower() in text.lower():
+                    errors += 1
+                    print(f"ERROR   {path}: {key}: '{bad}' for {name}: {text}")
+            forms = [game[lang][k] for k in c["game"] if lang in game and k in game[lang]]
+            forms += [f for k, v in c.get("extra", {}).items() if k == lang for f in v]
+            if forms and lang not in allowed and not any(contains(text, f, lang) for f in forms):
+                warnings += 1
+                print(f"WARNING {path}: {key}: {name} should be {' / '.join(dict.fromkeys(forms))}: {text}")
+    return errors, warnings
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game")
@@ -103,15 +174,7 @@ def main():
     terms = load_json(args.terms)
     ignore = [re.compile(p) for p in terms.get("ignore_keys", [])]
 
-    files = []
-    for p in args.paths:
-        if os.path.isdir(p):
-            for root, _, names in os.walk(p):
-                files += [os.path.join(root, n) for n in names
-                          if (LANG_FILE.match(n) and n != "en_us.json") or WELCOME_FILE.match(n)]
-        elif WELCOME_FILE.match(os.path.basename(p)) or (
-                LANG_FILE.match(os.path.basename(p)) and not p.endswith("en_us.json")):
-            files.append(p)
+    files = language_files(args.paths)
     langs = sorted({lang_of(f) for f in files} | {"en_us"})
     if args.game:
         game = {l: load_json(os.path.join(args.game, f"{l}.json")) for l in langs
@@ -127,35 +190,9 @@ def main():
 
     errors = warnings = 0
     for path in sorted(files):
-        lang = lang_of(path)
-        if WELCOME_FILE.match(os.path.basename(path)):
-            english = md_lines(os.path.join(os.path.dirname(path), "welcome.md"))
-            own = md_lines(path)
-            if sorted(own) != sorted(english):
-                # A language may add its own lines (Hungarian has a line about the translation); such a file
-                # can't be paired with welcome.md and has to be checked by eye.
-                print(f"NOTE    {path}: its lines don't pair with welcome.md, not checked")
-                continue
-            pairs = own.items()
-        else:
-            english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
-            pairs = texts(load_json(path))
-        for key, text in pairs:
-            if any(p.search(key) for p in ignore) or key not in english:
-                continue
-            allowed = terms.get("allow_keys", {}).get(key, [])
-            for name, c in terms["concepts"].items():
-                if not re.search(c["en"], english[key], 0 if c.get("case") else re.I):
-                    continue
-                for bad in c.get("banned", {}).get(lang, []):
-                    if bad.lower() in text.lower():
-                        errors += 1
-                        print(f"ERROR   {path}: {key}: '{bad}' for {name}: {text}")
-                forms = [game[lang][k] for k in c["game"] if lang in game and k in game[lang]]
-                forms += [f for k, v in c.get("extra", {}).items() if k == lang for f in v]
-                if forms and lang not in allowed and not any(contains(text, f, lang) for f in forms):
-                    warnings += 1
-                    print(f"WARNING {path}: {key}: {name} should be {' / '.join(dict.fromkeys(forms))}: {text}")
+        bad, missing = check_file(path, game, terms, ignore)
+        errors += bad
+        warnings += missing
     print(f"{len(files)} files, {errors} error(s), {warnings} warning(s)")
     sys.exit(1 if errors else 0)
 

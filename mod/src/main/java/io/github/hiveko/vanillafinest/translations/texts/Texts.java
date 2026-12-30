@@ -45,7 +45,8 @@ public final class Texts {
 
     /** A text array in an "arrays" group: a copy with the listed texts translated. */
     public static String[] array(String[] texts, String group) {
-        if (texts == null) return null;
+        // Preserve a missing field value when the injected call runs during class initialization.
+        if (texts == null || texts.length == 0) return texts;
         String[] out = new String[texts.length];
         for (int i = 0; i < texts.length; i++) out[i] = literal(texts[i], group);
         return out;

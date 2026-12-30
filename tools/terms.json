@@ -1173,6 +1173,12 @@
         "item.minecraft.item_frame"
       ]
     },
+    "glow item frame": {
+      "en": "\\bglow item frames?\\b",
+      "game": [
+        "item.minecraft.glow_item_frame"
+      ]
+    },
     "creeper": {
       "en": "\\bcreepers?\\b",
       "game": [

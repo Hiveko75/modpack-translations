@@ -130,6 +130,20 @@ def language_files(paths):
     return files
 
 
+def check_concept(path, key, text, lang, name, concept, game_words, allowed):
+    errors = 0
+    for bad in concept.get("banned", {}).get(lang, []):
+        if bad.lower() in text.lower():
+            errors += 1
+            print(f"ERROR   {path}: {key}: '{bad}' for {name}: {text}")
+    forms = [game_words[k] for k in concept["game"] if k in game_words]
+    forms.extend(concept.get("extra", {}).get(lang, []))
+    if forms and lang not in allowed and not any(contains(text, f, lang) for f in forms):
+        print(f"WARNING {path}: {key}: {name} should be {' / '.join(dict.fromkeys(forms))}: {text}")
+        return errors, 1
+    return errors, 0
+
+
 def check_file(path, game, terms, ignore):
     errors = warnings = 0
     lang = lang_of(path)
@@ -152,15 +166,9 @@ def check_file(path, game, terms, ignore):
         for name, c in terms["concepts"].items():
             if not re.search(c["en"], english[key], 0 if c.get("case") else re.I):
                 continue
-            for bad in c.get("banned", {}).get(lang, []):
-                if bad.lower() in text.lower():
-                    errors += 1
-                    print(f"ERROR   {path}: {key}: '{bad}' for {name}: {text}")
-            forms = [game[lang][k] for k in c["game"] if lang in game and k in game[lang]]
-            forms += [f for k, v in c.get("extra", {}).items() if k == lang for f in v]
-            if forms and lang not in allowed and not any(contains(text, f, lang) for f in forms):
-                warnings += 1
-                print(f"WARNING {path}: {key}: {name} should be {' / '.join(dict.fromkeys(forms))}: {text}")
+            bad, missing = check_concept(path, key, text, lang, name, c, game.get(lang, {}), allowed)
+            errors += bad
+            warnings += missing
     return errors, warnings
 
 

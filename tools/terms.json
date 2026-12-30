@@ -223,7 +223,7 @@
       ]
     },
     "crafting": {
-      "en": "\\bcrafting\\b",
+      "en": "\\bcrafting\\b(?! tables?\\b)",
       "game": [
         "container.crafting"
       ]
@@ -1192,7 +1192,7 @@
       ]
     },
     "sign": {
-      "en": "\\bsigns?\\b",
+      "en": "(?<!hanging )\\bsigns?\\b",
       "game": [
         "item.minecraft.sign"
       ]
@@ -1606,6 +1606,374 @@
       "en": "\\battack/destroy\\b",
       "game": [
         "key.attack"
+      ]
+    },
+    "gilded blackstone": {
+      "en": "\\bgilded blackstone\\b",
+      "game": [
+        "block.minecraft.gilded_blackstone"
+      ]
+    },
+    "trapdoor": {
+      "en": "\\btrap ?doors?\\b",
+      "game": [],
+      "extra": {
+        "cs_cz": [
+          "poklop"
+        ],
+        "de_de": [
+          "Falltür"
+        ],
+        "es_es": [
+          "trampilla"
+        ],
+        "fr_fr": [
+          "trappe"
+        ],
+        "hu_hu": [
+          "csapóajtó"
+        ],
+        "it_it": [
+          "botola"
+        ],
+        "ja_jp": [
+          "トラップドア"
+        ],
+        "ko_kr": [
+          "다락문"
+        ],
+        "nl_nl": [
+          "valluik"
+        ],
+        "pl_pl": [
+          "klapa"
+        ],
+        "pt_br": [
+          "alçapão"
+        ],
+        "ru_ru": [
+          "люк"
+        ],
+        "tr_tr": [
+          "tuzak kapısı"
+        ],
+        "uk_ua": [
+          "люк"
+        ],
+        "zh_cn": [
+          "活板门"
+        ],
+        "zh_tw": [
+          "地板門"
+        ]
+      }
+    },
+    "hanging sign": {
+      "en": "\\bhanging signs?\\b",
+      "game": [],
+      "extra": {
+        "cs_cz": [
+          "závěsná cedule"
+        ],
+        "de_de": [
+          "Hängeschild"
+        ],
+        "es_es": [
+          "cartel colgante"
+        ],
+        "fr_fr": [
+          "pancarte suspendue"
+        ],
+        "hu_hu": [
+          "függőtábla"
+        ],
+        "it_it": [
+          "insegna"
+        ],
+        "ja_jp": [
+          "吊り看板"
+        ],
+        "ko_kr": [
+          "매다는 표지판"
+        ],
+        "nl_nl": [
+          "hangbord"
+        ],
+        "pl_pl": [
+          "podwieszana tabliczka"
+        ],
+        "pt_br": [
+          "placa suspensa"
+        ],
+        "ru_ru": [
+          "подвесная табличка"
+        ],
+        "tr_tr": [
+          "asılı tabela"
+        ],
+        "uk_ua": [
+          "вивіска"
+        ],
+        "zh_cn": [
+          "悬挂式告示牌"
+        ],
+        "zh_tw": [
+          "懸掛式告示牌"
+        ]
+      }
+    },
+    "bookshelf": {
+      "en": "(?<!chiseled )\\bbookshel(?:f|ves)\\b",
+      "game": [
+        "block.minecraft.bookshelf"
+      ]
+    },
+    "chiseled bookshelf": {
+      "en": "\\bchiseled bookshel(?:f|ves)\\b",
+      "game": [
+        "block.minecraft.chiseled_bookshelf"
+      ]
+    },
+    "functional blocks": {
+      "en": "\\bfunctional blocks\\b",
+      "game": [
+        "itemGroup.functional"
+      ]
+    },
+    "redstone blocks": {
+      "en": "\\bredstone blocks\\b",
+      "game": [
+        "itemGroup.redstone"
+      ]
+    },
+    "crafting table": {
+      "en": "\\bcrafting tables?\\b",
+      "game": [
+        "block.minecraft.crafting_table"
+      ]
+    },
+    "barrel": {
+      "en": "\\bbarrels?\\b",
+      "game": [
+        "block.minecraft.barrel"
+      ]
+    },
+    "cauldron": {
+      "en": "\\bcauldrons?\\b",
+      "game": [
+        "block.minecraft.cauldron"
+      ]
+    },
+    "beacon": {
+      "en": "\\bbeacons?\\b",
+      "game": [
+        "block.minecraft.beacon"
+      ]
+    },
+    "cake": {
+      "en": "\\bcakes?\\b",
+      "game": [
+        "block.minecraft.cake"
+      ]
+    },
+    "repeater": {
+      "en": "\\brepeaters?\\b",
+      "game": [
+        "block.minecraft.repeater"
+      ],
+      "extra": {
+        "es_es": [
+          "repetidor"
+        ],
+        "fr_fr": [
+          "répéteur"
+        ],
+        "it_it": [
+          "ripetitore"
+        ],
+        "pt_br": [
+          "repetidor"
+        ]
+      }
+    },
+    "comparator": {
+      "en": "\\bcomparators?\\b",
+      "game": [
+        "block.minecraft.comparator"
+      ],
+      "extra": {
+        "cs_cz": [
+          "porovnávač"
+        ],
+        "de_de": [
+          "Komparator"
+        ],
+        "es_es": [
+          "comparador"
+        ],
+        "fr_fr": [
+          "comparateur"
+        ],
+        "it_it": [
+          "comparatore"
+        ],
+        "ja_jp": [
+          "コンパレーター"
+        ],
+        "ko_kr": [
+          "비교기"
+        ],
+        "pl_pl": [
+          "komparator"
+        ],
+        "pt_br": [
+          "comparador"
+        ],
+        "ru_ru": [
+          "компаратор"
+        ],
+        "tr_tr": [
+          "karşılaştırıcı"
+        ],
+        "uk_ua": [
+          "компаратор"
+        ]
+      }
+    },
+    "lever": {
+      "en": "\\blevers?\\b",
+      "game": [
+        "block.minecraft.lever"
+      ]
+    },
+    "piston": {
+      "en": "\\bpistons?\\b",
+      "game": [
+        "block.minecraft.piston"
+      ]
+    },
+    "redstone lamp": {
+      "en": "\\bredstone lamps?\\b",
+      "game": [
+        "block.minecraft.redstone_lamp"
+      ]
+    },
+    "copper bulb": {
+      "en": "\\bcopper bulbs?\\b",
+      "game": [
+        "block.minecraft.copper_bulb"
+      ]
+    },
+    "note block": {
+      "en": "\\bnote blocks?\\b",
+      "game": [
+        "block.minecraft.note_block"
+      ]
+    },
+    "crafter": {
+      "en": "\\bcrafters?\\b",
+      "game": [
+        "block.minecraft.crafter"
+      ]
+    },
+    "rail": {
+      "en": "\\brails?\\b",
+      "game": [
+        "block.minecraft.rail"
+      ]
+    },
+    "ladder": {
+      "en": "\\bladders?\\b",
+      "game": [
+        "block.minecraft.ladder"
+      ]
+    },
+    "cactus": {
+      "en": "\\bcact(?:us|i)\\b",
+      "game": [
+        "block.minecraft.cactus"
+      ]
+    },
+    "sugar cane": {
+      "en": "\\bsugar canes?\\b",
+      "game": [
+        "block.minecraft.sugar_cane"
+      ]
+    },
+    "bamboo": {
+      "en": "\\bbamboo\\b",
+      "game": [
+        "block.minecraft.bamboo"
+      ],
+      "extra": {
+        "zh_cn": [
+          "竹块"
+        ],
+        "zh_tw": [
+          "竹方塊"
+        ]
+      }
+    },
+    "pumpkin": {
+      "en": "\\bpumpkins?\\b",
+      "game": [
+        "block.minecraft.pumpkin"
+      ]
+    },
+    "melon": {
+      "en": "\\bmelons?\\b",
+      "game": [
+        "block.minecraft.melon"
+      ]
+    },
+    "hay bale": {
+      "en": "\\bhay bales?\\b",
+      "game": [
+        "block.minecraft.hay_block"
+      ]
+    },
+    "dripstone": {
+      "en": "\\bdripstone\\b",
+      "game": [
+        "block.minecraft.pointed_dripstone",
+        "block.minecraft.dripstone_block"
+      ],
+      "extra": {
+        "ko_kr": [
+          "점적석"
+        ],
+        "zh_cn": [
+          "滴水石"
+        ]
+      }
+    },
+    "beehive": {
+      "en": "\\bbeehives?\\b",
+      "game": [
+        "block.minecraft.beehive"
+      ]
+    },
+    "compass": {
+      "en": "(?<!lodestone )(?<!recovery )\\bcompass\\b",
+      "game": [
+        "item.minecraft.compass"
+      ],
+      "extra": {
+        "zh_cn": [
+          "指针"
+        ]
+      }
+    },
+    "clock": {
+      "en": "\\bclocks?\\b",
+      "game": [
+        "item.minecraft.clock"
+      ]
+    },
+    "lantern": {
+      "en": "(?<!sea )(?<!soul )\\blanterns?\\b",
+      "game": [
+        "block.minecraft.lantern"
       ]
     }
   },

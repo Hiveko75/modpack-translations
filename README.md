@@ -144,6 +144,10 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
 - `mod/` is the Fabric mod: `src/main/java` (all versions), `platform/mc<version>/` (per Minecraft version),
   `versions/` and `mc1.21.1/`, `mc1.21.11/` (build settings). Its English texts are in
   `mod/src/main/resources/assets/modpack-translations/lang/en_us.json`.
+- `mod/src/main/resources/assets/3d_remix/lang/` has the settings texts of the 3D Remix resource pack in 17 languages, so
+  Respackopts shows them before the pack is applied too. They are copies of `pack/assets/3d_remix/lang/` in
+  [3d-remix](https://github.com/Hiveko75/3d-remix). Change them there first, then copy the files here unchanged. Once the
+  pack is applied, its own files win.
 - `pack/` is the Hungarian Translations resource pack (`pack.mcmeta` at its root), with
   `assets/<mod>/lang/hu_hu.json`, `CREDITS.txt` and `LICENSE.txt`. The 26.3 build copies it into the jar as
   `resourcepacks/hungarian`.

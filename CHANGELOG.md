@@ -6,6 +6,8 @@
 - Added Hungarian text for mod settings, shortcuts and messages including Respackopts, LibJF, AsyncParticles
   and ModernFix. Flashback supports both sets of timeline scroll keys. Updated MaLiLib’s block state label.
 - Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
+- 3D Remix's settings have their proper names in all 17 languages before the pack is applied too. The title is "3D Remix"
+  instead of "Three D Remix". (Added on 31 December, after the first 1.2.0 files.)
 
 ## 1.1.0
 

@@ -716,6 +716,7 @@
   },
   {
     "versions": [
+      "1.21.11",
       "26.1.2",
       "26.2"
     ],
@@ -724,6 +725,28 @@
       "advancement.dnt.root": "Magyar fordítás: Hiveko. Vezető fejlesztő: Nova Wostra. Fejlesztők: Whity, Konci, MiziraGamez és Walls. Közreműködők: badooga és хлифи",
       "advancement.dnt.nether.find_nether_skeleton": "Fedezd fel mind a 4 alvilági tornyot, az alvilági kikötőt, az alvilági erődöt, az alvilági vártornyot és a pecsétcsarnokokat",
       "structure.dnt.shrine_combat_tier_6": "VI. szintű harci szentély"
+    }
+  },
+  {
+    "versions": [
+      "1.21.11"
+    ],
+    "namespace": "dnt",
+    "texts": {
+      "advancement.dnt.story.librarian_ancient_city": "Léptess szintet egy újonc könyvtárossal az átalakított ősi városban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_desert_ruins": "Léptess szintet egy újonc könyvtárossal a sivatagi romoknál, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_end_castle": "Léptess szintet egy újonc könyvtárossal az End-várban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_illager": "Léptess szintet egy újonc könyvtárossal egy fosztogató-rejtekhelyen vagy fosztogatókúriában, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_jungle_ruins": "Léptess szintet egy újonc könyvtárossal a dzsungelbéli romoknál, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_lone_citadel": "Léptess szintet egy újonc könyvtárossal a magányos citadellában, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_nether_keep": "Léptess szintet egy újonc könyvtárossal egy alvilági vártoronyban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_nether_port": "Léptess szintet egy újonc könyvtárossal egy alvilági kikötőben, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_pale_residence": "Léptess szintet egy újonc könyvtárossal a fakó rezidencián, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_piglin_donjon": "Léptess szintet egy újonc könyvtárossal egy piglin-öregtoronyban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_sealing_halls": "Léptess szintet egy újonc könyvtárossal a pecsétcsarnokokban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_toxic_lair": "Léptess szintet egy újonc könyvtárossal a mérgező odúban, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_traveler": "Léptess szintet egy újonc könyvtárossal egy szentélyben, szentélytoronyban vagy bunkerben, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.story.librarian_witch_villa": "Léptess szintet egy újonc könyvtárossal egy boszorkányvillában, majd vásárold meg tőle az egyedi könyvét"
     }
   }
 ]

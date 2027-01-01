@@ -37,5 +37,6 @@
   "text.simple_config_lib.block.unavailable": "A blokk nem érhető el",
   "text.simple_config_lib.hub.entry": "%s (%s)",
   "text.simple_config_lib.env.common": "Gyakori",
-  "text.simple_config_lib.confirm.discard": "Elvetés"
+  "text.simple_config_lib.confirm.discard": "Elvetés",
+  "text.simple_config_lib.selector.empty": "Nincs találat"
 }

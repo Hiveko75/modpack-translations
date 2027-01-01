@@ -2969,7 +2969,7 @@
   "bbe.config.storage.main.animation.decoratedpot": "Animate Decorated Pot",
   "bbe.config.storage.main.animation.decoratedpot.tooltip": "Used to toggle decorated pot animations ON or OFF",
   "bbe.config.storage.main.misc.banner_graphics": "Banner Graphics",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Decides what renderpass banners should be rendered in, (Fast = cutout), (Fancy = Translucent)",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Decides how banners should be displayed, (Fast = Opaque), (Fancy = Translucent). Fancy banners visually break with Improved Transparency, so Fast is always used while it's on",
   "bbe.config.storage.main.misc.christmas_chest": "Christmas Chest",
   "bbe.config.storage.main.misc.christmas_chest.tooltip": "Used to toggle Christmas textures ON or OFF for chests. Vanilla leaves that decision up to the game",
   "bbe.config.storage.main.misc.christmas_chest.type.vanilla": "Vanilla",
@@ -3382,7 +3382,9 @@
   "blur.midnightconfig._advanced": "⚒ Advanced",
   "blur.midnightconfig._blur": "▒ Blur",
   "blur.midnightconfig._gradient": "🟢 Gradient",
-  "blur.midnightconfig._animations": "📽 Animations"
+  "blur.midnightconfig._animations": "📽 Animations",
+  "blur.midnightconfig.excludeHudFromBlur": "Keep HUD Sharp Behind Screens",
+  "blur.midnightconfig.excludeHudFromBlur.tooltip": "Draws the hotbar, health, effects and other HUD elements on top of the blur instead of blurring them"
  },
  "bobby": {
   "bobby.upgrade.required": "[Bobby] This world contains data from an old version of Minecraft. Run `/bobby upgrade` to upgrade it.",
@@ -9116,10 +9118,10 @@
   "text.inventory_item_groups.option.groups.element": "Item group",
   "text.inventory_item_groups.option.groups.group_name": "Group Name",
   "text.inventory_item_groups.option.groups.tab_id": "Tab Id",
-  "text.inventory_item_groups.option.groups.contained_items": "Contained Item Ids",
-  "text.inventory_item_groups.option.groups.contained_items.tooltip": "Items with part Id",
-  "text.inventory_item_groups.option.groups.non_contained_items": "Excluded Item Ids",
-  "text.inventory_item_groups.option.groups.non_contained_items.tooltip": "Items whose Id contains any of these parts are excluded from the group",
+  "text.inventory_item_groups.option.groups.contained_items": "Include Items",
+  "text.inventory_item_groups.option.groups.contained_items.tooltip": "Enter part of an item ID or a tag such as #minecraft:chest_armor",
+  "text.inventory_item_groups.option.groups.non_contained_items": "Exclude Items",
+  "text.inventory_item_groups.option.groups.non_contained_items.tooltip": "Enter part of an item ID or a tag such as #c:ingots/iron",
   "text.inventory_item_groups.option.groups.equivalent_items": "Equivalent Item Ids",
   "text.inventory_item_groups.option.groups.equivalent_items.tooltip": "Items with a full Id match",
   "text.inventory_item_groups.option.sort": "Item Sorting",
@@ -9228,7 +9230,9 @@
   "text.inventory_item_groups.option.animation_interval": "Item rotation interval (seconds)",
   "text.inventory_item_groups.enum.icon.single": "Single",
   "group_name.inventory_item_groups.dirt": "Dirt",
-  "group_name.inventory_item_groups.ice": "Ice"
+  "group_name.inventory_item_groups.ice": "Ice",
+  "text.inventory_item_groups.option.groups.tab_ids": "Tab IDs",
+  "text.inventory_item_groups.option.groups.tab_ids.tooltip": "Open settings while in a world to see tab icons"
  },
  "invmove": {
   "key.invmove.category.general": "General",
@@ -10147,7 +10151,8 @@
   "text.simple_config_lib.block.unavailable": "Block unavailable",
   "text.simple_config_lib.hub.entry": "%s (%s)",
   "text.simple_config_lib.env.common": "Common",
-  "text.simple_config_lib.confirm.discard": "Discard"
+  "text.simple_config_lib.confirm.discard": "Discard",
+  "text.simple_config_lib.selector.empty": "No matches"
  },
  "libjf-config-core-v2": {
   "libjf-config-core-v2.default": "Default",
@@ -11500,7 +11505,7 @@
   "lss.config.far_players_enabled": "Show Far Players",
   "lss.config.far_players_enabled.tooltip": "See other players far beyond your normal render distance, drawn as simple models in the distant terrain. The server must have far players enabled.",
   "lss.config.far_players_share_self": "Share My Position",
-  "lss.config.far_players_share_self.tooltip": "Allow other players to see your distant model through this feature. Apply saves and activates this preference. Normal Minecraft tracking is independent.",
+  "lss.config.far_players_share_self.tooltip": "Let other players see you at a distance, as a model and, on servers that allow it, on their maps. Apply saves and activates this preference. Normal Minecraft tracking is independent.",
   "lss.config.far_players_name_tags": "Far Player Name Tags",
   "lss.config.far_players_name_tags.tooltip": "Show name tags over far player models, and over players still in normal range once they are past the game's own name-tag distance. Drawn by this mod, so other mods' name tag settings do not apply to them.",
   "lss.config.far_players_full_bright": "Full Bright Far Players",
@@ -11728,7 +11733,27 @@
   "lss.notice.server_off_permission": "Distant terrain here needs a permission you don't have. Nothing is wrong with your game.",
   "lss.status.dh.notice.rejoin": "Rejoin this server once to start receiving its Distant Horizons terrain. This is usually needed only once per server.",
   "lss.status.dh.reason.new_dh_protocol": "the server runs a newer Distant Horizons than this version of the mod supports; update the mod",
-  "lss.status.dh.reason.rejoin_required": "this server's Distant Horizons version was just learned; rejoin the server once to receive its terrain"
+  "lss.status.dh.reason.rejoin_required": "this server's Distant Horizons version was just learned; rejoin the server once to receive its terrain",
+  "lss.config.far_players_share_self.tooltip.on_maps": "Let other players see you at a distance, as a model and, on servers that allow it, on their maps. Apply saves and activates this preference. Normal Minecraft tracking is independent. This server also shows you on players' Xaero maps.",
+  "lss.config.far_players_show_on_maps": "Show Far Players on Maps",
+  "lss.config.far_players_show_on_maps.tooltip": "Shows far players on Xaero's maps where the server allows it. Sneaking players are not shown.",
+  "lss.config.far_players_show_on_maps.tooltip.world_map_only": "Shows far players on Xaero's maps where the server allows it. Sneaking players are not shown. This server allows the World Map only.",
+  "lss.config.far_players_show_on_maps.tooltip.not_on_server": "Shows far players on Xaero's maps where the server allows it. Sneaking players are not shown. Not turned on by this server.",
+  "lss.config.far_players_show_on_maps.tooltip.no_xaero": "Shows far players on Xaero's maps where the server allows it. Sneaking players are not shown. Needs Xaero's World Map or Minimap.",
+  "lss.config.far_players_show_on_maps.tooltip.not_available": "Shows far players on Xaero's maps where the server allows it. Sneaking players are not shown. Not available on this connection.",
+  "lss.status.map_markers": "Map markers: %s",
+  "lss.status.map_markers.not_connected": "not connected",
+  "lss.status.map_markers.no_xaero": "no Xaero map installed",
+  "lss.status.map_markers.unsupported": "this Xaero version is not supported",
+  "lss.status.map_markers.off_in_settings": "turned off in your settings",
+  "lss.status.map_markers.needs_lod": "needs an LOD connection (receiving on, and Voxy or Map Ingestion)",
+  "lss.status.map_markers.not_on_server": "not turned on by this server",
+  "lss.status.map_markers.world_map_only": "this server allows the World Map only",
+  "lss.status.map_markers.on_world_map": "on for the World Map",
+  "lss.status.map_markers.on_minimap": "on for the Minimap",
+  "lss.status.map_markers.on_both": "on for the World Map and Minimap",
+  "lss.status.map_markers.waiting": "waiting for Xaero's map to start",
+  "lss.status.map_markers.not_available": "not available on this connection"
  },
  "lumina": {
   "category.lumina": "Lumina",

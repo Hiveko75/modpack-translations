@@ -36,7 +36,7 @@
   "bbe.config.storage.main.animation.decoratedpot": "Cserépedény animálása",
   "bbe.config.storage.main.animation.decoratedpot.tooltip": "A díszített cserépedény megbillen, amikor tárgyat teszel bele. Kikapcsolva a cserépedény mozdulatlan marad.",
   "bbe.config.storage.main.misc.banner_graphics": "Zászlók grafikája",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Azt határozza meg, hogy a zászlók melyik megjelenítési menetben jelenjenek meg (Gyors = kivágott), (Szép = áttetsző)",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Azt állítja be, hogyan jelenjenek meg a zászlók (Gyors = átlátszatlan), (Szép = áttetsző). A szép zászlók hibásan jelennek meg, ha a Javított átlátszóság be van kapcsolva, ezért olyankor mindig a Gyors érvényes",
   "bbe.config.storage.main.misc.christmas_chest": "Karácsonyi láda",
   "bbe.config.storage.main.misc.christmas_chest.tooltip": "A ládák karácsonyi textúrájának be- vagy kikapcsolása. A Vanilla lehetőségnél a játék dönt.",
   "bbe.config.storage.main.misc.christmas_chest.type.vanilla": "Vanilla",

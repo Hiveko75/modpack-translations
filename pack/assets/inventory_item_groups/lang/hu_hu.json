@@ -6,10 +6,10 @@
   "text.inventory_item_groups.option.groups.element": "Tárgycsoport",
   "text.inventory_item_groups.option.groups.group_name": "Csoport neve",
   "text.inventory_item_groups.option.groups.tab_id": "Fülazonosító",
-  "text.inventory_item_groups.option.groups.contained_items": "Tartalmazott tárgyazonosítók",
-  "text.inventory_item_groups.option.groups.contained_items.tooltip": "Tárgyak, amelyek azonosítójában szerepel ez a részlet",
-  "text.inventory_item_groups.option.groups.non_contained_items": "Kizárt tárgyazonosítók",
-  "text.inventory_item_groups.option.groups.non_contained_items.tooltip": "Azok a tárgyak, amelyek azonosítójában e részletek bármelyike szerepel, kimaradnak a csoportból",
+  "text.inventory_item_groups.option.groups.contained_items": "Tartalmazott tárgyak",
+  "text.inventory_item_groups.option.groups.contained_items.tooltip": "Írd be egy tárgyazonosító részletét vagy egy címkét, például: #minecraft:chest_armor",
+  "text.inventory_item_groups.option.groups.non_contained_items": "Kizárt tárgyak",
+  "text.inventory_item_groups.option.groups.non_contained_items.tooltip": "Írd be egy tárgyazonosító részletét vagy egy címkét, például: #c:ingots/iron",
   "text.inventory_item_groups.option.groups.equivalent_items": "Egyező tárgyazonosítók",
   "text.inventory_item_groups.option.groups.equivalent_items.tooltip": "Tárgyak, amelyek azonosítója teljesen megegyezik ezzel",
   "text.inventory_item_groups.option.sort": "Tárgyak rendezése",
@@ -118,5 +118,7 @@
   "text.inventory_item_groups.option.animation_interval": "Tárgyváltás időköze (másodperc)",
   "text.inventory_item_groups.enum.icon.single": "Egyetlen",
   "group_name.inventory_item_groups.dirt": "Föld",
-  "group_name.inventory_item_groups.ice": "Jég"
+  "group_name.inventory_item_groups.ice": "Jég",
+  "text.inventory_item_groups.option.groups.tab_ids": "Fülazonosítók",
+  "text.inventory_item_groups.option.groups.tab_ids.tooltip": "A fülek ikonjai akkor látszanak, ha egy világban nyitod meg a beállításokat"
 }

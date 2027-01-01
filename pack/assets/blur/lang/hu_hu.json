@@ -46,5 +46,7 @@
   "blur.midnightconfig._advanced": "⚒ Speciális",
   "blur.midnightconfig._blur": "▒ Homályosítás",
   "blur.midnightconfig._gradient": "🟢 Színátmenet",
-  "blur.midnightconfig._animations": "📽 Animációk"
+  "blur.midnightconfig._animations": "📽 Animációk",
+  "blur.midnightconfig.excludeHudFromBlur": "Éles HUD a képernyők mögött",
+  "blur.midnightconfig.excludeHudFromBlur.tooltip": "Az eszköztárat, az életerőt, az állapothatásokat és a HUD többi elemét a homályosítás fölé rajzolja, így azok élesek maradnak"
 }

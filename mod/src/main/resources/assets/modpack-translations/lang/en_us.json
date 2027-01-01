@@ -1186,6 +1186,7 @@
   "modpack-translations.skyboxify.none_enabled": "No skies enabled...",
   "modpack-translations.sodium.prefer_vulkan": "Prefer Vulkan",
   "modpack-translations.sound_physics_remastered.sound_type": " (Sound Type)",
+  "modpack-translations.sound_physics_remastered.block_sound_set": " (Block Sound Set)",
   "modpack-translations.sound_physics_remastered.block_tag": " (Block Tag)",
   "modpack-translations.yacl.click_to_type": "Click to type...",
   "modpack-translations.pack.colourful_containers_fixes.description": "§fColoured ON/OFF and other values\n§7Put it above Colourful Containers",

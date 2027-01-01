@@ -250,7 +250,8 @@
     "namespace": "viafabricplus",
     "texts": {
       "minecraftauth_library.viafabricplus.playfabtoken": "Hitelesítés a PlayFabnél...",
-      "minecraftauth_library.viafabricplus.xbldevicetoken": "Eszköz hitelesítése az Xbox Live-nál..."
+      "minecraftauth_library.viafabricplus.xbldevicetoken": "Eszköz hitelesítése az Xbox Live-nál...",
+      "modmenu.descriptionTranslation.viafabricplus": "Fabric mod, amellyel BÁRMELYIK verziójú Minecraft-szerverhez csatlakozhatsz (Release, Beta, Alpha, Classic, snapshotok, Bedrock), a játékmenetet kényelmesebbé tevő javításokkal"
     }
   },
   {
@@ -627,7 +628,8 @@
       "lss.settings.conflict_detail": "A YAML-fájl megváltozott, vagy nem sikerült beolvasni. A módosításaid megmaradtak. A \"Újraolvasás és mentés\" újra beolvassa a fájlt, és csak az általad kiválasztott módosításokat alkalmazza rajta. Az elvetés megtartja a lemezen lévő fájlt. Semmi sem lett aktiválva.",
       "lss.status.reception": "Fogadás: %s, fogadó mod: %s",
       "lss.status.discovery.awaiting_negotiation": "egyeztetésre vár",
-      "lss.status.reason.awaiting_negotiation": "egyeztetésre vár"
+      "lss.status.reason.awaiting_negotiation": "egyeztetésre vár",
+      "lss.config.far_players_share_self.tooltip": "Engedélyezi, hogy más játékosok ezzel a funkcióval lássák a távoli modelledet. Az Alkalmazás menti és aktiválja ezt a beállítást. A Minecraft szokásos követése ettől független."
     }
   },
   {
@@ -648,6 +650,54 @@
     "texts": {
       "betterclouds.config.entry.saturation.description": "§7Csak OpenGL megjelenítővel§r Élénkíti vagy tompítja a színeket",
       "betterclouds.config.entry.worldCurvatureSize.description": "§7Csak OpenGL megjelenítővel§r Bekapcsolja a világgörbületet, és kikapcsolja a látótér-selejtezést.\n§e§nMegjegyzés:§r\nHa a világgörbület a shaderedben be van kapcsolva, a Better Cloudsban viszont nincs, akkor a 'Teljesítmény' beállításai között kézzel kell kikapcsolnod a 'Látótér-selejtezés' beállítást."
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "betterblockentities",
+    "texts": {
+      "bbe.config.storage.main.misc.banner_graphics.tooltip": "Azt határozza meg, hogy a zászlók melyik megjelenítési menetben jelenjenek meg (Gyors = kivágott), (Szép = áttetsző)"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+    ],
+    "namespace": "inventory_item_groups",
+    "texts": {
+      "text.inventory_item_groups.option.groups.contained_items": "Tartalmazott tárgyazonosítók",
+      "text.inventory_item_groups.option.groups.contained_items.tooltip": "Tárgyak, amelyek azonosítójában szerepel ez a részlet",
+      "text.inventory_item_groups.option.groups.non_contained_items": "Kizárt tárgyazonosítók",
+      "text.inventory_item_groups.option.groups.non_contained_items.tooltip": "Azok a tárgyak, amelyek azonosítójában e részletek bármelyike szerepel, kimaradnak a csoportból"
+    }
+  },
+  {
+    "versions": [
+      "1.21.1",
+      "1.21.11"
+    ],
+    "namespace": "invmove",
+    "texts": {
+      "tooltip.config.invmove.general.debugDisplay": "A hibakeresési kijelző bekapcsolása."
+    }
+  },
+  {
+    "versions": [
+      "1.21.11",
+      "26.1.2"
+    ],
+    "namespace": "viafabricplus",
+    "texts": {
+      "modmenu.descriptionTranslation.viafabricplus": "Fabric mod, amellyel BÁRMELYIK verziójú Minecraft-szerverhez csatlakozhatsz (Classic, Alpha, Beta, Release, áprilisi tréfák, Bedrock)"
     }
   }
 ]

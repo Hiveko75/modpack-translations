@@ -134,8 +134,8 @@ import org.spongepowered.asm.mixin.Mixin;
         "btw.lowercase.skyboxify.screen.SkyboxListScreen",
         // Sodium 0.9 (one value of its graphics API setting)
         "net.caffeinemc.mods.sodium.client.gui.SodiumConfigBuilder",
-        // Sound Physics Remastered 1.5 (the marks after the block names in its block lists)
-        "com.sonicether.soundphysics.config.blocksound.BlockSoundTypeDefinition",
+        // Sound Physics Remastered 1.5.5 (the marks after the block names in its block lists)
+        "com.sonicether.soundphysics.config.blocksound.BlockSoundSetDefinition",
         "com.sonicether.soundphysics.config.blocksound.BlockTagDefinition",
         // YetAnotherConfigLib 3.9 (the empty text field)
         "dev.isxander.yacl3.gui.controllers.string.StringControllerElement"

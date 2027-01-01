@@ -1241,11 +1241,11 @@
     "sound_physics_remastered": {
       "mod": "sound_physics_remastered",
       "classes": [
-        "com.sonicether.soundphysics.config.blocksound.BlockSoundTypeDefinition",
+        "com.sonicether.soundphysics.config.blocksound.BlockSoundSetDefinition",
         "com.sonicether.soundphysics.config.blocksound.BlockTagDefinition"
       ],
       "texts": {
-        " (Sound Type)": "sound_type",
+        " (Block Sound Set)": "block_sound_set",
         " (Block Tag)": "block_tag"
       }
     },

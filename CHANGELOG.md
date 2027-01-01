@@ -8,6 +8,14 @@
 - Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
 - 3D Remix's settings have their proper names in all 17 languages before the pack is applied too. The title is "3D Remix"
   instead of "Three D Remix". (Added on 31 December, after the first 1.2.0 files.)
+- **Hungarian for the mod updates of 1 January:**
+  - Bliss 3.0.0: the fog start height of the weather profiles. The flashlight's bounced light is no longer called broken.
+  - Voxy Server Side 0.26: far players on Xaero's maps, and the map marker status.
+  - Blur+ 6.4: the setting that keeps the HUD sharp behind screens.
+  - Better Block Entities 1.5 (26.3, 26.4): the new description of the banner graphics.
+  - 26.4 only: Inventory Item Groups 1.7, one text of Simple Config Lib 3.2, and the mark after block sound sets in
+    Sound Physics Remastered's lists.
+  - Older versions: ViaFabricPlus' description names Bedrock, and InvMove no longer mentions 26.x on 1.21.11 and 1.21.1.
 
 ## 1.1.0
 

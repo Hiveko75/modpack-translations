@@ -216,7 +216,7 @@ screen.Ambient_light = Környezeti fény
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.1 = BE §bⓘ belső és külső nézet§r
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.2 = BE §bⓘ csak belső nézet§r
 
-        option.FLASHLIGHT_BOUNCED_INDIRECT = (Zseblámpa) Visszavert fény §c⚠ JELENLEG HIBÁS§r
+        option.FLASHLIGHT_BOUNCED_INDIRECT = (Zseblámpa) Visszavert fény
         option.FLASHLIGHT_FOG_ILLUMINATION = (Zseblámpa) Köd megvilágítása §c⚠ JELENLEG HIBÁS§r
         option.FLASHLIGHT_BRIGHTNESS_MULT = (Zseblámpa) Fényerő
         option.FLASHLIGHT_SIZE = (Zseblámpa) Zseblámpa mérete
@@ -452,7 +452,6 @@ screen.Post_Processing = Utófeldolgozás
         option.TAA_TEXTURE_FILTERING_MODE = Mintavevő szűrési módja
             value.TAA_TEXTURE_FILTERING_MODE.0 = Legközelebbi szomszéd §bⓘ Legélesebb, de szemcsés§r
             value.TAA_TEXTURE_FILTERING_MODE.1 = Lineáris §bⓘ Legtisztább, de kissé elmosódott§r
-            value.TAA_TEXTURE_FILTERING_MODE.2 = Legközelebbi (aktuális képkocka) + lineáris (szomszédos mintavételezés)
         option.VARIANCE_CLIP_GAMMA_VAR = Varianciavágás hangolása
             
     option.MOTION_BLUR_AMOUNT =  Mozgási elmosódás
@@ -865,6 +864,33 @@ screen.ATMOSPHERICS = Légköri hatások
     option.RAINY_PROFILE_6_LAYER2_DENSITY = Sűrűség
     option.RAINY_PROFILE_6_UNIFORM_FOG_DENSITY = Egyenletes köd sűrűsége
     option.RAINY_PROFILE_6_CLUMPY_FOG_DENSITY = Foltos köd sűrűsége
+    
+    option.DAILY_PROFILE_1_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.DAILY_PROFILE_2_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.DAILY_PROFILE_3_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.DAILY_PROFILE_4_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.DAILY_PROFILE_5_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.DAILY_PROFILE_6_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_1_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_2_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_3_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_4_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_5_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    option.RAINY_PROFILE_6_FOG_ALTITUDE = Köd kezdőmagassága §bⓘ Y-koordináta
+    
+    suffix.DAILY_PROFILE_1_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_2_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_3_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_4_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_5_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_6_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_1_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_2_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_3_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_4_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_5_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_6_FOG_ALTITUDE = 
+
 
     option.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE = Esős idő módja meleg biomban
 

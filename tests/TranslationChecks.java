@@ -83,17 +83,25 @@ public final class TranslationChecks {
     private static void checkLoader() {
         var loader = mock(net.fabricmc.loader.api.FabricLoader.class);
         var container = mock(net.fabricmc.loader.api.ModContainer.class);
+        var mainRegistrations = new ArrayList<net.fabricmc.loader.api.ModContainer>();
         var packs = new PackRegistration() {
             @Override
             boolean register(net.fabricmc.loader.api.ModContainer mod, String path, String name, boolean enabled) {
+                if (MAIN.equals(path)) {
+                    assert enabled;
+                    mainRegistrations.add(mod);
+                }
                 return mod == container;
             }
         };
         packs.registerPacks(loader);
+        assert mainRegistrations.isEmpty();
         verify(loader, never()).getModContainer(anyString());
         when(loader.isModLoaded("fabric-resource-loader-v1")).thenReturn(true);
         when(loader.getModContainer(VanillaFinestTranslations.MOD_ID)).thenReturn(java.util.Optional.of(container));
         packs.registerPacks(loader);
+        assert mainRegistrations.size() == 1;
+        assert mainRegistrations.get(0) == container;
         assert PackRegistration.mainRegistered();
         var manager = mock(net.minecraft.client.resources.language.LanguageManager.class);
         when(manager.getSelected()).thenReturn("hu_hu");

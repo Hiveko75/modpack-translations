@@ -83,6 +83,12 @@
   texts that 6.2.0 no longer has. These 33 are in Hungarian now: maps (tavern, village, shrine tiers, ancient city, End
   lighthouse), two advancements, the savanna well and, on 1.21.1, the pack's own potions and arrows ("Lebegés
   bájitala", "Enyészet nyila"), named as in 6.2.0. The pack version of 1.21.11 (5.1.0) was not read. These changes came after the published 1.2.0 files.
+- **Dungeons and Taverns, texts the older versions word differently:** eight texts say something else in the older
+  packs than in 6.2.0, and now have their own Hungarian there. On 26.2 and 26.1.2: the tier VI shrine is "VI. szintű
+  harci szentély" (Combat, not Ominous), the Nether advancement names the four towers, and the credits line lists the
+  names of that version. On 1.21.1: the tavern quest, the Nether advancement, the piglin outstation, the Ghasted
+  enchantment and the credits line. The other differences (mostly "Buried" added to map names, spelling and capitals)
+  keep the shared text. (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

@@ -18,6 +18,11 @@
   "item.dnt.filled_map.ancient_city": "Ancient City Map",
   "item.dnt.filled_map.village": "Village Map",
   "item.dnt.filled_map.stray_fort": "Stray Fortress Map",
-  "item.dnt.filled_map.end_lighthouse": "End Lighthouse Map"
+  "item.dnt.filled_map.end_lighthouse": "End Lighthouse Map",
+  "advancement.dnt.root": "Lead developer: Nova Wostra. Developers: Walls, Whity and Konci. Contributors: badooga and хлифи",
+  "advancement.dnt.adventure.tavern_quest": "Trade with a Tavern Cartographer to gain access to a quest map",
+  "advancement.dnt.nether.find_nether_skeleton": "Explore all Skeleton Camps, Skeleton Towers, Nether Port, Fortress and Nether keep",
+  "advancement.dnt.nether.find_piglin_outpost": "Break into an Piglin Outstation",
+  "enchantment.dnt.ghasted.desc": "Shoots explosive arrows that cause fire when hitting a mob"
  }
 }

@@ -706,7 +706,24 @@
     ],
     "namespace": "dnt",
     "texts": {
-      "advancement.dnt.nether.find_skeleton_tower": "Látogasd meg az összes alvilági csontváztornyot"
+      "advancement.dnt.nether.find_skeleton_tower": "Látogasd meg az összes alvilági csontváztornyot",
+      "advancement.dnt.root": "Magyar fordítás: Hiveko. Vezető fejlesztő: Nova Wostra. Fejlesztők: Walls, Whity és Konci. Közreműködők: badooga és хлифи",
+      "advancement.dnt.adventure.tavern_quest": "Kereskedj egy fogadó térképészével, hogy küldetéstérképhez juss",
+      "advancement.dnt.nether.find_nether_skeleton": "Fedezd fel az összes csontváztábort és csontváztornyot, az alvilági kikötőt, az erődöt és az alvilági vártornyot",
+      "advancement.dnt.nether.find_piglin_outpost": "Törj be egy piglin-őrállomásra",
+      "enchantment.dnt.ghasted.desc": "Robbanó nyílvesszőket lő, amelyek tüzet okoznak, ha lényt találnak el"
+    }
+  },
+  {
+    "versions": [
+      "26.1.2",
+      "26.2"
+    ],
+    "namespace": "dnt",
+    "texts": {
+      "advancement.dnt.root": "Magyar fordítás: Hiveko. Vezető fejlesztő: Nova Wostra. Fejlesztők: Whity, Konci, MiziraGamez és Walls. Közreműködők: badooga és хлифи",
+      "advancement.dnt.nether.find_nether_skeleton": "Fedezd fel mind a 4 alvilági tornyot, az alvilági kikötőt, az alvilági erődöt, az alvilági vártornyot és a pecsétcsarnokokat",
+      "structure.dnt.shrine_combat_tier_6": "VI. szintű harci szentély"
     }
   }
 ]

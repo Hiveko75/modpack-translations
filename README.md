@@ -174,7 +174,8 @@ is checked. Target snapshots alone are partial and cannot give a complete pass.
 Use `python -I tools/check_terms.py --game game --target 26.2 --inventory merged/en_us.json pack addons overrides/hu_hu.json`
 with game language files in `game/`. Without the inventory this checks only keys
 paired with local game, target snapshot and repository English. Inspect the
-unpaired counts. Shader language files use `shaders/tools/check_shader.py`.
+unpaired counts. A partial terminology check exits with code 2. Run the English
+check separately to enforce coverage. Shader language files use `shaders/tools/check_shader.py`.
 Batch imports reject changed shared wording by default. Put target differences
 in `overrides/hu_hu.json` or pass `--replace-shared` first for an intentional global edit.
 

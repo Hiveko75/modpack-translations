@@ -61,6 +61,22 @@ def protect_shared(root, into, added):
                          'for a version difference or --replace-shared for a deliberate global edit.')
 
 
+def collect_batches(dirs, source):
+    added = {}
+    for directory in dirs:
+        inp, hu = read_batch(directory)
+        for ns, keys in inp.items():
+            if not re.fullmatch(r'[a-z0-9_.-]+', ns) or ns in ('.', '..'):
+                sys.exit(f'Invalid namespace: {ns}')
+            for k, item in keys.items():
+                text = hu[ns][k]
+                if item.get('review') and text == item.get('current'):
+                    continue
+                added.setdefault(ns, {})[k] = text
+                source.setdefault(ns, {})[k] = item['en']
+    return added
+
+
 def merge_batches(root, args):
     replace_shared = args[:1] == ['--replace-shared']
     if replace_shared:
@@ -75,18 +91,7 @@ def merge_batches(root, args):
         sys.exit('Expected pack or addons/<name>')
     src_file = repository_file(root, 'source', version, 'en_us.json')
     source = json.loads(src_file.read_bytes()) if os.path.exists(src_file) else {}
-    added = {}
-    for directory in dirs:
-        inp, hu = read_batch(directory)
-        for ns, keys in inp.items():
-            if not re.fullmatch(r'[a-z0-9_.-]+', ns) or ns in ('.', '..'):
-                sys.exit(f'Invalid namespace: {ns}')
-            for k, item in keys.items():
-                text = hu[ns][k]
-                if item.get('review') and text == item.get('current'):
-                    continue
-                added.setdefault(ns, {})[k] = text
-                source.setdefault(ns, {})[k] = item['en']
+    added = collect_batches(dirs, source)
     if not replace_shared:
         protect_shared(root, into, added)
     total = 0

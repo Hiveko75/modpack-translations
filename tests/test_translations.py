@@ -152,12 +152,49 @@ class ToolTests(unittest.TestCase):
         self.assertIn((key, dict(pairs)[key]), terms["pack_pairs"](overrides, context)[1])
         self.assertEqual(terms["check_file"](path, {}, {"concepts": {}}, [], context), (0, 0))
 
+    def test_target_commands(self):
+        for name in ("en_us", "hu_hu"):
+            (self.folder / f"{name}.json").write_text("{}", encoding="utf8")
+        path = ROOT / "pack/assets/dnt/lang/hu_hu.json"
+        inventory = self.folder / "inventory.json"
+        snapshot = json.loads((ROOT / "source/1.21.1/en_us.json").read_bytes())
+        inventory.write_text(json.dumps(snapshot["dnt"]), encoding="utf8")
+        args = ["--game", self.folder, "--target", "1.21.1", path]
+        with self.assertRaises(SystemExit) as result:
+            run_tool("tools/check_terms.py", *args)
+        self.assertEqual(result.exception.code, 2)
+        with self.assertRaises(SystemExit) as result:
+            run_tool("tools/check_terms.py", *args, "--inventory", inventory)
+        self.assertEqual(result.exception.code, 0)
+        with self.assertRaises(SystemExit) as result:
+            run_tool("tools/check_english.py")
+        self.assertEqual(result.exception.code, 0)
+        with self.assertRaises(SystemExit) as result:
+            run_tool("tools/check_english.py", "--target", "1.21.1", "--inventory", inventory,
+                     "--active", inventory)
+        self.assertEqual(result.exception.code, 0)
+
     def test_shader_contents(self):
         jars = runpy.run_path(str(ROOT / "tools/check_jars.py"))
         files = jars["expected_files"]("1.21.1")
         shaders = [key for key in files if key.endswith(".lang")]
         self.assertEqual(len(shaders), 4)
         self.assertTrue(all(isinstance(files[key], bytes) and files[key] for key in shaders))
+
+    def test_missing_shader_rejected(self):
+        verify = runpy.run_path(str(ROOT / "tools/check_jars.py"))["verify"]
+        entry = "io.github.hiveko.vanillafinest.translations.HungarianPacks"
+        metadata = {"id": "modpack-translations", "version": "test", "entrypoints": {"client": [entry]}}
+        shader = "resourcepacks/hungarian/assets/modpack-translations/shader_lang/bliss/hu_hu.lang"
+        with patch.dict(verify.__globals__, {"expected_files": lambda _: {shader: b"expected"}}):
+            with ZipFile(io.BytesIO(), "w") as archive:
+                archive.writestr("fabric.mod.json", json.dumps(metadata))
+                archive.writestr(entry.replace(".", "/") + ".class", b"")
+                with self.assertRaisesRegex(ValueError, "expected one copy"):
+                    verify(archive, "26.4", "test")
+                archive.writestr(shader, b"wrong")
+                with self.assertRaisesRegex(ValueError, "incorrect"):
+                    verify(archive, "26.4", "test")
 
     def test_pack_destinations(self):
         merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]

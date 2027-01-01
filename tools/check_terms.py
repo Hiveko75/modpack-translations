@@ -4,7 +4,11 @@
 usage: python3 -I tools/check_terms.py --game <folder with the game's <lang>.json files> <file or folder> ...
        python3 -I tools/check_terms.py --version 26.3 <file or folder> ...   (downloads the game's files from Mojang)
 
-Each given file is a language file named <lang>.json (for example assets/keycaps/lang/de_de.json); a folder is
+For repository packs use --target with --game, or --version. A flat --inventory of merged English
+replaces the partial snapshot lookup. Partial checks exit 2 unless a terminology error takes precedence.
+Use check_english.py separately to enforce active-key coverage.
+
+Each ordinary input file is a language file named <lang>.json (for example assets/keycaps/lang/de_de.json); a folder is
 searched for them. The English text comes from en_us.json in the same folder. For every text whose English uses a
 concept of terms.json, the translation must contain the game's word for it in that language (or an accepted extra
 form); the match allows word endings, so Polish, Czech, Russian and the like pass with any case ending.
@@ -193,8 +197,6 @@ def pack_pairs(path, context):
 def check_file(path, game, terms, ignore, context=None):
     if context and is_pack_file(path):
         english, pairs = pack_pairs(path, context)
-        if pairs and not any(k in english for k, _ in pairs):
-            return 1, 0
     elif WELCOME_FILE.match(os.path.basename(path)):
         english = md_lines(os.path.join(os.path.dirname(path), "welcome.md"))
         own = md_lines(path)
@@ -226,7 +228,7 @@ def check_pairs(path, pairs, english, game, terms, ignore):
     return errors, warnings
 
 
-def main():
+def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game")
     ap.add_argument("--target")
@@ -239,12 +241,10 @@ def main():
         ap.error("Use --target with --inventory")
     if args.target and args.version and args.target != args.version:
         ap.error("Game and target versions must match")
-    terms = load_json(args.terms)
-    ignore = [re.compile(p) for p in terms.get("ignore_keys", [])]
+    return args
 
-    files = language_files(args.paths)
-    if not files:
-        ap.error("No supported language files selected")
+
+def game_languages(args, files):
     langs = sorted({lang_of(f) for f in files} | {"en_us"})
     if args.game:
         game = {l: load_json(os.path.join(args.game, f"{l}.json")) for l in langs
@@ -258,15 +258,34 @@ def main():
     if "hu_hu" in game and os.path.exists(pack_hu):
         game["hu_hu"] = {**game["hu_hu"], **load_json(pack_hu)}
 
+    return game
+
+
+def main():
+    args = parse_args()
+    terms = load_json(args.terms)
+    ignore = [re.compile(p) for p in terms.get("ignore_keys", [])]
+
+    files = language_files(args.paths)
+    if not files:
+        sys.exit("No supported language files selected")
+    game = game_languages(args, files)
     errors = warnings = 0
     target = args.target or args.version
-    context = pack_context(target, args.inventory, game) if target and any(map(is_pack_file, files)) else None
+    checking_pack = any(map(is_pack_file, files))
+    if checking_pack and not target:
+        sys.exit("Specify --target when checking pack files with --game")
+    context = pack_context(target, args.inventory, game) if checking_pack else None
+    if context and not args.inventory:
+        print("Partial target check. Missing English pairs are not checked. Supply --inventory for target coverage.")
     for path in sorted(files):
         bad, missing = check_file(path, game, terms, ignore, context)
         errors += bad
         warnings += missing
     print(f"{len(files)} files, {errors} error(s), {warnings} warning(s)")
-    sys.exit(1 if errors else 0)
+    if errors:
+        sys.exit(1)
+    sys.exit(2 if context and not args.inventory else 0)
 
 
 if __name__ == "__main__":

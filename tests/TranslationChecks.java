@@ -32,8 +32,72 @@ public final class TranslationChecks {
         // The sound manager loads built-in sound events during class initialization.
         net.minecraft.SharedConstants.tryDetectVersion();
         net.minecraft.server.Bootstrap.bootStrap();
+        checkPackVisibility();
+        checkPackOrder();
+        checkLoader();
         checkSoundCache();
         checkRows();
+    }
+
+    private static void checkPackVisibility() {
+        var found = new java.util.HashMap<String, net.minecraft.server.packs.repository.Pack>();
+        PackRegistration.removeHiddenPacks(found);
+        String fixes = PackRegistration.packId(PackRegistration.COLOURFUL_CONTAINERS);
+        found.put(fixes, null);
+        found.put(PackRegistration.packId(PackRegistration.MAIN), null);
+        found.put(PackRegistration.packId(PackRegistration.AXIOM_EDITOR), null);
+        found.put(PackRegistration.packId(PackRegistration.FLASHBACK_EDITOR), null);
+        PackRegistration.filterPacks(found, () -> List.of("en_us", "HU_HU"));
+        assert found.size() == 4;
+        PackRegistration.filterPacks(found, () -> List.of("en_us"));
+        assert found.keySet().equals(java.util.Set.of(fixes));
+        assert PackRegistration.needsRefresh(null, true, false);
+        assert !PackRegistration.needsRefresh(null, false, false);
+        assert PackRegistration.needsRefresh(false, true, true);
+        assert PackRegistration.needsRefresh(true, false, false);
+        assert !PackRegistration.needsRefresh(true, true, false);
+    }
+
+    private static void checkPackOrder() {
+        var repo = mock(net.minecraft.server.packs.repository.PackRepository.class);
+        String main = PackRegistration.packId(PackRegistration.MAIN);
+        String fixes = PackRegistration.packId(PackRegistration.COLOURFUL_CONTAINERS);
+        when(repo.getSelectedIds()).thenReturn(List.of("other", fixes));
+        PackRegistration.refreshSelection(repo, false);
+        PackRegistration.refreshSelection(repo, true);
+        verify(repo, never()).setSelected(anyCollection());
+        when(repo.isAvailable(main)).thenReturn(true);
+        PackRegistration.refreshSelection(repo, true);
+        verify(repo).setSelected(List.of("other", main, fixes));
+        when(repo.getSelectedIds()).thenReturn(List.of("other"));
+        PackRegistration.refreshSelection(repo, true);
+        verify(repo).setSelected(List.of("other", main));
+        when(repo.getSelectedIds()).thenReturn(List.of(main));
+        PackRegistration.refreshSelection(repo, true);
+        verify(repo, times(5)).reload();
+        verify(repo, times(2)).setSelected(anyCollection());
+    }
+
+    private static void checkLoader() {
+        var loader = mock(net.fabricmc.loader.api.FabricLoader.class);
+        var container = mock(net.fabricmc.loader.api.ModContainer.class);
+        var packs = new PackRegistration() {
+            @Override
+            boolean register(net.fabricmc.loader.api.ModContainer mod, String path, String name, boolean enabled) {
+                return mod == container;
+            }
+        };
+        packs.registerPacks(loader);
+        verify(loader, never()).getModContainer(anyString());
+        when(loader.isModLoaded("fabric-resource-loader-v1")).thenReturn(true);
+        when(loader.getModContainer(VanillaFinestTranslations.MOD_ID)).thenReturn(java.util.Optional.of(container));
+        packs.registerPacks(loader);
+        assert PackRegistration.mainRegistered();
+        var manager = mock(net.minecraft.client.resources.language.LanguageManager.class);
+        when(manager.getSelected()).thenReturn("hu_hu");
+        var languages = new ArrayList<String>();
+        PackRegistration.addLanguage(languages, manager, null);
+        assert PackRegistration.hungarianChosen(languages);
     }
 
     private static void checkRegistration() {

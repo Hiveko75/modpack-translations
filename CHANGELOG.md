@@ -21,6 +21,11 @@
   Essential's code: settings, the social menu, the wardrobe, pictures, world hosting, notices and messages. The list, its
   207 classes and the step that adds them after Essential's loader are the same as on 26.3, because these classes hold
   the same texts in Essential 1.5.3 for 26.3 and for 26.4. (Added on 1 January, after the 1.2.0 files.)
+- **Shader menus in Hungarian on 26.2, 26.1.2, 1.21.11 and 1.21.1:** the settings menus of Bliss, Eclipse, Complementary
+  and Euphoria Patches take their Hungarian texts from the built-in pack there too, and the pack's wording for Iris's own
+  texts wins over Iris's language file. The texts were in these files already; the code that hands them to Iris was only
+  in 26.3 and 26.4. Made for the Iris of each pack: 1.11.2, 1.11.3, 1.10.7 and 1.8.14. With another Iris version the
+  module stays off and the log says so. (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

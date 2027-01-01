@@ -4,6 +4,8 @@
   "plugin": "io.github.hiveko.vanillafinest.translations.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "iris.IrisLanguageMixin",
+    "iris.ShaderMenuTextsMixin",
     "gnetum.GnetumSodiumPageMixin"
   ],
   "injectors": {

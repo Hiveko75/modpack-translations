@@ -3,7 +3,12 @@
 Modpack Translations' code: what each module does and how. The overview is in the
 [repository's README](../README.md).
 
-## Iris texts (26.3, 26.4)
+## Iris texts (all versions)
+
+The four older versions (26.2, 26.1.2, 1.21.11, 1.21.1) have both parts since 1 January 2027, for Iris 1.11.2, 1.11.3,
+1.10.7 and 1.8.14. Iris's own code for its texts is the same in all six. The files for 26.2, 26.1.2 and 1.21.11 are in
+`platform/legacy-v1`; 1.21.1 has its own in `platform/mc1.21.1`, because the game class is called `ResourceLocation`
+there and `loadFrom` ends with `ImmutableMap.copyOf`.
 
 - **Resource packs can translate Iris again (26.3 with Iris 1.11.7, 26.4 with Iris 1.12.5).** Iris copies its own language file
   into Minecraft's texts again each time the next mod's language file is read, so a resource pack's

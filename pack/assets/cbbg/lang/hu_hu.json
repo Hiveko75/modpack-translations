@@ -56,6 +56,8 @@
   "cbbg.config.mode.tooltip.enabled": "Teljes színmélység, a végén STBN-zajjal simítva.",
   "cbbg.config.notify.chat": "Chat-értesítés",
   "cbbg.config.notify.toast": "Felugró értesítés",
+  "cbbg.config.preload_pipelines": "Pipeline-ok előtöltése",
+  "cbbg.config.tooltip.preload_pipelines": "Betöltés közben előkészíti a megjelenítési folyamatokat (render pipeline), így játék közben kevesebb az akadozás. Növelheti a betöltési időt és a videómemória használatát. A forráscsomagok következő újratöltése vagy a játék újraindítása után lép életbe.",
   "cbbg.config.seed.label": "Kezdőérték",
   "cbbg.config.size.label": "Méret",
   "cbbg.config.status.disabled_render_error": "⚠ A cbbg egy megjelenítési hiba miatt kikapcsolt (lásd a naplót)",

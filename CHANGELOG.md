@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- CBBG 1.5.1: Hungarian for its new setting "Preload pipelines" ("Pipeline-ok előtöltése") and its description.
+  The packs for 26.1.2, 1.21.11 and 1.21.1 have CBBG 1.5.1. The other three still have 1.5.0, which does not use
+  these two texts.
+
 ## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.

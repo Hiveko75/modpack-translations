@@ -59,6 +59,10 @@
   code was only in 26.3 and 26.4, so with an add-on off the editor came out half Hungarian there. Made for Axiom 6.2
   on all four, Flashback 0.43 on 26.2 and 26.1.2, and Flashback 0.39 on 1.21.11 and 1.21.1. (Added on 1 January, after
   the 1.2.0 files.)
+- **Der's Shaded Font settings:** the 37 texts of the font pack's settings screen (Respackopts) are in Hungarian.
+- **Euphoria Patches 1.12, ahead of the packs:** Hungarian for the 76 menu texts its English file has gained since
+  1.11 (WindLink tuning, leaves on the ground, winter look of snowy biomes, ACT tint). The packs still have 1.11.8,
+  which does not use them; the nine texts 1.12 rewords keep their 1.11 Hungarian until the packs update.
 
 ## 1.1.0
 

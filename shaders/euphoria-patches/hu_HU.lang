@@ -2302,6 +2302,12 @@ value.SEASON_TRANSITION_START.9=Évszak 90%-ánál
 option.SEASON_COLOR_DESATURATION=Színhalványítás
 option.SEASON_COLOR_DESATURATION.comment=Az évszakok beállításaihoz tartozó tél és ősz idején csökkenti a környezet színeinek telítettségét.
 
+option.SNOWY_BIOME_WINTER=Generált tél a havas biomokban
+option.SNOWY_BIOME_WINTER.comment=A havas biomok téli kinézetet kapnak. Az Évszakok > Tél beállításai erre is érvényesek.
+value.SNOWY_BIOME_WINTER.0=KI
+value.SNOWY_BIOME_WINTER.1=Ha esik
+value.SNOWY_BIOME_WINTER.2=Mindig
+
 option.SNOW_CONDITION=Hó megjelenése
 option.SNOW_CONDITION.comment=Azt adja meg, hol és mikor jelenjen meg a hó.
 value.SNOW_CONDITION.0=Havas biomban, ha esik
@@ -2341,6 +2347,12 @@ option.LEAVES_ON_GROUND.comment=Ősszel levelek lesznek a földön.
 
 option.EXTRA_FLOOR_LEAVES_IN_FORESTS=Több avar az erdőkben
 option.EXTRA_FLOOR_LEAVES_IN_FORESTS.comment=Az erdőkben több levél lesz a földön.
+
+option.FLOOR_LEAVES_SIZE=Avar felbontása
+option.FLOOR_LEAVES_SIZE.comment=A földön lévő levelek blokkonkénti pixelszáma. Nagyobb értéknél kisebbek a levelek.
+
+option.FLOOR_LEAVES_AMOUNT=Avar mennyisége
+option.FLOOR_LEAVES_AMOUNT.comment=Azt állítja be, hány rétegben fekszenek levelek a földön. Nagyobb értéknél többet takarnak el belőle, ami kissé növeli a teljesítményigényt.
 
 option.AUTUMN_STRENGTH=Ősz intenzitása
 option.AUTUMN_STRENGTH.comment=Azt állítja be, mennyire írják felül az őszi színek az eredetieket.
@@ -2888,6 +2900,10 @@ option.ACT_ORE_INTENSITY=ACT ércintenzitás
 option.ACT_ORE_INTENSITY.comment=Az ércek ACT-fényének intenzitását állítja.
 value.ACT_ORE_INTENSITY.0.0=KI
 
+option.ACT_TINT_STRENGTH=ACT színezés erőssége
+option.ACT_TINT_STRENGTH.comment=Azt állítja be, mennyire színezi át a festett üveg és a többi áttetsző blokk az ACT színes fényét.
+value.ACT_TINT_STRENGTH.0.0=KI
+
 option.WATER_CAUSTIC_STRENGTH=Víz alatti fényjáték erőssége
 option.WATER_CAUSTIC_STRENGTH.comment=A víz alatti fényjáték erősségét állítja.
 
@@ -3177,6 +3193,101 @@ option.DH_BLENDING.comment=Sima átmenetet teremt a Distant Horizons chunkjai é
 
 option.MCWIND_USER=WindLink bekapcsolása
 option.MCWIND_USER.comment=A WindLink mod támogatásának főkapcsolója. Bekapcsolva a shader követi a WindLink mod által megadott szélirányt és szélerősséget. §e[*]§r Ez a beállítás csak akkor működik, ha a WindLink telepítve van: https://modrinth.com/project/windlink. §e[*]§r Kikapcsolva a shadercsomag saját, beépített mozgáseffektjei működnek.
+
+screen.MCWIND_TUNING=WindLink hangolás
+screen.MCWIND_TUNING.comment=Részletesen beállíthatod, hogyan mozgatja a dolgokat a WindLink szele.
+screen.MCWIND_NETHER_TUNING=WindLink alvilági hangolás
+screen.MCWIND_NETHER_TUNING.comment=Az Alvilág növényeit, indáit és tüzét külön állítja, a Felszíni világ csúszkáitól függetlenül.
+
+option.MCWIND_GRASS_AMP=Fű hullámzása
+option.MCWIND_GRASS_AMP.comment=Azt állítja be, mennyire hajlik meg a fű a szélben.
+
+option.MCWIND_GRASS_IDLE=Fű szélcsendben
+option.MCWIND_GRASS_IDLE.comment=Azt állítja be, mennyit mozog a fű szélcsendben.
+
+option.MCWIND_GRASS_TALL=Magas fű hajlása
+option.MCWIND_GRASS_TALL.comment=A magas fű ennyivel jobban meghajlik.
+
+option.MCWIND_GRASS_REBOUND=Fű visszarugózása
+option.MCWIND_GRASS_REBOUND.comment=Azt állítja be, mennyire lendül túl a fűszál a nyugalmi helyzetén, amikor a széllökés elül.
+
+option.MCWIND_FIELD_WAVE=Hullámok a mezőn
+option.MCWIND_FIELD_WAVE.comment=A füves mezőn végigfutó hullámok erőssége.
+
+option.MCWIND_WAKE=Fű félrenyomása
+option.MCWIND_WAKE.comment=Azt állítja be, mennyire nyomja félre a füvet a játékos, a mobok és a robbanások.
+
+option.MCWIND_CANOPY_WAKE=Lomb félrenyomása
+option.MCWIND_CANOPY_WAKE.comment=Azt állítja be, mennyire mozdítja meg a leveleket, ha valami elhalad alattuk.
+
+option.MCWIND_LEAF_AMP=Levelek hullámzása
+option.MCWIND_LEAF_AMP.comment=Azt állítja be, mennyire hullámzanak a levelek a szélben.
+
+option.MCWIND_LEAF_GUST=Levelek a széllökésben
+option.MCWIND_LEAF_GUST.comment=Azt állítja be, mennyire erősen mozdulnak meg a levelek egy széllökésre.
+
+option.MCWIND_LEAF_IDLE=Levelek szélcsendben
+option.MCWIND_LEAF_IDLE.comment=Azt állítja be, mennyit mozognak a levelek szélcsendben.
+
+option.MCWIND_TREE_LAG=Fák időeltolódása
+option.MCWIND_TREE_LAG.comment=Azt állítja be, hány másodperccel késhet egy fa mozgása egy másikéhoz képest.
+
+option.MCWIND_TREE_GIVE=Fák eltérő dőlése
+option.MCWIND_TREE_GIVE.comment=Azt állítja be, mennyire térnek el egymástól a fák abban, hogy mennyire dőlnek meg.
+
+option.MCWIND_FROND_BEND=Páfrányok hajlása
+option.MCWIND_FROND_BEND.comment=Azt állítja be, mennyire hajlanak meg a páfrányok.
+
+option.MCWIND_STALK_BEND=Szárak hajlása
+option.MCWIND_STALK_BEND.comment=Azt állítja be, mennyire hajlik meg a cukornád és a bambusz.
+
+option.MCWIND_VINE_STIFF=Indák merevsége
+option.MCWIND_VINE_STIFF.comment=Nagyobb értéknél kevésbé mozognak az indák.
+
+option.MCWIND_VINE_SWING=Indák himbálózása
+option.MCWIND_VINE_SWING.comment=Azt állítja be, mennyire himbálóznak az indák.
+
+option.MCWIND_PENDANT_SWAY=Lámpások lengése
+option.MCWIND_PENDANT_SWAY.comment=Azt állítja be, mennyire lengenek ki a lámpások és a láncok.
+
+option.MCWIND_PENDANT_STIFF=Lámpások merevsége
+option.MCWIND_PENDANT_STIFF.comment=Nagyobb értéknél kevésbé mozognak a lámpások és a láncok.
+
+option.MCWIND_FIRE_LEAN=Tűz dőlése
+option.MCWIND_FIRE_LEAN.comment=Azt állítja be, mennyire dől meg a tűz a szélben.
+
+option.MCWIND_FIRE_FLICKER=Tűz lobogása
+option.MCWIND_FIRE_FLICKER.comment=Azt állítja be, mennyire lobog a tűz.
+
+option.MCWIND_RAIN_LEAN=Eső dőlése
+option.MCWIND_RAIN_LEAN.comment=Azt állítja be, mennyire dől meg az eső a szélben.
+
+option.MCWIND_CAVE_CALM=Barlangi szélcsend
+option.MCWIND_CAVE_CALM.comment=Azt állítja be, mennyire csendesedik el a szél a barlangokban. 1-nél a föld alatt nem mozognak a növények.
+
+option.MCWIND_NETHER_ROOT_AMP=Alvilági gyökerek hullámzása
+option.MCWIND_NETHER_ROOT_AMP.comment=Azt állítja be, mennyire hajlanak meg a gyökerek és a csírák az Alvilágban.
+
+option.MCWIND_NETHER_ROOT_IDLE=Alvilági gyökerek szélcsendben
+option.MCWIND_NETHER_ROOT_IDLE.comment=Azt állítja be, mennyit mozognak a gyökerek és a csírák az Alvilág álló levegőjében.
+
+option.MCWIND_NETHER_WAKE=Alvilági félrenyomás
+option.MCWIND_NETHER_WAKE.comment=Azt állítja be, mennyire nyomja félre a gyökereket és a csírákat a játékos, a mobok és a robbanások az Alvilágban.
+
+option.MCWIND_NETHER_VINE_SWAY=Alvilági indák hullámzása
+option.MCWIND_NETHER_VINE_SWAY.comment=Azt állítja be, mennyire hullámzanak a keserves és a tekergő indák.
+
+option.MCWIND_NETHER_VINE_STIFF=Alvilági indák merevsége
+option.MCWIND_NETHER_VINE_STIFF.comment=Nagyobb értéknél kevésbé mozognak a keserves és a tekergő indák.
+
+option.MCWIND_NETHER_VINE_SWING=Alvilági indák himbálózása
+option.MCWIND_NETHER_VINE_SWING.comment=Azt állítja be, mennyire himbálóznak a keserves és a tekergő indák.
+
+option.MCWIND_NETHER_FIRE_LEAN=Alvilági tűz dőlése
+option.MCWIND_NETHER_FIRE_LEAN.comment=Azt állítja be, mennyire dől meg a tűz az Alvilág légáramlatában.
+
+option.MCWIND_NETHER_FIRE_FLICKER=Alvilági tűz lobogása
+option.MCWIND_NETHER_FIRE_FLICKER.comment=Azt állítja be, mennyire lobog a tűz az Alvilágban.
 
 option.MCWIND_FOLIAGE=WindLink fű
 option.MCWIND_FOLIAGE.comment=A fű és a többi növény a WindLink mod által megadott szélirány és szélerősség szerint hullámzik. §e[*]§r Ez a beállítás csak akkor működik, ha a WindLink telepítve van.

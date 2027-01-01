@@ -5,7 +5,7 @@ resource pack; each file is meant for the shader's developer (or, for Mellow v3.
 
 | Folder | Made from | Texts | Goes to |
 |---|---|---|---|
-| euphoria-patches | Euphoria Patches 1.11.2 en_US.lang (= langFiles main, 22 Nov) | 2,376 | SpacEagle17, Crowdin project EuphoriaPatchesShader |
+| euphoria-patches | Euphoria Patches 1.11.2 en_US.lang (= langFiles main, 22 Nov), plus the 76 texts langFiles main had added by 31 Dec (877ca7e, for 1.12) | 2,376 + 76 | SpacEagle17, Crowdin project EuphoriaPatchesShader |
 | complementary | Complementary Reimagined/Unbound r5.10 en_US.lang (855 texts shared with EP) | 865 | EminGT |
 | bliss | Bliss 3.0.0 en_us.lang (Modrinth, 1 Jan 2027) | 1,007 | X0nk/Bliss-Shader (pull request) |
 | eclipse | Eclipse unstable e89e6c6 en_us.lang (417 texts shared with Bliss) | 1,118 | Merlin1809/Eclipse-Shader (pull request) |

@@ -16,6 +16,11 @@
   - 26.4 only: Inventory Item Groups 1.7, one text of Simple Config Lib 3.2, and the mark after block sound sets in
     Sound Physics Remastered's lists.
   - Older versions: ViaFabricPlus' description names Bedrock, and InvMove no longer mentions 26.x on 1.21.11 and 1.21.1.
+- **Essential on 26.4 (Essential edition):** Essential's menus are Hungarian there too, as on 26.3. The 26.4 file only had
+  Essential's own language file (key names, notifications) in Hungarian. Now it also has the 678 texts written into
+  Essential's code: settings, the social menu, the wardrobe, pictures, world hosting, notices and messages. The list, its
+  207 classes and the step that adds them after Essential's loader are the same as on 26.3, because these classes hold
+  the same texts in Essential 1.5.3 for 26.3 and for 26.4. (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

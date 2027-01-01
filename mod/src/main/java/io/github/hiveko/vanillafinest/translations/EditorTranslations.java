@@ -4,6 +4,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.server.packs.resources.Resource;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,7 +29,7 @@ import java.util.Map;
  * translates differs from the English one). Modules {@code axiom.editor} and {@code flashback.editor} in
  * {@link ModuleCheck}. See {@link io.github.hiveko.vanillafinest.translations.mixin.editors.EditorLanguageMixin}.
  */
-final class EditorTranslations {
+public final class EditorTranslations {
     private static final Logger LOGGER = LoggerFactory.getLogger("Modpack Translations");
 
     static final class Editor {
@@ -91,6 +92,11 @@ final class EditorTranslations {
     }
 
     /** The mod's English text for this key while its editor is open, or null. */
+    public static void override(String key, CallbackInfoReturnable<String> callback) {
+        String en = english(key);
+        if (en != null) callback.setReturnValue(en);
+    }
+
     static String english(String key) {
         return english(key, EDITORS);
     }

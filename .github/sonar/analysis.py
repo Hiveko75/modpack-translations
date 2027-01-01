@@ -50,7 +50,7 @@ def configure():
         "sonar.sources": ".github,tools,shaders/tools,mod/build.gradle,mod/mc1.21.1/build.gradle,mod/mc1.21.11/build.gradle",
         "sonar.tests": "tests",
         "sonar.java.test.binaries": str(OUTPUT / "26.3" / "test"),
-        "sonar.java.test.libraries": (OUTPUT / "26.3" / "libraries").read_text(),
+        "sonar.java.test.libraries": (OUTPUT / "26.3" / "libraries").read_text() + "," + str(OUTPUT / "mock/*.jar"),
         "sonar.python.coverage.reportPaths": "coverage.xml",
         "sonar.python.version": "3.13,3.14",
         "sonar.java.binaries": str(OUTPUT / "26.3" / "main"),

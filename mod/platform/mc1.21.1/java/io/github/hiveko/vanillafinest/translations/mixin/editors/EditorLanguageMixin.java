@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.hiveko.vanillafinest.translations.EditorEnglish;
+import io.github.hiveko.vanillafinest.translations.EditorTranslations;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,13 +25,11 @@ public abstract class EditorLanguageMixin {
     private static ImmutableMap<String, String> vanillaFinest$editorsEnglish(ImmutableMap<String, String> translations,
                                                                    @Local(argsOnly = true) ResourceManager resourceManager,
                                                                    @Local(argsOnly = true) List<String> languages) {
-        EditorEnglish.onLoad(resourceManager, languages, translations);
-        return translations;
+        return EditorEnglish.onLoad(resourceManager, languages, translations);
     }
 
     @Inject(method = "getOrDefault", at = @At("HEAD"), cancellable = true)
     private void vanillaFinest$editorText(String key, String defaultValue, CallbackInfoReturnable<String> cir) {
-        String en = EditorEnglish.english(key);
-        if (en != null) cir.setReturnValue(en);
+        EditorTranslations.override(key, cir);
     }
 }

@@ -68,6 +68,32 @@ class ToolTests(unittest.TestCase):
                 run_tool(script, *args)
         self.assertEqual(wrong.read_text(encoding="utf8"), "unchanged")
 
+    def test_shader_export(self):
+        dest = self.folder / "editor.lang"
+        # Suppress the independent pack-copy step. Only the test export may be written.
+        with patch.object(Path, "write_bytes"):
+            run_tool("shaders/tools/sync_pack.py", "--crowdin", dest)
+            with self.assertRaises(SystemExit):
+                run_tool("shaders/tools/sync_pack.py", "--crowdin", self.folder / "note.txt")
+        self.assertTrue(dest.read_text(encoding="utf8").strip())
+
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation may require elevation")
+    def test_links_outside_batch(self):
+        destination = self.folder.parent / "other.json"
+        destination.write_text("{}", encoding="utf8")
+        (self.folder / "hu.json").symlink_to(destination)
+        for script in ("tools/check.py", "shaders/tools/check_shader.py"):
+            with self.assertRaisesRegex(SystemExit, "outside batch"):
+                run_tool(script, self.folder)
+        for script, args in [
+            ("tools/check_terms.py", ["--terms", self.folder / "hu.json", self.folder]),
+            ("tools/extract_texts.py", [self.folder, self.folder / "hu.json"]),
+            ("shaders/tools/fix_terms.py", [self.folder / "hu.json"]),
+        ]:
+            with self.assertRaisesRegex(SystemExit, "Unsafe file path"):
+                run_tool(script, *args)
+        self.assertEqual(destination.read_text(encoding="utf8"), "{}")
+
     def test_extract(self):
         with ZipFile(self.folder / "fixture.jar", "w") as archive:
             archive.writestr("assets/demo/lang/en_us.json", '{"name":"Sound"}')
@@ -122,6 +148,21 @@ class InventoryTests(unittest.TestCase):
             self.files.pop()
             with self.assertRaisesRegex(SystemExit, "Inventory mismatch"):
                 verify()
+
+    def test_stale_analysis(self):
+        verify = self.analysis["verify"]
+        with patch.dict(verify.__globals__, {
+                "latest": lambda: {"key": "other", "revision": "stale"},
+                "tracked_files": lambda: ["tools/check.py"]}), patch("time.sleep"):
+            with self.assertRaisesRegex(SystemExit, "No new SonarQube analysis"):
+                verify()
+
+    def test_paginated_inventory(self):
+        inventory = self.analysis["inventory"]
+        def page(endpoint, **params):
+            return {"paging": {"total": 501}, "components": [self.files[params["p"] - 1]]}
+        with patch.dict(inventory.__globals__, {"api": page}):
+            self.assertEqual(len(inventory()), 2)
 
     def test_remote_response(self):
         api = self.analysis["api"]

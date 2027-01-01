@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.client.sounds.WeighedSoundEvents;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import static org.mockito.Mockito.*;
 
 /** Headless checks against each Minecraft classpath, with assertions enabled. */
 public final class TranslationChecks {
@@ -24,6 +29,8 @@ public final class TranslationChecks {
         checkRegistration();
         checkSounds();
         checkSubtitles();
+        checkSoundCache();
+        checkRows();
     }
 
     private static void checkRegistration() {
@@ -114,7 +121,10 @@ public final class TranslationChecks {
         String axiom = "axiom.editorui.mainmenu.file";
         String flashback = "flashback.export_to_video";
         Map<String, String> markers = Map.of(axiom, "File", flashback, "Export");
-        EditorEnglish.onLoad(null, List.of("en_us"), markers);
+        assert EditorEnglish.onLoad(null, List.of("en_us"), markers) == markers;
+        var callback = new CallbackInfoReturnable<String>("getOrDefault", true);
+        EditorTranslations.override(axiom, callback);
+        assert !callback.isCancelled();
         assert EditorEnglish.english(axiom) == null;
         List<String> loaded = new ArrayList<>();
         EditorTranslations.reload(languages, markers, module -> module.equals("flashback.editor"), ns -> {
@@ -146,5 +156,53 @@ public final class TranslationChecks {
         assert EditorTranslations.english("flashback.key", editors) == null;
         editing = false;
         assert EditorTranslations.english("axiom.key", editors) == null;
+    }
+
+    private static void checkSoundCache() {
+        var wind = EsmSoundNames.parse("demo:step.wind");
+        var other = EsmSoundNames.parse("step.other:demo");
+        assert "demo".equals(other.getNamespace());
+        assert "step.other".equals(other.getPath());
+        var missing = EsmSoundNames.parse("demo:missing");
+        var manager = mock(SoundManager.class);
+        var event = mock(WeighedSoundEvents.class);
+        var subtitle = Component.translatable("subtitles.step");
+        when(event.getSubtitle()).thenReturn(subtitle);
+        doReturn(List.of(wind, other, missing)).when(manager).getAvailableSounds();
+        when(manager.getSoundEvent(wind)).thenReturn(event);
+        when(manager.getSoundEvent(other)).thenReturn(event);
+        SoundLabels sounds = new SoundLabels(key -> null);
+        assert sounds.fromEvent("demo", "step.wind", false, manager, m -> m.getSoundEvent(wind)).endsWith(" – wind");
+        assert sounds.fromEvent("demo", "step.other", false, manager, m -> m.getSoundEvent(other)).endsWith(" – other");
+        verify(manager).getAvailableSounds();
+        assert sounds.fromEvent("demo", "missing", false, manager, m -> null) == null;
+
+        var reloaded = mock(SoundManager.class);
+        doReturn(List.of(wind)).when(reloaded).getAvailableSounds();
+        when(reloaded.getSoundEvent(wind)).thenReturn(event);
+        assert subtitle.getString().equals(sounds.fromEvent("demo", "step.wind", false, reloaded, m -> event));
+        verify(reloaded).getAvailableSounds();
+    }
+
+    private static void checkRows() {
+        var row = mock(AbstractWidget.class);
+        var message = Component.literal("demo:wind");
+        when(row.getMessage()).thenReturn(message);
+        try (var blocks = mockStatic(EsmBlockNames.class); var sounds = mockStatic(EsmSoundNames.class)) {
+            blocks.when(() -> EsmBlockNames.shown("demo:wind")).thenReturn("demo:wind");
+            sounds.when(() -> EsmSoundNames.name("demo:wind")).thenReturn("Szél");
+            SoundLabels.translateWidget(row);
+            verify(row).setMessage(Component.literal("Szél").withStyle(message.getStyle()));
+            verify(row).setTooltip(any());
+            blocks.when(() -> EsmBlockNames.shown("demo:wind")).thenReturn("Block");
+            SoundLabels.translateWidget(row);
+            verify(row).setMessage(Component.literal("Block").withStyle(message.getStyle()));
+            verify(row).setTooltip(any());
+        }
+        var incompatible = mock(AbstractWidget.class);
+        when(incompatible.getMessage()).thenThrow(new IllegalStateException("missing row"));
+        SoundLabels.translateWidget(incompatible);
+        SoundLabels.translateWidget(incompatible);
+        verify(incompatible, never()).setMessage(any());
     }
 }

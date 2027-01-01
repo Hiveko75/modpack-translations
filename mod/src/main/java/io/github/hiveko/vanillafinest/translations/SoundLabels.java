@@ -22,8 +22,8 @@ public final class SoundLabels {
         this.lookup = lookup;
     }
 
-    private static boolean failed;
-    private static boolean warned;
+    private static boolean failed = false;
+    private static boolean warned = false;
 
     public static void translateWidget(Object row) {
         if (failed || !(row instanceof AbstractWidget widget)) return;
@@ -167,10 +167,14 @@ public final class SoundLabels {
         SoundLabels labels = new SoundLabels(key -> lang.has(key) ? lang.getOrDefault(key, key) : null);
         String built = labels.built(ns, path);
         if (built != null) return built;
-        SoundManager manager = Minecraft.getInstance().getSoundManager();
+        return labels.fromEvent(ns, path, useFallback, Minecraft.getInstance().getSoundManager(), event);
+    }
+
+    String fromEvent(String ns, String path, boolean useFallback, SoundManager manager,
+                     Function<SoundManager, WeighedSoundEvents> event) {
         WeighedSoundEvents sound = event.apply(manager);
         Component subtitle = sound == null ? null : sound.getSubtitle();
-        return labels.subtitle(ns, path, subtitle, useFallback, key -> uses(manager, key));
+        return subtitle(ns, path, subtitle, useFallback, key -> uses(manager, key));
     }
 
     /** How many sounds use this subtitle key (counted once per sound reload). */

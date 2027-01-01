@@ -144,7 +144,7 @@
   "minihud.config.generic.comment.hudAlignment": "Az infósoros HUD igazítása",
   "minihud.config.generic.comment.hudDataSync": "A Servux HUD Data Sync protokolljával\nkér le különféle infósor-adatokat a szerverről.\nOlyan beállítások használják, mint az \"infoWeather\" és\naz \"infoFurnaceXP\", és lekérhető vele a világ kezdőértéke\nés a kezdőchunkok adatai is, mert ezek nem entitásadatok,\nés nem is a struktúrákhoz tartoznak.",
   "minihud.config.generic.comment.hudDisplayChat": "Az infósorok akkor is látszanak, amikor a csevegő meg van nyitva",
-  "minihud.config.generic.comment.hudDisplayInventory": "Az infósorok akkor is látszanak, amikor egy tárgylista-képernyő meg van nyitva",
+  "minihud.config.generic.comment.hudDisplayInventory": "Az infósorok akkor is látszanak, amikor a felszerelés vagy egy tároló nyitva van",
   "minihud.config.generic.comment.hudStatusEffectsShift": "Eltolja a jobb felső sarokban (TOP_RIGHT) megjelenő\nszövegsorokat, amíg hatások vannak rajtad.\nHa ki van kapcsolva, a hatások ikonjai\neltakarhatják a jobb felső sarok szövegét.\nKülönleges esetekre való, amikor egy\nGUI- vagy felszerelésmod máshová teszi\na vanilla hatásikonokat.",
   "minihud.config.generic.comment.infoLinesUsesNbt": "Az infósorok adatai szigorúan a nyers NBT-adatokból származnak.\nEz segít a más modokkal való kompatibilitásban,\nmert KIZÁRÓLAG a megkapott NBT-címkékre támaszkodik.",
   "minihud.config.generic.comment.inventoryPreview": "A tárolóelőnézet billentyűje",

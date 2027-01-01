@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reworded 18 mod texts after reading the term warnings of the whole pack. The pause screen is "játékmenü" as in the
+  game (Flashback, Simple Music Control, Essential) and raids are "roham" (Essential, Gnetum). One or two texts each
+  in Leawind's Third Person, Litematica, Tweakeroo, Atmospherics and MiniHUD. The term list knows "main hand" now.
 - Dungeons and Taverns on 1.21.1 now asks players to find the End castle and ship.
   Piglin advancement titles on 1.21.1 and 1.21.11 follow their respective versions.
   The two remnant names follow the English labels on 1.21.11, 26.1.2 and 26.2.

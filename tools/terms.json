@@ -1523,6 +1523,19 @@
         "block.minecraft.torch"
       ]
     },
+    "main hand": {
+      "en": "\\bmain[ -]?hand\\b",
+      "game": [
+        "options.mainHand"
+      ],
+      "_note": "The game's Main Hand option (Domináns kéz). The extra Hungarian form lets inflected forms pass (domináns kezedben).",
+      "extra": {
+        "hu_hu": [
+          "domináns kéz",
+          "domináns kez"
+        ]
+      }
+    },
     "off hand": {
       "en": "\\boff[ -]?hand\\b",
       "game": [],

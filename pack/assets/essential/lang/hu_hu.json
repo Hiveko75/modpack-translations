@@ -23,7 +23,7 @@
   "gamerule.commandBlockOutput.description": "A parancsblokkok kimenete megjelenik az adminok chatjében.",
   "gamerule.commandBlocksEnabled.description": "A parancsblokkok végrehajtják a parancsokat.",
   "gamerule.disableElytraMovementCheck.description": "Kikapcsolja a csalásvédelmet, így a kitinszárny nem rángatózik.",
-  "gamerule.disableRaids.description": "Nincsenek falusi rajtaütések.",
+  "gamerule.disableRaids.description": "Nincsenek rohamok a falvak ellen.",
   "gamerule.doDaylightCycle.description": "Telik a napszak.",
   "gamerule.doFireTick.description": "A tűz terjed és elpusztítja a blokkokat.",
   "gamerule.doImmediateRespawn.description": "A játékosok azonnal újraszületnek, a halálképernyő nélkül.",

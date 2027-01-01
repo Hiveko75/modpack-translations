@@ -166,7 +166,7 @@
   "screen.ambientfog.cloud.layer_length.slider": "Felhőréteg hossza: %s",
   "screen.ambientfog.cloud.layer_length.desc": "A felhők mérete a függőleges tengely mentén (0.5..3.0)",
   "screen.ambientfog.cloud.layer_fade": "Felhőréteg szélének halványulása",
-  "screen.ambientfog.cloud.layer_fade.slider": "Szél halványulása: %s",
+  "screen.ambientfog.cloud.layer_fade.slider": "Réteg szélének halványulása: %s",
   "screen.ambientfog.cloud.layer_fade.desc": "A felhőréteg alsó szélének elhalványulása (0..0.95)",
   "screen.ambientfog.cloud.layers.tab.primary": "Elsődleges réteg",
   "screen.ambientfog.cloud.layers.tab.second": "Második réteg",

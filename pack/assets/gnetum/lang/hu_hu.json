@@ -55,7 +55,7 @@
   "gnetum.config.element.debug_overlay": "Debugfelület (F3)",
   "gnetum.config.element.air_bar.tooltip": "A víz alatt fogyó buborékok.",
   "gnetum.config.element.info_bar.tooltip": "Az eszköztár feletti csík: a tapasztalatcsík, a lokátorcsík vagy lovaglás közben az ugráscsík.",
-  "gnetum.config.element.boss_bar.tooltip": "A főellenségek (Ender-sárkány, Sorvasztó) életerőcsíkja; a rajtaütések és a /bossbar csíkjai is ide tartoznak.",
+  "gnetum.config.element.boss_bar.tooltip": "A főellenségek (Ender-sárkány, Sorvasztó) életerőcsíkja; a rohamok és a /bossbar csíkjai is ide tartoznak.",
   "gnetum.config.element.xaerohud.hud": "Minitérkép",
   "gnetum.config.element.xaerohud.hud.tooltip": "Xaero minitérképe és a hozzá tartozó kijelzések (koordináták, útpontok).",
   "gnetum.config.element.info_bar_foreground": "Infósáv előtere",

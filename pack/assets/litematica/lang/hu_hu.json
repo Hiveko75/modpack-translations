@@ -113,7 +113,7 @@
   "litematica.config.generic.comment.materialListContainerScanBundles": "A batyuk is bekerülnek az átnézésbe a §bmaterialListContainerScan§r használatakor",
   "litematica.config.generic.comment.materialListContainerScanShulkers": "A shulkerdobozok is bekerülnek az átnézésbe a §bmaterialListContainerScan§r használatakor",
   "litematica.config.generic.comment.materialListCountEnderCache": "Az anyaglistához az elérhető tárgyak számolásakor\na gyorsítótárazott Enderládád tartalmát is beolvassa.\nEhhez be kell kapcsolni a MaLiLib §denableChestDataTracker§r beállítását.",
-  "litematica.config.generic.comment.materialListIgnoreItemFrameItems": "A tárgykeretekben lévő tárgyak kimaradnak,\nde maga a tárgykeret bekerül az anyaglistába",
+  "litematica.config.generic.comment.materialListIgnoreItemFrameItems": "Az eszközkeretekben lévő tárgyak kimaradnak,\nde maga az eszközkeret bekerül az anyaglistába",
   "litematica.config.generic.comment.materialListIgnoreState": "Ha be van kapcsolva, a pontos blokkállapot nem számít, csak a blokk típusának kell egyeznie",
   "litematica.config.generic.comment.materialListRecipeDetails": "Ha be van kapcsolva, az anyaglista nyersanyagai\nhibakeresési szintű receptrészleteket is exportálnak\na receptlépések és az egyszerűsített jelentések mellé.",
   "litematica.config.generic.comment.obfuscateCoordinates": "Elrejti a koordinátákat minden ismert helyen, ahol megjelenhetnének.",

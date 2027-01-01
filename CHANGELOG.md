@@ -3,8 +3,8 @@
 ## Unreleased
 
 - Removed the Hungarian texts of Client Tweaks (127) and Reach Behind (34) and their two Mod Menu descriptions.
-  None of the six packs ships these mods any more. The settings texts of Reach Behind in the mod's code and the two
-  Client Tweaks texts of the Colourful Containers add-on are still there.
+  None of the six packs ships these mods any more. The 13 settings texts of Reach Behind in the mod's code texts
+  (26.3 and 26.4) are out as well. The two Client Tweaks texts of the Colourful Containers add-on are still there.
 - Reworded 18 mod texts after reading the term warnings of the whole pack. The pause screen is "játékmenü" as in the
   game (Flashback, Simple Music Control, Essential) and raids are "roham" (Essential, Gnetum). One or two texts each
   in Leawind's Third Person, Litematica, Tweakeroo, Atmospherics and MiniHUD. The term list knows "main hand" now.

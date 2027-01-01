@@ -70,7 +70,7 @@ Where a word is not listed, rule 2 applies. Decisions are dated where it helps t
 | Preset | Előbeállítás (the game's world presets: Minta). A look in Euphoria Patches (lava, portal, aurora colours): "… stílusa", "… színsémája" |
 | Profile / Mode / Style / Condition | Profil / mód / stílus / Feltétel |
 | Set by Style / Set by DQ (Detail Quality) | Stílus szerint / Részletesség szerint |
-| Potato / Very Low / Low / Medium / High / Very High / Ultra | Minimális / Nagyon alacsony / Alacsony / Közepes / Magas / Nagyon magas / Ultra (never "Krumpli") |
+| Potato / Very Low / Low / Medium / High / Very High / Ultra | Minimális / Nagyon alacsony / Alacsony / Közepes / Magas / Nagyon magas / Ultra (never "Krumpli"). Where the list also has a Minimum, as the thread profiles of Litematica and MiniHUD (Maximum / Default / Minimum / Potato), Minimum is Minimális and Potato is "Gyenge gépekhez" (1 Jan 2027) |
 | Information / Credits / FAQ / Page 2 | Információ / Közreműködők / Gyakori kérdések / 2. oldal |
 | Tooltip | leírás (of an item: tárgyleírás) |
 | Key binding | billentyű, gyorsbillentyű |
@@ -196,7 +196,7 @@ buttons only (tooltips: égbolt, or "egyéni égbolt" for a resource pack's or m
 | Pixelated / Pixelation / Dithering | pixeles / pixelesítés / pixelkeverés (switch "Pixelkeverés (Dithering)") |
 | Posterization / Halftone / Scanline / Palette | poszterizálás / féltónus / képsorok / paletta |
 | Grayscale / Monochrome | szürkeárnyalatos / egyszínű |
-| Letterbox / Aspect ratio | fekete sávok / képarány |
+| Letterbox / Aspect ratio | fekete sávok (the bars); Euphoria Patches' Letterboxes menu and its switch: Szélesvásznú kép (3 Dec) / képarány |
 | Glitch / Static noise / Speed lines / Shockwave | képhiba / képzaj / sebességvonalak / lökéshullám |
 | Curvature / Curved display / Heat distortion | görbület (világ görbülete) / ívelt kijelző / hőremegés |
 | Silhouette / Watermark | sziluett / vízjel |
@@ -242,17 +242,25 @@ Settings). They are also sent to the shaders' developers, so they must be right 
 - Values that aren't text (hex colours, numbers, ids) are returned unchanged. Touch nothing outside the batch folder.
 
 ## Open questions (Hiveko)
-- Nine Euphoria Patches menus share their name with their switch but have no "beállításai" (Ender-sugarak,
-  End-villanások, End csillagai, Fekete lyuk, End csillagköde, Sebességvonalak, Fekete sávok, Lencse becsillanása,
-  Lökéshullám); left as they are.
+None open.
+
+Closed on 1 Jan 2027 (Hiveko: "leave nine names"): nine Euphoria Patches menus share their name with their switch
+and stay without "beállításai" (Ender-sugarak, End-villanások, End csillagai, Fekete lyuk, End csillagköde,
+Sebességvonalak, Szélesvásznú kép, Lencse becsillanása, Lökéshullám). The rule for "X Settings" above already says
+so: in the menu layout of Euphoria Patches 1.11.8 none of these switches stands beside its menu button (eight are
+the first switch inside the menu, the End-villanások switch is on another screen), and with "beállításai" the names
+would be 1.2 to 1.8 times the English length.
 
 ## Texts that don't follow the rules yet (found 17 Dec)
 Both were put right on 1 Jan 2027:
 - "képpont" for pixel in the pack's mod texts is now pixel everywhere (13 texts of 11 mods, and the Sodium text for
   1.21.11 in `overrides/hu_hu.json`).
-- Litematica's thread profile "potato" was "Krumpli". It is "Gyenge gép" now, not Minimális, because the level above
-  it, Minimum, is already "Minimális" there and potato is the one below it, for weak computers (Claude's choice;
-  Hiveko has not confirmed it).
+- Litematica's thread profile "potato" was "Krumpli". It is "Gyenge gépekhez" now, the word MiniHUD's same profile
+  already had, and not Minimális, because the level above it, Minimum, is already "Minimális" in both mods
+  (Claude's choice of word; Hiveko has not confirmed it).
+
+Seen on 1 Jan 2027, left as it is: All Mob Heads' potato mobs ("Snapshot 2024 Potatoes") are "Krumplis méh",
+"Krumplik" and so on in 17 data pack texts, while the game's crop is "Burgonya".
 
 ## Merged on 17 Dec
 Where the old files disagreed, the later decision is kept (and is what the translated files already use):

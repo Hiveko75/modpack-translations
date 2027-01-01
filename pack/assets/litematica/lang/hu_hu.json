@@ -1101,7 +1101,7 @@
   "litematica.label.pm_thread_profile.default": "Alap",
   "litematica.label.pm_thread_profile.max": "Maximális",
   "litematica.label.pm_thread_profile.min": "Minimális",
-  "litematica.label.pm_thread_profile.potato": "Gyenge gép",
+  "litematica.label.pm_thread_profile.potato": "Gyenge gépekhez",
   "litematica.label.yes": "igen",
   "litematica.message.added_selection_box": "Új kijelölődoboz hozzáadva itt: %s",
   "litematica.message.area_clear_fail": "§cNem sikerült kiüríteni a terület(ek)et§r",

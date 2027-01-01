@@ -8,7 +8,7 @@
   "text.autoconfig.appleskin.option.showFoodValuesInTooltipAlways.@Tooltip": "Ha igaz, az étel éhség- és telítettségértéke magától megjelenik a tárgyleírásban (a SHIFT nyomva tartása nélkül)",
   "text.autoconfig.appleskin.option.showFoodValuesHudOverlay": "Kézben lévő étel éhségpótlása",
   "text.autoconfig.appleskin.option.showFoodValuesHudOverlay.@Tooltip": "Ha igaz, megmutatja, mennyi éhséget (és ha a showSaturationHudOverlay igaz, telítettséget) pótolna a kezedben tartott étel",
-  "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand": "Fedőrétegek a másik kéz ételéhez",
+  "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand": "Fedőrétegek a másik kézben tartott ételhez",
   "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand.@Tooltip": "Ha igaz, bekapcsolja az éhség, a telítettség és az életerő fedőrétegét a másik kezedben lévő ételhez",
   "text.autoconfig.appleskin.option.showFoodHealthHudOverlay": "Becsült életerő fedőrétege",
   "text.autoconfig.appleskin.option.showFoodHealthHudOverlay.@Tooltip": "Ha igaz, az életerősávon megmutatja, becslés szerint mennyi életerőt pótol az étel",

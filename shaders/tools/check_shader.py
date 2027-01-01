@@ -3,16 +3,26 @@
 
 Usage: python3 -I check_shader.py <batch dir>
 """
-import glob, json, os, re, sys
+from pathlib import Path
+import json, re, sys
 
-d = sys.argv[1]
-inp = json.load(open(os.path.join(d, 'input.json'), encoding='utf-8'))
+batch = Path(sys.argv[1]).resolve(strict=True)
+
+
+def batch_file(name):
+    path = (batch / name).resolve()
+    if not path.is_relative_to(batch):
+        sys.exit(f'Path outside batch: {name}')
+    return path
+
+
+inp = json.loads(batch_file('input.json').read_text(encoding='utf-8'))
 ns = next(iter(inp))
 src = inp[ns]
 out = {}
-for p in sorted(glob.glob(os.path.join(d, 'parts', '*.json'))):
+for p in sorted(batch_file('parts').glob('*.json')):
     try:
-        data = json.load(open(p, encoding='utf-8'))
+        data = json.loads(batch_file(p).read_text(encoding='utf-8'))
     except Exception as e:
         sys.exit(f'ERROR {p} is not valid JSON: {e}')
     for n, keys in data.items():
@@ -60,7 +70,7 @@ for k, info in src.items():
 extra = [k for k in out if k not in src]
 for k in extra:
     errors.append(f'{k}: not in input.json')
-json.dump({ns: {k: out[k] for k in src if k in out}}, open(os.path.join(d, 'hu.json'), 'w', encoding='utf-8'),
+json.dump({ns: {k: out[k] for k in src if k in out}}, batch_file('hu.json').open('w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 for e in errors[:80]:
     print('ERROR', e)

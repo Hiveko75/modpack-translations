@@ -27,8 +27,9 @@ public final class Texts {
      * each value goes): the translation with the same values in place of %s or %1$s, %2$s.
      */
     public static String concat(String result, String recipe, String key) {
-        String template = Language.getInstance().getOrDefault(key, null);
-        if (template == null) return result;
+        Language language = Language.getInstance();
+        if (!language.has(key)) return result;
+        String template = language.getOrDefault(key, result);
         Matcher m = RECIPES.computeIfAbsent(recipe, Texts::compile).matcher(result);
         if (!m.matches()) return result;
         String[] values = new String[m.groupCount()];

@@ -20,6 +20,9 @@ sourceSets.main {
 }
 
 
+// Keep the Minecraft-specific compile dependencies reproducible.
+configurations.compileClasspath.resolutionStrategy.activateDependencyLocking()
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()

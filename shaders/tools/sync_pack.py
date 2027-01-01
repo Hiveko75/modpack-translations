@@ -26,6 +26,8 @@ for folder, source in SOURCES.items():
         print('updated', out.relative_to(ROOT))
 if '--crowdin' in sys.argv:
     dest = pathlib.Path(sys.argv[sys.argv.index('--crowdin') + 1])
+    if dest.suffix.lower() != '.lang' or dest.is_symlink():
+        sys.exit('Expected a regular .lang output file')
     extra = {l.strip() for l in (ROOT / 'shaders/euphoria-patches/extra_keys.txt').read_text(encoding='utf-8').splitlines()
              if l.strip() and not l.startswith('#')}
     lines = (ROOT / 'shaders/euphoria-patches/hu_HU.lang').read_text(encoding='utf-8').split('\n')

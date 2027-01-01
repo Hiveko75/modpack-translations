@@ -2,8 +2,6 @@ package io.github.hiveko.vanillafinest.translations;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
@@ -30,7 +28,6 @@ import net.minecraft.resources.ResourceLocation;
  */
 public final class EsmSoundNames {
     private static final String P = "modpack-translations.esm.";
-    private static final Pattern NUMBERED = Pattern.compile("^(.*?)(\\d+)$");
     private static Map<String, Integer> subtitleUses;
     private static SoundManager countedFor;
 
@@ -83,9 +80,10 @@ public final class EsmSoundNames {
         }
         if (ns.equals("minecraft")) return minecraftName(lang, path);
         if (ns.equals("ambientsounds")) {
-            Matcher m = NUMBERED.matcher(path);
-            String base = m.matches() ? m.group(1) : path;
-            String number = m.matches() ? " " + m.group(2) : "";
+            int end = path.length();
+            while (end > 0 && path.charAt(end - 1) >= '0' && path.charAt(end - 1) <= '9') end--;
+            String base = path.substring(0, end);
+            String number = end == path.length() ? "" : " " + path.substring(end);
             String key = P + "sound.ambientsounds." + (base.endsWith("-") || base.endsWith("_") ? base.substring(0, base.length() - 1) : base);
             if (lang.has(key)) return lang.getOrDefault(key, key) + number;
         }

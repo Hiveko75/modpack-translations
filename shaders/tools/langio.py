@@ -1,15 +1,16 @@
 """Read/write Iris shader .lang files keeping each line's layout."""
 import re
 from pathlib import Path
-LINE = re.compile(r'^(\s*)([^#=\s][^=]*?)(\s*=[ \t]*)(.*)$')
 
 def parse(path):
     """Returns list of (raw_line, key or None, prefix, value)."""
     out = []
     for raw in Path(path).read_text(encoding='utf-8', errors='replace').split('\n'):
-        m = LINE.match(raw)
-        if m and not raw.lstrip().startswith('#'):
-            out.append((raw, m.group(2).strip(), m.group(1) + m.group(2) + m.group(3), m.group(4)))
+        key, separator, tail = raw.partition('=')
+        key = key.strip()
+        if separator and key and not key.startswith('#'):
+            value = tail.lstrip(' \t')
+            out.append((raw, key, raw[:len(raw) - len(value)], value))
         else:
             out.append((raw, None, None, None))
     return out

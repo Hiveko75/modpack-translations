@@ -18,6 +18,12 @@ sourceSets.main {
     resources.srcDirs += ["platform/mc${mc}/resources"]
 }
 
+// Keep the Minecraft-specific compile dependencies reproducible.
+configurations.compileClasspath.resolutionStrategy.activateDependencyLocking()
+if (mc != project.mc_default) {
+    dependencyLocking.lockFile = file("gradle-${mc}.lockfile")
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${v.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${v.loader_version}"

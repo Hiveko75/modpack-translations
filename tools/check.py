@@ -2,20 +2,30 @@
 Merges <batch dir>/parts/*.json (each {"namespace": {"key": "Hungarian text"}}) into <batch dir>/hu.json,
 then compares it with input.json: every key present, no extra keys, same placeholders (%s, %1$s, %d, %%, {0},
 {}), same § formatting codes, same number of line breaks.  Errors must be fixed; warnings are worth a look."""
-import json, re, sys, os, glob, collections
-d = sys.argv[1]
-inp = json.load(open(os.path.join(d, 'input.json'), encoding='utf-8'))
+from pathlib import Path
+import json, re, sys, collections
+batch = Path(sys.argv[1]).resolve(strict=True)
+
+
+def batch_file(name):
+    path = (batch / name).resolve()
+    if not path.is_relative_to(batch):
+        sys.exit(f'Path outside batch: {name}')
+    return path
+
+
+inp = json.loads(batch_file('input.json').read_text(encoding='utf-8'))
 out = {}
-parts = sorted(glob.glob(os.path.join(d, 'parts', '*.json')))
+parts = sorted(batch_file('parts').glob('*.json'))
 for p in parts:
-    try: part = json.load(open(p, encoding='utf-8'))
+    try: part = json.loads(batch_file(p).read_text(encoding='utf-8'))
     except Exception as e: sys.exit(f'ERROR {p} is not valid JSON: {e}')
     for ns, keys in part.items():
         if not isinstance(keys, dict): sys.exit(f'ERROR {p}: "{ns}" must map keys to texts')
         out.setdefault(ns, {}).update(keys)
-if not parts and os.path.exists(os.path.join(d, 'hu.json')):
-    out = json.load(open(os.path.join(d, 'hu.json'), encoding='utf-8'))
-ARG = re.compile(r'%(?:(\d+)\$)?([-#+ 0,(]*\d*(?:\.\d+)?)([a-zA-Z%])')
+if not parts and batch_file('hu.json').is_file():
+    out = json.loads(batch_file('hu.json').read_text(encoding='utf-8'))
+ARG = re.compile(r'%(?:(\d+)\$)?([-#+ ,(0]*(?:[1-9]\d*)?(?:\.\d+)?)([a-zA-Z%])')
 BRACE = re.compile(r'\{[^{}\s]*\}')
 TAG = re.compile(r'</?[A-Za-z_]*(?: [^<>]*)?>')
 SECT = re.compile(r'§[0-9a-fk-orA-FK-OR]')
@@ -65,7 +75,7 @@ for ns, keys in out.items():
     for k in keys:
         if k not in inp.get(ns, {}): errors.append(f'extra key (not in input.json): {ns} / {k}')
 if parts:
-    json.dump(out, open(os.path.join(d, 'hu.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(out, batch_file('hu.json').open('w', encoding='utf-8'), ensure_ascii=False, indent=1)
 done = sum(1 for ns, keys in inp.items() for k in keys if k in out.get(ns, {}))
 print(f'{done}/{total} translated, {len(errors)} errors, {len(warnings)} warnings')
 for e in errors[:80]: print('ERROR', e)

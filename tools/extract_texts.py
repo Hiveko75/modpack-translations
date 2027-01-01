@@ -1,6 +1,10 @@
 import zipfile, io, json, sys, os, re
 from collections import defaultdict
-jdir = sys.argv[1]; out = sys.argv[2]
+from pathlib import Path
+jdir = sys.argv[1]
+out = Path(sys.argv[2])
+if out.suffix.lower() != '.json' or out.is_symlink():
+    sys.exit('Expected a regular JSON output file')
 data = defaultdict(lambda: {"en": {}, "hu": {}, "jars": set()})
 def load(b):
     t = b.decode('utf-8-sig', errors='replace')
@@ -28,6 +32,6 @@ for f in sorted(os.listdir(jdir)):
     if not f.endswith('.jar'): continue
     scan(zipfile.ZipFile(os.path.join(jdir, f)), f)
 res = {ns: {"en": v["en"], "hu": v["hu"], "jars": sorted(v["jars"])} for ns, v in sorted(data.items())}
-json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1)
+json.dump(res, out.open('w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = sum(len(v['en']) for v in res.values()); miss = sum(len([k for k in v['en'] if k not in v['hu']]) for v in res.values())
 print(len(res), 'namespaces', tot, 'en', miss, 'missing')

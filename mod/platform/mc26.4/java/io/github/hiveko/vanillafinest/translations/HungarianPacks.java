@@ -63,11 +63,10 @@ public class HungarianPacks implements ClientModInitializer {
         }
         ModContainer mod = loader.getModContainer(VanillaFinestTranslations.MOD_ID).orElseThrow();
         registered = register(mod, MAIN, "Hungarian Translations", PackActivationType.DEFAULT_ENABLED);
-        boolean ok = registered
-                & register(mod, COLOURFUL_CONTAINERS, "Colourful Containers Fixes", PackActivationType.NORMAL)
-                & register(mod, AXIOM_EDITOR, "Hungarian Translations - Axiom Editor", PackActivationType.NORMAL)
-                & register(mod, FLASHBACK_EDITOR, "Hungarian Translations - Flashback Editor", PackActivationType.NORMAL);
-        if (ok) VanillaFinestTranslations.LOGGER.info("Built-in resource packs registered (Hungarian Translations, two Hungarian add-ons, Colourful Containers Fixes)");
+        boolean containers = register(mod, COLOURFUL_CONTAINERS, "Colourful Containers Fixes", PackActivationType.NORMAL);
+        boolean axiom = register(mod, AXIOM_EDITOR, "Hungarian Translations - Axiom Editor", PackActivationType.NORMAL);
+        boolean flashback = register(mod, FLASHBACK_EDITOR, "Hungarian Translations - Flashback Editor", PackActivationType.NORMAL);
+        if (registered && containers && axiom && flashback) VanillaFinestTranslations.LOGGER.info("Built-in resource packs registered (Hungarian Translations, two Hungarian add-ons, Colourful Containers Fixes)");
     }
 
     private static boolean register(ModContainer mod, String path, String name, PackActivationType activation) {
@@ -90,8 +89,12 @@ public class HungarianPacks implements ClientModInitializer {
         List<String> out = new ArrayList<>();
         Minecraft mc = Minecraft.getInstance();
         if (mc != null) {
-            if (mc.getLanguageManager() != null) out.add(mc.getLanguageManager().getSelected());
-            else if (mc.options != null) out.add(mc.options.languageCode);
+            // The client can still be constructing its language manager during pack registration.
+            java.util.Optional.ofNullable(mc.getLanguageManager()).ifPresentOrElse(
+                    manager -> out.add(manager.getSelected()),
+                    () -> {
+                        if (mc.options != null) out.add(mc.options.languageCode);
+                    });
         }
         if (FabricLoader.getInstance().isModLoaded("languagereload")) {
             try {

@@ -11,7 +11,8 @@ pack/assets/<namespace>/lang/hu_hu.json (existing entries are replaced), and the
 from goes into source/<minecraft version>/en_us.json, so a later mod update can show which English texts
 changed. Review items (a mod's own Hungarian that was improved) go in only when the new text differs.
 """
-import json, os, sys, subprocess
+import json, os, re, sys, subprocess
+from pathlib import Path
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
@@ -19,18 +20,37 @@ into = 'pack'
 if args[:1] == ['--into']:
     into, args = args[1].rstrip('/'), args[2:]
 version, dirs = args[0], args[1:]
-src_file = os.path.join(root, 'source', version, 'en_us.json')
+if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', version):
+    sys.exit('Expected a Minecraft version number')
+if into != 'pack' and not re.fullmatch(r'addons/[a-z0-9_-]+', into):
+    sys.exit('Expected pack or addons/<name>')
+
+
+def repository_file(folder, *parts):
+    base = Path(root, folder)
+    path = base.joinpath(*parts).resolve()
+    if not path.is_relative_to(base):
+        sys.exit(f'Path outside {folder}: {path}')
+    return path
+
+
+src_file = repository_file('source', version, 'en_us.json')
 source = json.load(open(src_file, encoding='utf-8')) if os.path.exists(src_file) else {}
 added = {}
-for d in dirs:
+for directory in dirs:
+    d = Path(directory).resolve(strict=True)
+    if not d.is_dir() or any((d / name).is_symlink() for name in ('input.json', 'hu.json')):
+        sys.exit(f'Invalid batch directory: {d}')
     try:
-        subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'check.py'), d],
+        subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'check.py'), '.'], cwd=d,
                       stdout=subprocess.DEVNULL, check=True)
     except subprocess.CalledProcessError:
         sys.exit(f'{d}: check.py reports errors, fix them first')
-    inp = json.load(open(os.path.join(d, 'input.json'), encoding='utf-8'))
-    hu = json.load(open(os.path.join(d, 'hu.json'), encoding='utf-8'))
+    inp = json.loads((d / 'input.json').read_text(encoding='utf-8'))
+    hu = json.loads((d / 'hu.json').read_text(encoding='utf-8'))
     for ns, keys in inp.items():
+        if not re.fullmatch(r'[a-z0-9_.-]+', ns) or ns in ('.', '..'):
+            sys.exit(f'Invalid namespace: {ns}')
         for k, item in keys.items():
             text = hu[ns][k]
             if item.get('review') and text == item.get('current'):
@@ -39,7 +59,7 @@ for d in dirs:
             source.setdefault(ns, {})[k] = item['en']
 total = 0
 for ns, keys in sorted(added.items()):
-    f = os.path.join(root, into, 'assets', ns, 'lang', 'hu_hu.json')
+    f = repository_file(into, 'assets', ns, 'lang', 'hu_hu.json')
     os.makedirs(os.path.dirname(f), exist_ok=True)
     cur = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     cur.update(keys)

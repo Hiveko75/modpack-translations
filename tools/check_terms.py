@@ -29,7 +29,10 @@ WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
 
 
 def load_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    source = Path(path)
+    if source.suffix.lower() != ".json" or not source.is_file():
+        sys.exit(f"Expected a JSON file: {path}")
+    return json.loads(source.read_text(encoding="utf-8"))
 
 
 def md_lines(path):

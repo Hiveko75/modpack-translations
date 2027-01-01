@@ -84,7 +84,7 @@ public final class ShaderMenuTexts {
         if (pack == null || language == null) return NONE;
         Map<String, String> extra;
         try {
-            extra = read(pack, language.toLowerCase(Locale.ROOT));
+            extra = read(Minecraft.getInstance(), pack, language.toLowerCase(Locale.ROOT));
         } catch (RuntimeException e) {
             LOGGER.warn("Shader menu texts: could not read the texts for {}: {}", pack, e.toString());
             return NONE;
@@ -102,8 +102,7 @@ public final class ShaderMenuTexts {
         return extra;
     }
 
-    private static Map<String, String> read(String pack, String language) {
-        Minecraft minecraft = Minecraft.getInstance();
+    private static Map<String, String> read(Minecraft minecraft, String pack, String language) {
         if (minecraft == null) return new HashMap<>();
         ResourceManager resources = minecraft.getResourceManager();
         String folder = folderFor(resources, pack);

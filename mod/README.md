@@ -97,7 +97,7 @@ texts differently (drop chances, rename hints, category names); these have keys 
 `assets/vanilla_finest/lang/en_us.json` with each key's own English, so an English game with Hungarian as the
 second language (Language Reload) stays English.
 
-## Extreme Sound Muffler module (needs Extreme Sound Muffler 4.06; 26.3)
+## Extreme Sound Muffler module (any Extreme Sound Muffler version; all versions)
 
 The Blocks list shows block names in the game's language. ESM names each block once, when it first fills its
 block cache, and saves that cache, so the names stayed in the language of that first start (English on a new

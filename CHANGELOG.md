@@ -43,6 +43,12 @@
   older versions also got the English file for these keys that 26.3 and 26.4 have, so an English game with Hungarian
   as the second language keeps these texts English. (Added on 1 January, after the 1.2.0 files.)
 - **Enderman:** three All Mob Heads texts said "bevégző"; they now use the game's word, Enderman.
+- **Extreme Sound Muffler on the older versions:** its block and sound lists use the game's language on 26.2, 26.1.2,
+  1.21.11 and 1.21.1 too, and the search field finds those names. The code was only in 26.3 and 26.4, while the names
+  were already in every file. The older packs have Extreme Sound Muffler 4.04, 4.05 and 4.07, which build their lists
+  and their search like 4.06. A few sounds keep their id there because the game has no subtitle for them: 105 on
+  1.21.1 (99 of them the blocks' "fall" sounds), two riding sounds on the other three. (Added on 1 January, after
+  the 1.2.0 files.)
 
 ## 1.1.0
 

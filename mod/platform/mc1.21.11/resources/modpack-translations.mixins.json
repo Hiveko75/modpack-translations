@@ -8,6 +8,8 @@
     "iris.ShaderMenuTextsMixin",
     "texts.HardcodedTextsMixin",
     "gnetum.GnetumSodiumPageMixin",
+    "esm.EsmSliderMixin",
+    "esm.EsmSearchMixin",
     "datapacktexts.DisplayInfoMixin",
     "datapacktexts.SystemChatPacketMixin",
     "datapacktexts.ActionBarPacketMixin",

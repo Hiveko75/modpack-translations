@@ -1,57 +1,139 @@
-name: GitGuardian public commit range
+name: GitGuardian account history
 on:
   workflow_dispatch:
     inputs:
       repository_id:
-        description: Numeric ID of a public Hiveko75 repository
+        description: Public numeric ID or private-01 through private-17
         type: string
         required: true
       base:
-        description: Exclusive ancestor SHA
+        description: Exclusive ancestor or FULL for all history reachable from head. Use a digest for private commits.
         type: string
         required: true
       head:
-        description: Inclusive branch tip SHA
+        description: Current branch tip SHA for public targets or SHA256(id:sha) for private targets
         type: string
         required: true
 
 permissions: {}
 jobs:
   scan:
-    if: github.repository == 'Hiveko75/modpack-translations' && github.ref == 'refs/heads/account-range-checks' && github.actor == 'Hiveko75'
+    if: >-
+      github.repository_id == '1471174030' &&
+      github.repository == 'Hiveko75/modpack-translations' &&
+      github.ref == 'refs/heads/account-range-checks' &&
+      github.actor_id == '211469216' && github.triggering_actor == 'Hiveko75'
+    environment: gitguardian-private
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
-      - name: Verify the owner, visibility and commit range
-        id: scope
-        shell: bash
+      - name: Validate the target and fetch history without a checkout
+        shell: python
         env:
-          ID: ${{ inputs.repository_id }}
+          TARGET: ${{ inputs.repository_id }}
           BASE: ${{ inputs.base }}
-          HEAD_SHA: ${{ inputs.head }}
+          TIP: ${{ inputs.head }}
+          TARGETS: ${{ startsWith(inputs.repository_id, 'private-') && secrets.PRIVATE_SCAN_TARGETS || '' }}
+          READ_TOKEN: ${{ startsWith(inputs.repository_id, 'private-') && secrets.PRIVATE_SCAN_READ_TOKEN || '' }}
         run: |
-          set -euo pipefail
-          [[ "$ID" =~ ^[0-9]+$ && "$BASE" =~ ^[a-f0-9]{40}$ && "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
-          # Anonymous requests only. Never fetch private sources or run target code.
-          repo=$(curl -fsS "https://api.github.com/repositories/$ID" |
-            jq -er --arg id "$ID" 'select((.id|tostring)==$id and .owner.id==211469216 and .visibility=="public" and .archived==false) | .full_name')
-          [[ "$repo" =~ ^Hiveko75/[A-Za-z0-9_.-]+$ ]]
-          git clone --quiet --no-checkout --no-tags "https://github.com/$repo.git" .
-          git branch -r --points-at "$HEAD_SHA" | grep -q 'origin/'
-          git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
-          range="$BASE..$HEAD_SHA"
-          count=$(git rev-list --count "$range")
-          test "$count" -gt 0
-          echo "range=$range" >> "$GITHUB_OUTPUT"
-          echo "$repo $range ($count commits)" >> "$GITHUB_STEP_SUMMARY"
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def require(condition):
+              if not condition:
+                  raise ValueError()
+
+          def prepare():
+              target, base, tip = (os.environ[k] for k in ("TARGET", "BASE", "TIP"))
+              private = target.startswith("private-")
+              pattern = r"[0-9a-f]{64}" if private else r"[0-9a-f]{40}"
+              require(re.fullmatch(pattern, tip) and (base == "FULL" or re.fullmatch(pattern, base)))
+              headers = {"Accept": "application/vnd.github+json"}
+              token = os.environ.pop("READ_TOKEN")
+              targets = os.environ.pop("TARGETS")
+              if private:
+                  require(re.fullmatch(r"private-(0[1-9]|1[0-7])", target))
+                  allow = json.loads(targets)
+                  require(len(allow) == 17 and len({row[1] for row in allow}) == 17)
+                  name, repo_id = allow[int(target[-2:]) - 1]
+                  require(re.fullmatch(r"github_pat_[A-Za-z0-9_]+", token))
+                  headers["Authorization"] = "Bearer " + token
+              else:
+                  repo_id = target
+                  require(not token and not targets)
+              require(re.fullmatch(r"[1-9][0-9]*", repo_id))
+              request = Request("https://api.github.com/repositories/" + repo_id, headers=headers)
+              with build_opener(NoRedirect()).open(request, timeout=30) as response:
+                  info = json.load(response)
+              require(str(info["id"]) == repo_id and info["owner"]["id"] == 211469216)
+              require(info["visibility"] == ("private" if private else "public"))
+              repo = info["full_name"]
+              require(not info["archived"] and not info["disabled"])
+              require(re.fullmatch(r"Hiveko75/[A-Za-z0-9_.-]+", repo))
+              if private:
+                  require(repo == "Hiveko75/" + name)
+
+              # No credentials in URLs, argv, persisted Git config or the scanner container.
+              root = Path(os.environ["RUNNER_TEMP"])
+              work = root / "scan-history"
+              env = {"PATH": os.environ["PATH"], "GIT_TERMINAL_PROMPT": "0",
+                     "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"}
+              if private:
+                  env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                             GIT_CONFIG_VALUE_0="Authorization: Basic " + base64.b64encode(
+                                 ("x-access-token:" + token).encode()).decode())
+              subprocess.run(["git", "-c", "http.followRedirects=false", "clone", "--no-checkout",
+                              "--no-tags", "--no-recurse-submodules", "https://github.com/" + repo + ".git",
+                              str(work)], env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+              def git(*args):
+                  return subprocess.check_output(["git", *args], cwd=work, stderr=subprocess.DEVNULL,
+                                                 text=True).strip()
+
+              def match(commits, expected):
+                  for sha in commits.splitlines():
+                      value = hashlib.sha256(f"{repo_id}:{sha}".encode()).hexdigest() if private else sha
+                      if value == expected and re.fullmatch(r"[0-9a-f]{40}", sha):
+                          return sha
+                  raise ValueError()
+
+              require(git("rev-parse", "--is-shallow-repository") == "false")
+              head = match(git("for-each-ref", "--format=%(objectname)", "refs/remotes/origin/"), tip)
+              scope = head
+              if base != "FULL":
+                  ancestor = match(git("rev-list", head), base)
+                  require(ancestor != head)
+                  scope = ancestor + ".." + head
+              count = int(git("rev-list", "--count", scope))
+              require(count > 0)
+              (root / "scan-range").write_text(scope, encoding="ascii")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(f"Requested {target} from {base} through {tip} ({count} commits)", file=summary)
+
+          try:
+              prepare()
+          except Exception:
+              sys.exit("Target, access or history verification failed. Check the allowlist and revision inputs.")
 
       - name: Scan the selected history with ggshield
         shell: bash
         env:
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
-          RANGE: ${{ steps.scope.outputs.range }}
         run: |
           set -euo pipefail
+          RANGE=$(<"$RUNNER_TEMP/scan-range")
+          [[ "$RANGE" =~ ^[0-9a-f]{40}(\.\.[0-9a-f]{40})?$ ]]
           if [[ -z "$GITGUARDIAN_API_KEY" ]]; then
             echo "::error::Set the GITGUARDIAN_API_KEY Actions secret with scan permission."
             exit 1
@@ -70,7 +152,7 @@ jobs:
           image=gitguardian/ggshield@sha256:d3d524a9c4b8ec938c75f5a2517b1c53805e141d5b57eeedd42ceb402c3285ff
           docker pull "$image"
           result=0
-          docker run --rm --volume "$GITHUB_WORKSPACE:/data:ro" --workdir /data \
+          docker run --rm --volume "$RUNNER_TEMP/scan-history:/data:ro" --workdir /data \
             --env GITGUARDIAN_API_KEY --env GIT_CONFIG_COUNT=1 \
             --env GIT_CONFIG_KEY_0=safe.directory --env GIT_CONFIG_VALUE_0=/data \
             "$image" ggshield secret scan commit-range --all-secrets "$RANGE" \

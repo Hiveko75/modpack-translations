@@ -105,6 +105,26 @@ class ToolTests(unittest.TestCase):
         terms = runpy.run_path(str(ROOT / "tools/check_terms.py"))
         self.assertIn("concepts", terms["load_json"](ROOT / "tools/terms.json"))
 
+    def test_term_matching(self):
+        contains = runpy.run_path(str(ROOT / "tools/check_terms.py"))["contains"]
+        for text, form, lang, expected in [
+            ("A másik kezedben tartott étel", "másik kez", "hu_hu", True),
+            ("A másik gomb a kézikönyvet nyitja", "másik kéz", "hu_hu", False),
+            ("menú de pausa; las reglas del juego", "Menú del juego", "es_es", False),
+            ("Bloc de spéléothème", "Bloc de spéléothème", "fr_fr", True),
+            ("v druhé ruce", "druhé ru", "cs_cz", True),
+            ("La couleur de l'eau", "Eau", "fr_fr", True),
+            ("Kopott rézláda", "Láda", "hu_hu", True),
+            ("Fürödj meg porhóban", "Hó", "hu_hu", True),
+            ("Suche im Kreativinventar", "Inventar", "de_de", True),
+            ("Takarékosság", "Kar", "hu_hu", False),
+            ("§c⚠ Alacsony élettartam", "Élettartam: %s / %s", "hu_hu", True),
+            ("耐久度が低い", "耐久度", "ja_jp", True),
+            ("耐久が低い", "耐久度", "ja_jp", False),
+        ]:
+            with self.subTest(text=text, form=form):
+                self.assertIs(contains(text, form, lang), expected)
+
     def test_shared_import_requires_explicit_replacement(self):
         merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]
         repo = self.folder.parent

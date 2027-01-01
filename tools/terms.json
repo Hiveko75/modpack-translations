@@ -267,7 +267,13 @@
       "en": "\\bimproved fog\\b",
       "game": [
         "options.improvedFog"
-      ]
+      ],
+      "_note": "Polish: the game's Ulepszona mgła in the locative (mgła becomes mgle).",
+      "extra": {
+        "pl_pl": [
+          "Ulepszonej mgle"
+        ]
+      }
     },
     "improved transparency": {
       "en": "\\bimproved transparency\\b",
@@ -307,12 +313,16 @@
       "game": [
         "menu.singleplayer"
       ],
+      "_note": "Hungarian: the game's Egyjátékos mód is the menu button; a singleplayer world is 'egyjátékos világ'.",
       "extra": {
         "cs_cz": [
           "hře jednoho hráče"
         ],
         "uk_ua": [
           "грі наодинці"
+        ],
+        "hu_hu": [
+          "egyjátékos"
         ]
       }
     },
@@ -320,7 +330,13 @@
       "en": "\\bmulti ?player\\b",
       "game": [
         "menu.multiplayer"
-      ]
+      ],
+      "_note": "Hungarian: the game's Többjátékos mód is the menu button; 'többjátékos' alone stands before another noun.",
+      "extra": {
+        "hu_hu": [
+          "többjátékos"
+        ]
+      }
     },
     "video settings": {
       "en": "\\bvideo settings\\b",
@@ -528,7 +544,13 @@
       "game": [
         "selectWorld.gameMode.hardcore",
         "gameMode.hardcore"
-      ]
+      ],
+      "_note": "Czech: the game's Nemilosrdná hra in the locative (hra becomes hře).",
+      "extra": {
+        "cs_cz": [
+          "nemilosrdné hře"
+        ]
+      }
     },
     "allow commands": {
       "en": "\\ballow commands\\b",
@@ -651,9 +673,13 @@
       "game": [
         "menu.shareToLan"
       ],
+      "_note": "Hungarian: 'a LAN-ra megosztott világ' is the game's Megosztás LAN-ra turned into an attribute.",
       "extra": {
         "ko_kr": [
           "LAN 서버로 연"
+        ],
+        "hu_hu": [
+          "LAN-ra megosztott"
         ]
       }
     },
@@ -1964,12 +1990,31 @@
         "block.minecraft.pointed_dripstone",
         "block.minecraft.dripstone_block"
       ],
+      "_note": "The game names only Pointed Dripstone and Dripstone Block. Where those are two words, the bare word from them is accepted for plain 'dripstone'.",
       "extra": {
         "ko_kr": [
           "점적석"
         ],
         "zh_cn": [
           "滴水石"
+        ],
+        "cs_cz": [
+          "krápník"
+        ],
+        "fr_fr": [
+          "spéléothème"
+        ],
+        "pl_pl": [
+          "naciek"
+        ],
+        "pt_br": [
+          "espeleotema"
+        ],
+        "tr_tr": [
+          "damla taş"
+        ],
+        "uk_ua": [
+          "сталактит"
         ]
       }
     },
@@ -2141,6 +2186,23 @@
     ],
     "convenience-tweaks.option.commands_in_hardcore": [
       "cs_cz"
+    ],
+    "_why_phrases": "the five keys below use the game's words for the concept, but apart, in another order (a word between them, a verb form) or in the middle of a compound (Porhóselejtezés), which the check can't follow",
+    "keycaps.fixed.pick_with_data": [
+      "de_de",
+      "tr_tr"
+    ],
+    "litematica.config.hotkeys.comment.pickBlockFirst": [
+      "hu_hu"
+    ],
+    "litematica.config.hotkeys.comment.pickBlockLast": [
+      "hu_hu"
+    ],
+    "text.e4all_minecraft.hostFailed": [
+      "hu_hu"
+    ],
+    "moreculling.config.option.powderSnowCulling": [
+      "hu_hu"
     ]
   }
 }

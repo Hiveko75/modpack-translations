@@ -12,7 +12,14 @@ Use check_english.py separately to enforce active-key coverage.
 Each ordinary input file is a language file named <lang>.json (for example assets/keycaps/lang/de_de.json); a folder is
 searched for them. The English text comes from en_us.json in the same folder. For every text whose English uses a
 concept of terms.json, the translation must contain the game's word for it in that language (or an accepted extra
-form); the match allows word endings, so Polish, Czech, Russian and the like pass with any case ending.
+form).
+
+How a form is matched: a word of the text counts when it starts with the form's word (so any ending passes, as in
+Polish, Czech or Russian, and a compound that starts with it), or when it is a compound that ends with the word and
+a short ending (Hungarian rézláda for Láda, German Kreativinventar for Inventar). A form of several words must stand
+together and in its order; only words under three letters (articles and the like) may stand between them. Words under
+three letters in a form don't count unless it has no other. Colour codes and placeholders such as %s are left out.
+Chinese, Japanese and Korean texts must contain the form as it is written.
 
 ERROR: a banned form (a known wrong word). WARNING: the game's word was not found. Exit code 1 when there is an
 ERROR, so a build can stop on it. Hungarian also follows tools/STYLE.md.
@@ -33,6 +40,9 @@ CJK = ("zh_cn", "zh_tw", "ja_jp", "ko_kr")
 LANG_FILE = re.compile(r"^[a-z]{2,3}_[a-z]{2,3}\.json$")
 # The Helper's welcome pages: welcome.<lang>.md next to the English welcome.md, compared line by line.
 WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
+NOISE = re.compile(r"\u00a7.|%(?:\d+\$)?[a-z]")  # colour codes and placeholders are not words
+LETTERS = re.compile(r"[^\W\d_]+")
+COMPOUND_ENDING = 5  # letters a compound may have after the word it ends with (porhóban: hó + ban)
 
 
 def load_json(path):
@@ -118,17 +128,40 @@ def download_game(version, langs, cache):
     return out
 
 
-def word_stems(term, lang):
-    term = term.lower()
-    if lang in CJK:
-        return [term]
-    words = [w for w in re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", term) if len(w) >= 3]
-    return [w[:max(3, round(len(w) * 0.6))] for w in words] or [term]
+def words_of(text):
+    """The words of a text in lower case, without colour codes and placeholders."""
+    return LETTERS.findall(NOISE.sub(" ", text.lower()))
+
+
+def is_word(token, word):
+    """Is this word of a text the given word: with an ending, or as the start or the end of a compound?"""
+    stem = word[:max(3, round(len(word) * 0.6))]
+    if token.startswith(stem):
+        return True
+    at = token.rfind(stem)
+    return at > 0 and len(token) - at <= len(word) + COMPOUND_ENDING
+
+
+def phrase_at(tokens, start, words):
+    """Do the words stand from tokens[start] on, in order, with only words under three letters between them?"""
+    found = 0
+    for token in tokens[start:]:
+        if is_word(token, words[found]):
+            found += 1
+            if found == len(words):
+                return True
+        elif not found or len(token) >= 3:
+            return False
+    return False
 
 
 def contains(text, term, lang):
-    text = text.lower()
-    return all(s in text for s in word_stems(term, lang))
+    words = words_of(term)
+    words = [w for w in words if len(w) >= 3] or words
+    if lang in CJK or not words:
+        return term.lower() in text.lower()
+    tokens = words_of(text)
+    return any(phrase_at(tokens, i, words) for i in range(len(tokens)))
 
 
 def language_files(paths):

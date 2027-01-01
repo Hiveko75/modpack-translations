@@ -6,8 +6,9 @@
   "Téglafal", "Creeper", "Virág", "Koponya", "Mojang", "Disznóorr", "Földgömb", "Légörvény" and "Széllökő zászlóminta",
   and the pattern names on banners follow where the word differed ("csipkézett szegély", "téglafal", "légörvény").
   The plain border is "szegély" too (the game says "ráma"), and the two indented patterns say "csipkézett fő" and
-  "csipkézett talp" (the game says "fogas"): 96 banner texts in all, 16 colours each. The game's own name for eight
-  of the items is just "Zászlóminta".
+  "csipkézett talp" (the game says "fogas"). The two diagonal bands are "átlós sáv" and "bal átlós sáv" (the game
+  says "harántpólya"): 128 banner texts in all, 16 colours each. The game's own name for eight of the items is just
+  "Zászlóminta".
 - Removed five more folders of mods that no pack ships (74 texts: the settings screens of Name Tag Upgrade and Cut
   Through, Fly Speed Modifier, Cull Leaves, Flashback Settings) and four Mod Menu descriptions (Flashback Settings,
   Fly Speed Modifier, Kuma API, Shogi API). Polytone and Bobby stay in, though no pack ships them either.

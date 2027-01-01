@@ -25,7 +25,7 @@ nothing and the log says why.
 
 | Module | Minecraft | What it does |
 |---|---|---|
-| Hard-coded texts | all; Essential's texts on 26.3 and 26.4 | Texts that mods write into their code become translatable, as `modpack-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `modpack-translations.texts.json`; a text that isn't in it is left alone. The four older versions use the 26.3 list, cut down to the mods and classes of their pack; a text that an older version of a mod words differently stays in the mod's words. |
+| Hard-coded texts | all; Essential's texts on 26.3 and 26.4 | Texts that mods write into their code become translatable, as `modpack-translations.<mod>.<name>` (about 1,400 texts of 27 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Mouse Tweaks, Iris, Atmospherics…). The list is `modpack-translations.texts.json`; a text that isn't in it is left alone. The four older versions use the 26.3 list, cut down to the mods and classes of their pack; a text that an older version of a mod words differently stays in the mod's words. |
 | Data pack texts | all | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
 | Shader menus | all, with the Iris of each pack (1.8 on 1.21.1, 1.10 on 1.21.11, 1.11 on 26.1.2 to 26.3, 1.12 on 26.4) | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With the exact Iris version of each pack (1.8.14, 1.10.7, 1.11.3, 1.11.2, 1.11.7, 1.12.5), resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | all | Its block and sound lists use the game's language, and its search field also finds those names (with or without accents). |
@@ -86,12 +86,12 @@ the 26.3 pack's mods and 2 resource packs):
 
 | Area | Mods |
 |---|---|
-| Video settings | Polytone (settings screen and messages), Sodium, Enchanted's Sodium Options, Voxy, Iris (and Iris Search), Better Block Entities, More Culling, Cull Leaves, Continuity, Entity Culling, LambDynamicLights, Lumina, Skyboxify, Sodium Shadowy Path Blocks, RSLS, Picture Mode, GUI Scaler, Cubes Without Borders, Better Clouds (with its settings screen); Dynamic FPS messages |
+| Video settings | Polytone (settings screen and messages), Sodium, Enchanted's Sodium Options, Voxy, Iris (and Iris Search), Better Block Entities, More Culling, Cull Leaves, Continuity, Entity Culling, LambDynamicLights, Sodium Shadowy Path Blocks, RSLS, Picture Mode, Cubes Without Borders, Better Clouds (with its settings screen) |
 | Maps | Xaero's Minimap, Xaero's World Map (with their settings screens) |
 | Axiom (outside the editor) | the Alt menu and its tooltips (capabilities, flight, block attributes), the colour picker and gradient helper in the creative inventory, builder tool hints, the display entity windows, Axiom's settings, key bindings and game rules |
-| In game | Jade (without its settings screen), Inline Tooltips, Enhanced Tooltips, Shulker Box Tooltip, Horseman, AppleSkin, Bookshelf Inspector, Traveler's Titles (dimension titles and its settings; vanilla biome titles use the game's own names), Simple Music Control, Inventory Item Groups, Armor Stands (the armor stand and mannequin screens, poses, settings), Chat Heads (with its settings), Head Tracker, sound subtitles (Presence Footsteps, Cool Rain, Immersive Storms) |
-| Menus and screens | Mod Menu, Packed Packs, ViaFabricPlus, Head Browser, Open to LAN (mcwifipnp), Scribble, Big Sign Writer, Emoji Type (its emoji pack screens), Language Reload, Cherished Worlds, FastQuit, Name Tag Upgrade, Server Country Flags, the config screen libraries (YACL, Cloth Config, MidnightLib, SpruceUI, EclipseUI, Resourceful Config, Config Manager), Fabric API messages (also the mod version mismatch screen when joining a server) |
-| Settings screens | MiniHUD, Tweakeroo, Litematica and MaLiLib (names, comments, hotkeys, messages), Atmospherics, Flashback (with its replay editor), Elytra Trails, Jade, XaeroPlus, Entity Texture Features, Entity Model Features, Fzzy Config, Voxy server side, ClientSort, EaseGUI, AsyncParticles, ModernFix, Custom Block Highlight, SkinShuffle, Detail Armor Bar, Not Enough Animations, Pick Up Notifications, Extreme Sound Muffler, Leawind's Third Person, Debugify, Freecam, Sound Physics Remastered, Dynamic FPS, Smooth Scroll, Blur, CreativeCore, Reach Around, Perspective API, Remove Reloading Screen, WorldEditCUI, Particle Core, Effect Timer Plus, InvMove, Gnetum, Wavey Capes, Zoomify, Salt's Anti-Aliasing and the other small mods |
+| In game | Jade (without its settings screen), Inline Tooltips, Enhanced Tooltips, Shulker Box Tooltip, Horseman, AppleSkin, Bookshelf Inspector, Traveler's Titles (dimension titles and its settings; vanilla biome titles use the game's own names), Simple Music Control, Inventory Item Groups, Armor Stands (the armor stand and mannequin screens, poses, settings), Chat Heads (with its settings), sound subtitles (Presence Footsteps, Cool Rain) |
+| Menus and screens | Mod Menu, Packed Packs, ViaFabricPlus, Head Browser, Scribble, Big Sign Writer, Emoji Type (its emoji pack screens), Language Reload, Cherished Worlds, FastQuit, Server Country Flags, the config screen libraries (YACL, Cloth Config, MidnightLib, SpruceUI, EclipseUI, Resourceful Config, Config Manager), Fabric API messages (also the mod version mismatch screen when joining a server) |
+| Settings screens | MiniHUD, Tweakeroo, Litematica and MaLiLib (names, comments, hotkeys, messages), Atmospherics, Flashback (with its replay editor), Elytra Trails, Jade, XaeroPlus, Entity Texture Features, Entity Model Features, Fzzy Config, Voxy server side, ClientSort, EaseGUI, AsyncParticles, ModernFix, Custom Block Highlight, SkinShuffle, Detail Armor Bar, Not Enough Animations, Pick Up Notifications, Extreme Sound Muffler, Leawind's Third Person, Debugify, Freecam, Sound Physics Remastered, Smooth Scroll, Blur, CreativeCore, Reach Around, Perspective API, Remove Reloading Screen, WorldEditCUI, Effect Timer Plus, InvMove, Gnetum, Wavey Capes, Zoomify and the other small mods |
 | Everywhere | key bindings and their categories of all mods, the descriptions of every mod in Mod Menu (also libraries and Fabric API modules) |
 | Resource packs | Dungeons and Taverns (structures, maps, items, enchantments, advancements, potions), Chat Reporting Helper |
 
@@ -102,13 +102,13 @@ names, and biome names of mods that aren't in the packs. Config option ids that 
 Texts that mods write into their code can't be translated by a resource pack alone; the mod's hard-coded
 texts module makes them translatable, and they are in Hungarian here (`assets/modpack-translations`):
 Screenshot Gallery (the gallery, its menus, messages and settings), Better Advancements' settings screen,
-Head Tracker's compass letters (É, K, D, Ny), Cloth Config's "Érték:" and "Keresés...", macOS Input Fixes'
-options on the Mouse Settings screen, Better Happy Ghast Controls' settings screen, Debugify's bug titles,
-the option values on Cherished Worlds' settings screen, Axiom's chat messages and MiniHUD's day ("1. nap").
+Cloth Config's "Érték:" and "Keresés...", macOS Input Fixes' options on the Mouse Settings screen, Debugify's
+bug titles, the option values on Cherished Worlds' settings screen, Axiom's chat messages and MiniHUD's day
+("1. nap").
 Also Axiom's introduction, its colour and gradient tabs, marker and display entity screens and key hints, and the
-smaller texts of 17 more mods: the Iris page in Video Settings and its Vulkan warning, Sodium's "Inkább Vulkan", the
+smaller texts of other mods: the Iris page in Video Settings and its Vulkan warning, Sodium's "Inkább Vulkan", the
 colour messages of Atmospherics, and a few texts each of Resourceful Config, YetAnotherConfigLib, More Culling,
-Schematic Preview, Skyboxify, Lumina, Elytra Trails and others.
+Schematic Preview, Elytra Trails and others.
 
 Resource packs with their own Hungarian (Sodium Translations, Brewing Guide) are left to them; the packs that only add icons to vanilla names (Blob's Ench Icons, Enhanced Banner
 Tooltip) are not copied, because their icons need the pack's own font.
@@ -189,7 +189,7 @@ in `overrides/hu_hu.json` or pass `--replace-shared` first for an intentional gl
 
 ## Credits and licence
 
-Some Jade, Xaero's World Map and Balm texts started from Bayi's Hungarian Translations (bayi) and Magyar
+Some Jade and Xaero's World Map texts started from Bayi's Hungarian Translations (bayi) and Magyar
 modfordítások (SzabAndris1001), both MIT; see [pack/CREDITS.txt](pack/CREDITS.txt).
 
 The mod and the translations are made for the Vanilla Finest modpacks: all rights reserved, see

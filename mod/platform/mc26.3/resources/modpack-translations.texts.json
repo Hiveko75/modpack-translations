@@ -125,20 +125,6 @@
         "Lists the criteria for partially completed advancements, e.g. the biomes required for 'Adventuring Time'\n    Off: Vanilla default\n    Default: List which criteria you have already obtained\n    Spoiler: Only reveal unobtained criteria\n    All: Show both obtained and unobtained criteria": "criteria_detail.tip"
       }
     },
-    "headtracker": {
-      "mod": "headtracker",
-      "classes": [
-        "net.minecraft.client.gui.contextualbar.LocatorBar"
-      ],
-      "methods": "headtracker",
-      "arrays": true,
-      "texts": {
-        "N": "north",
-        "E": "east",
-        "S": "south",
-        "W": "west"
-      }
-    },
     "minihud": {
       "mod": "minihud",
       "classes": [
@@ -201,86 +187,6 @@
         "Value: %d": "value",
         "Search...": "search",
         "Invalid Value!": "invalid_value"
-      }
-    },
-    "ghastcontrols": {
-      "mod": "ghastcontrols",
-      "classes": [
-        "com.paulnz.ghastcontrols.config.menu.ConfigScreen"
-      ],
-      "texts": {
-        "Better Happy Ghast Controls Config": "title",
-        "Disabled": "disabled",
-        "Enabled": "enabled",
-        "➕ New": "new_profile",
-        "Create a new client profile you can toggle between in-game.": "new_profile.desc",
-        "Profile Settings": "profile_settings",
-        "Profile Name": "profile_name",
-        "Enter a name for this profile.": "profile_name.desc",
-        "➖ Delete Profile": "delete_profile",
-        "Master Speed": "master_speed",
-        "Sets a consistent speed for all Happy Ghast movements. This simply sets all other speed settings at once.": "master_speed.desc",
-        "Forward Speed": "forward_speed",
-        "Sets the Happy Ghast speed while moving forward (W by default).": "forward_speed.desc",
-        "Ascend Speed": "ascend_speed",
-        "Sets the Happy Ghast speed while ascending vertically (Space Bar by default).": "ascend_speed.desc",
-        "Backward Speed": "backward_speed",
-        "Sets the Happy Ghast speed while moving backward (S by default).": "backward_speed.desc",
-        "Descend Speed": "descend_speed",
-        "Sets the Happy Ghast speed while descending vertically (Left Ctrl by default).": "descend_speed.desc",
-        "Strafe Speed": "strafe_speed",
-        "Sets the Happy Ghast speed while moving sideways (A and D by default).": "strafe_speed.desc",
-        "Automatic Pitch: ON": "automatic_pitch.on",
-        "Automatic Pitch: OFF": "automatic_pitch.off",
-        "Adjusts the Happy Ghast vertical position while moving forward based on whether the player is looking up or down.": "automatic_pitch.desc",
-        "Fixed Rotation: ON": "fixed_rotation.on",
-        "Fixed Rotation: OFF": "fixed_rotation.off",
-        "Fixes the Happy Ghast rotation to center around the player rider, allowing more precision while stationary and looking around.": "fixed_rotation.desc",
-        "Smooth Glide: ON": "smooth_glide.on",
-        "Smooth Glide: OFF": "smooth_glide.off",
-        "Sets whether movements are smooth or instant while riding Happy Ghasts. Turn OFF for more precise movement.": "smooth_glide.desc",
-        "Descend: Sneak": "descend.sneak",
-        "Descend: Custom Keybind": "descend.custom",
-        "Select whether to use the Sneak/Crouch key to Descend while riding a Happy Ghast, or to only use the custom Descend keybind. If using Double-Tap to Dismount, this should use Custom Keybind only.": "descend.desc",
-        "Speed Boost": "speed_boost",
-        "Apply a speed boost multiplier when pressing the Sprint key while riding Happy Ghasts. Double-tapping forward also boosts based on the global Minecraft setting. Resulting speed must be within the server maxiumum.": "speed_boost.desc",
-        "Dismount: Custom Keybind": "dismount.custom",
-        "Dismount: Sneak": "dismount.sneak",
-        "Dismount: Double-Tap Sneak": "dismount.double_tap",
-        "Select whether to require double tapping the Sneak/Crouch key to dismount while riding Happy Ghasts, or to apply the standard single tap Sneak/Crouch to dismount behaviour.": "dismount.desc",
-        "Double-Tap Dismount Time": "double_tap_time",
-        "Time window in ticks where double-tapping the Sneak/Crouch key dismounts the Happy Ghast. Only applies when Dismount is set to Double-Tap.": "double_tap_time.desc",
-        "Server Settings": "server_settings",
-        "Disable Roaming: ON": "disable_roaming.on",
-        "Disable Roaming: OFF": "disable_roaming.off",
-        "Makes all Happy Ghasts stop roaming while not being ridden. Only applies when wearing a Harness.": "disable_roaming.desc",
-        "Disable Ambient Sound: ON": "disable_ambient_sound.on",
-        "Disable Ambient Sound: OFF": "disable_ambient_sound.off",
-        "Turn ON to silence all Happy Ghast ambient sounds (does not affect hurt/death sounds). Turn OFF to maintain all original sounds.": "disable_ambient_sound.desc",
-        "Disable Mining Penalty: ON": "disable_mining_penalty.on",
-        "Disable Mining Penalty: OFF": "disable_mining_penalty.off",
-        "Turn ON to allow players to destroy blocks at normal speed while riding a Happy Ghast. Turn OFF to keep the default 5x slowness applied for not being on ground.": "disable_mining_penalty.desc",
-        "Reach": "reach",
-        "Sets the distance players can reach blocks and entities while riding a Happy Ghast. Normal reach is 4.5 blocks.": "reach.desc",
-        "Ghast Size": "ghast_size",
-        "Set the size of all Happy Ghasts to be smaller (or bigger). Normal size is 1.0.": "ghast_size.desc",
-        "Default Speed": "default_speed",
-        "Sets the default speed while riding Happy Ghasts. This also applies the default speed for anyone not using the client-side mod. Normal speed is 1.0.": "default_speed.desc",
-        "Minimum Speed": "minimum_speed",
-        "Sets the minimum client speed settings allowed while riding Happy Ghasts. Normal speed is 1.0. Overrides any client config that exeeds this.": "minimum_speed.desc",
-        "Maximum Speed": "maximum_speed",
-        "Sets the maximum client speed settings allowed while riding Happy Ghasts. Normal speed is 1.0. Overrides any client config that exeeds this.": "maximum_speed.desc",
-        "OFF": "off",
-        "Overridden": "overridden",
-        "This will permanently delete the profile. This cannot be undone.": "delete_profile.warning",
-        "Delete": "delete",
-        "Cancel": "cancel",
-        "Switch to the '%s' profile.": "switch_profile",
-        "Delete the '%s' profile.": "delete_profile.tooltip",
-        "Profile %s": "profile_number",
-        "%s This is managed by the server.": "server_managed",
-        "Speed Boost: %s": "speed_boost.value",
-        "Delete '%s' Profile?": "delete_profile.title"
       }
     },
     "debugify": {
@@ -396,26 +302,6 @@
         "Allowed Values: NONE, FAVORITED, ALL": "allowed_values.backup_type"
       }
     },
-    "keyoverlay": {
-      "mod": "keyoverlay",
-      "classes": [
-        "me.seyit.config.ConfigScreen"
-      ],
-      "texts": {
-        "Key Overlay Config": "title",
-        "General": "general",
-        "Position": "position",
-        "Text Color": "text_color",
-        "Text Scale": "text_scale",
-        "X Offset": "x_offset",
-        "Y Offset": "y_offset",
-        "Show Background": "show_background",
-        "Background Color": "background_color",
-        "Background Opacity": "background_opacity",
-        "Hide On Active Slot": "hide_on_active_slot",
-        "Hide keybind on currently selected hotbar slot": "hide_on_active_slot.tooltip"
-      }
-    },
     "mousetweaks": {
       "mod": "mousetweaks",
       "classes": [
@@ -452,35 +338,6 @@
         "Enables the mod.": "stop_errors.tooltip",
         "Output Logs": "output_logs",
         "Sets if it should log anything.": "output_logs.tooltip"
-      }
-    },
-    "togglenametags": {
-      "mod": "togglenametags",
-      "classes": [
-        "sh.ndy.screens.ConfigScreen",
-        "sh.ndy.ToggleNametagsModMenu",
-        "sh.ndy.features.listeners.BossbarToggleListener",
-        "sh.ndy.features.listeners.NametagsToggleListener",
-        "sh.ndy.features.listeners.SelfNametagToggleListener"
-      ],
-      "texts": {
-        "Back to Game": "back_to_game",
-        "Back to Mod Menu": "back_to_mod_menu",
-        "§aYes": "yes",
-        "§cNo": "no",
-        "Show all nametags: %s": "show_all",
-        "Show your own nametags: %s": "show_own",
-        "Show the bossbar: %s": "show_bossbar",
-        "Nametag Opacity: %s%": "opacity",
-        "Show nametag text shadow: %s": "text_shadow",
-        "Please disable \"Essential\" in your §llauncher§r, in order to change nametag opacity.": "essential",
-        "The bossbar is visible!": "bossbar_visible",
-        "The bossbar is hidden!": "bossbar_hidden",
-        "Nametags are now shown!": "nametags_shown",
-        "Nametags are now hidden!": "nametags_hidden",
-        "Nametags are now hidden (except yours)!": "nametags_hidden_except_own",
-        "Your nametag is visible!": "own_visible",
-        "Your nametag is hidden!": "own_hidden"
       }
     },
     "emf_compat": {
@@ -788,66 +645,6 @@
         "Debug": "tnm.267"
       }
     },
-    "puzzleslib_config": {
-      "mod": "puzzleslib",
-      "classes": [
-        "fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen"
-      ],
-      "literal": true,
-      "texts": {
-        "Global Configurations": "global",
-        "World Configurations": "world",
-        "Edit": "edit",
-        "Value Range:": "value_range",
-        "Cut Through Settings": "cutthrough.title",
-        "Locked In Slots Settings": "lockedinslots.title",
-        "Name Tag Upgrade Settings": "nametagupgrade.title",
-        "Target Alive Only": "cutthrough.target_alive_only",
-        "Slot Must Not Be Empty": "lockedinslots.slot_must_not_be_empty",
-        "Item Must Not Be Stackable": "lockedinslots.item_must_not_be_stackable",
-        "Allow Locking All Slots": "lockedinslots.allow_locking_all_slots",
-        "Trigger Lock Ticks": "lockedinslots.trigger_lock_ticks",
-        "Gui Hotbar Overlay Alpha": "lockedinslots.gui_hotbar_overlay_alpha",
-        "Unlock Slot Hint": "lockedinslots.unlock_slot_hint",
-        "Prevent Double Click Actions For Locked Items": "lockedinslots.prevent_double_click_actions_for_locked_items",
-        "Name Tag Editing": "nametagupgrade.name_tag_editing",
-        "Edit Name Tags Without Anvil": "nametagupgrade.edit_name_tags_without_anvil",
-        "Renaming Supports Formatting": "nametagupgrade.renaming_supports_formatting",
-        "Drop Name Tags On Death": "nametagupgrade.drop_name_tags_on_death",
-        "Remove Using Shears": "nametagupgrade.remove_using_shears",
-        "Remove Custom Name Using Shears": "nametagupgrade.remove_custom_name_using_shears",
-        "Prioritize Shearing Leash": "nametagupgrade.prioritize_shearing_leash",
-        "Prioritize Shearing Behavior": "nametagupgrade.prioritize_shearing_behavior",
-        "Prioritize Shearing Equipment": "nametagupgrade.prioritize_shearing_equipment",
-        "Return Applied Name Tags": "nametagupgrade.return_applied_name_tags",
-        "Prevent Voiding Name Tags": "nametagupgrade.prevent_voiding_name_tags",
-        "Play Name Tag Sound": "nametagupgrade.play_name_tag_sound",
-        "Open Name Tag Edit Screen": "nametagupgrade.open_name_tag_edit_screen",
-        "Only allow targeting alive entities, as opposed to entities that have already died and only remain to render a death animation. Greatly helps in combat as dead entities will no longer absorb hits.": "cutthrough.target_alive_only.tip",
-        "Transparency value for drawing the locked slot overlay on the gui hotbar.": "lockedinslots.gui_hotbar_overlay_alpha.tip",
-        "A slot can only be locked when the contained item cannot be stacked like tools and armor.": "lockedinslots.item_must_not_be_stackable.tip",
-        "A slot can only be locked when it is not empty. When empty slots are locked, an item can still be put in.": "lockedinslots.slot_must_not_be_empty.tip",
-        "Show a tooltip hint on how to unlock a locked slot.": "lockedinslots.unlock_slot_hint.tip",
-        "Support locking any inventory slot, including armor and offhand.": "lockedinslots.allow_locking_all_slots.tip",
-        "Disallow collecting items of a type (via double-clicking) and moving all items of a type (via shift+double-clicking) when any items that would be moved are in locked slots.": "lockedinslots.prevent_double_click_actions_for_locked_items.tip1",
-        "This is a workaround for the server picking items from locked slots when using these mechanics, but unfortunately partially breaks the vanilla behavior.": "lockedinslots.prevent_double_click_actions_for_locked_items.tip2",
-        "Maximum time in ticks it takes to switch the lock on a slot.": "lockedinslots.trigger_lock_ticks.tip1",
-        "Set to zero to switch the lock instantly like a normal key press.": "lockedinslots.trigger_lock_ticks.tip2",
-        "Control how the name tag edit screen opens when holding the item and right-clicking.": "nametagupgrade.open_name_tag_edit_screen.tip",
-        "Edit name tags without an anvil, simply from a handy screen opened via right-clicking.": "nametagupgrade.edit_name_tags_without_anvil.tip",
-        "The naming field in the name tag screen will support formatting codes for setting custom text colors and styles.": "nametagupgrade.renaming_supports_formatting.tip",
-        "Mobs that have a custom name drop a name tag with that name on death.": "nametagupgrade.drop_name_tags_on_death.tip",
-        "Mobs that have a custom name can have it removed using shears and drop a name tag with that name.": "nametagupgrade.remove_custom_name_using_shears.tip",
-        "When removing a custom name using shears; prioritize shearing-off all leashes connected to the mob.": "nametagupgrade.prioritize_shearing_leash.tip",
-        "When removing a custom name using shears; prioritize any mob-specific shearing behavior, such as shearing sheep.": "nametagupgrade.prioritize_shearing_behavior.tip",
-        "When removing a custom name using shears; prioritize shearing-off equipment worn by the mob such as saddles or armor.": "nametagupgrade.prioritize_shearing_equipment.tip",
-        "When renaming an already named mob, the old name tag will drop as an item when the new name tag is applied.": "nametagupgrade.return_applied_name_tags.tip",
-        "When trying to use a name tag on a mob already named with that exact name nothing will be consumed.": "nametagupgrade.prevent_voiding_name_tags.tip",
-        "Play a plopping sound when using a name tag on a mob.": "nametagupgrade.play_name_tag_sound.tip",
-        "Default Value: true": "default_true",
-        "Default Value: false": "default_false"
-      }
-    },
     "multikeybindings": {
       "mod": "multi-key-bindings",
       "classes": [
@@ -1122,15 +919,6 @@
         "OFF": "off"
       }
     },
-    "immersive-storms": {
-      "mod": "immersive-storms",
-      "classes": [
-        "com.thedeathlycow.immersive.storms.ImmersiveStormsModMenu"
-      ],
-      "texts": {
-        "Immersive Storms Test": "title"
-      }
-    },
     "iris": {
       "mod": "iris",
       "classes": [
@@ -1154,17 +942,6 @@
       ],
       "texts": {
         "Search": "search"
-      }
-    },
-    "lumina": {
-      "mod": "lumina",
-      "classes": [
-        "com.barce.client.LuminaClient"
-      ],
-      "texts": {
-        "Fullbright ": "fullbright",
-        "ON": "on",
-        "OFF": "off"
       }
     },
     "moreculling": {
@@ -1204,16 +981,6 @@
         "Building terrain...": "building",
         "Too big": "too_big",
         "Preview load failed": "failed"
-      }
-    },
-    "skyboxify": {
-      "mod": "skyboxify",
-      "classes": [
-        "btw.lowercase.skyboxify.screen.SkyboxListScreen"
-      ],
-      "texts": {
-        "%s Total Skyboxes": "total",
-        "No skies enabled...": "none_enabled"
       }
     },
     "sodium": {

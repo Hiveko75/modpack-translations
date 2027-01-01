@@ -1,6 +1,6 @@
 Hungarian Translations (Modpack Translations) by Hiveko
 
-Some texts start from these MIT-licensed Hungarian packs (mostly Jade, Xaero's World Map and Balm), reviewed
+Some texts start from these MIT-licensed Hungarian packs (mostly Jade and Xaero's World Map), reviewed
 and changed where needed:
 
 - Bayi's Hungarian Translations by bayi, https://modrinth.com/resourcepack/bayis-translations

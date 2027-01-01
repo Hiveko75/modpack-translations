@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Removed the texts of 18 more mods that the packs no longer ship (814 texts): Salt's Anti-Aliasing, Gamma Utils,
+  Dynamic FPS, Balm with Kuma API, LAN World Plug-n-Play, Name Tag Upgrade, Immersive Storms, Particle Core, Lumina,
+  Locked In Slots, Head Tracker, Skyboxify, Better Happy Ghast Controls, GUI Scaler, JJElytraSwap, Toggle Nametags,
+  Cut Through and MicroDurability. With them go the code texts of eight groups on 26.3 and 26.4 (162 texts: Better
+  Happy Ghast Controls, Puzzles Lib's settings screen, Toggle Nametags, Key Overlay, Head Tracker, Lumina, Skyboxify,
+  Immersive Storms), their 15 coloured variants in the Colourful Containers add-on and 29 Mod Menu descriptions.
 - Removed the Hungarian texts of Client Tweaks (127) and Reach Behind (34) and their two Mod Menu descriptions.
   None of the six packs ships these mods any more. The 13 settings texts of Reach Behind in the mod's code texts
   (26.3 and 26.4) are out as well. The two Client Tweaks texts of the Colourful Containers add-on are still there.

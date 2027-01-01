@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.Mixin;
         "net.hicham.screenshotgallery.util.ScreenshotMetadata",
         // Better Advancements 0.6 (its Cloth Config screen)
         "betteradvancements.fabric.config.ConfigValues",
-        // Head Tracker 0.5 (compass letters on the locator bar)
-        "net.minecraft.client.gui.contextualbar.LocatorBar",
         // MiniHUD 0.41 (the pack's date format setting, "Day {DAY_1}")
         "fi.dy.masa.minihud.info.world.InfoLineTimeWorldFormatted",
         // macOS Input Fixes 1.16 (its options on the Mouse Settings screen, shown on every system)
@@ -28,32 +26,19 @@ import org.spongepowered.asm.mixin.Mixin;
         "me.shedaniel.clothconfig2.gui.entries.LongSliderEntry",
         "me.shedaniel.clothconfig2.gui.widget.SearchFieldEntry",
         "me.shedaniel.clothconfig2.gui.entries.DropdownBoxEntry$DefaultSelectionTopCellElement",
-        // Better Happy Ghast Controls 1.0.6 (its whole settings screen)
-        "com.paulnz.ghastcontrols.config.menu.ConfigScreen",
         // Debugify 26.3 (the bug titles on its settings screen)
         "dev.isxander.debugify.client.gui.ConfigGuiHelper",
         // SpectreLib 0.23 (Cherished Worlds' settings: enum values)
         "com.illusivesoulworks.spectrelib.config.client.screen.EditConfigScreen$EnumConfigEntry",
         "com.illusivesoulworks.spectrelib.config.client.screen.EditConfigScreen$ConfigList",
-        // Key Overlay 26.3 (its settings screen)
-        "me.seyit.config.ConfigScreen",
         // Mouse Tweaks 2.31 (its settings screen)
         "yalter.mousetweaks.ConfigScreen",
         // Network Protocol Disconnect 2.0.0 (its settings screen)
         "net.mobilelize.netprodis.config.ConfigMenu",
-        // Toggle Nametags 2.7.9 (settings screen and chat messages)
-        "sh.ndy.screens.ConfigScreen",
-        "sh.ndy.ToggleNametagsModMenu",
-        "sh.ndy.features.listeners.BossbarToggleListener",
-        "sh.ndy.features.listeners.NametagsToggleListener",
-        "sh.ndy.features.listeners.SelfNametagToggleListener",
         // EMF Compat Core 2.4.0 (its settings screen, also the Not Enough Animations addon's options)
         "strm.emfcompat.core.client.ConfigScreen",
         "strm.emfcompat.core.client.ConfigScreen$OptionEntry",
         "strm.emfcompat.core.client.ConfigScreen$HeaderEntry",
-        // Puzzles Lib 26.3 (the Fabric settings screen of Fuzs's mods: Cut Through, Locked In Slots, Name Tag
-        // Upgrade; its setting names are made from the config keys)
-        "fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen",
         // Multi Key Bindings 1.4 (the Visible / Hidden buttons in its key visibility edit mode)
         "us.kenny.core.MultiKeyBindingEntry",
         "us.kenny.core.profile.KeyEntryVisibilityController",
@@ -111,15 +96,11 @@ import org.spongepowered.asm.mixin.Mixin;
         "dev.eclipseui.impl.ConfigScreenBuilderImpl$CategoryBuilderImpl",
         // Elytra Trails 1.6 (the message of the contrails key)
         "dbrighthd.elytratrails.ElytraTrailsKeybind",
-        // Immersive Storms 1.8 (the title of its settings screen)
-        "com.thedeathlycow.immersive.storms.ImmersiveStormsModMenu",
         // Iris 1.11 (its page in the Sodium video settings, the Vulkan warning, the shader pack list)
         "net.irisshaders.iris.compat.sodium.config.IrisConfig",
         "net.irisshaders.iris.gui.element.ShaderPackSelectionList",
         // LambDynamicLights 4.13 (its search fields)
         "dev.lambdaurora.lambdynlights.gui.SettingsScreen$TabContext",
-        // Lumina 0.1 (the full brightness message)
-        "com.barce.client.LuminaClient",
         // More Culling 1.9 ("Value:" on its sliders)
         "ca.fxco.moreculling.config.cloth.DynamicFloatSliderEntry",
         "ca.fxco.moreculling.config.cloth.DynamicIntSliderEntry",
@@ -130,8 +111,6 @@ import org.spongepowered.asm.mixin.Mixin;
         "com.teamresourceful.resourcefulconfig.client.components.options.types.KeybindOptionWidget",
         // Schematic Preview 0.0.17 (the messages in the preview box)
         "ru.dimaskama.schematicpreview.gui.widget.SchematicPreviewWidget",
-        // Skyboxify 3.4 (its list of skies)
-        "btw.lowercase.skyboxify.screen.SkyboxListScreen",
         // Sodium 0.9 (one value of its graphics API setting)
         "net.caffeinemc.mods.sodium.client.gui.SodiumConfigBuilder",
         // Sound Physics Remastered 1.5.5 (the marks after the block names in its block lists)

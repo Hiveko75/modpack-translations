@@ -36,20 +36,14 @@ resource packs (the built-in Hungarian Translations pack has them).
 - **Better Advancements 0.6:** the settings screen (it showed ids like `defaultUncompletedIconColor`),
   the tooltips and the criteria detail explanation.
 - **Cloth Config:** "Value: %d" on sliders and the "Search..." field.
-- **Better Happy Ghast Controls 1.0.6:** its whole settings screen (profiles, speeds, toggles, server
-  settings, the delete dialog).
 - **Debugify 26.3:** the bug titles on its settings screen (Debugify keeps them in its code; the explanations
   under them were already translatable).
 - **SpectreLib 0.23 (inside Cherished Worlds):** the values of an option with fixed choices (NONE,
   FAVORITED, ALL) and the "Allowed Values:" line in its tooltip. Option names and descriptions are normal
   texts (`<key>.name`, `<key>.description`), which the Hungarian pack fills in.
 - **macOS Input Fixes 1.16:** its eight options on the Mouse Settings screen (names, tooltips, ON/OFF).
-- **Key Overlay (26.3):** its whole settings screen (12 texts).
 - **Mouse Tweaks 2.31:** its whole settings screen, with the value names (17 texts).
 - **Network Protocol Disconnect 2.0.0:** its settings screen (5 texts; the title is the mod's name).
-- **Toggle Nametags 2.7.9:** its settings screen (options with their values, Yes/No, the Essential note,
-  the back buttons) and its chat messages. Its key binding names are already translation keys (the English
-  labels), which the Hungarian pack fills in.
 - **EMF Compat Core 2.4.0:** its settings screen and the options its addons put there (Core, Not Enough
   Animations: names, value descriptions, On/Off), looked up when the screen draws them.
 - **MiniHUD 0.41:** the world time line when `dateFormatMinecraft` is the packs' "Day {DAY_1}" (or

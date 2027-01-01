@@ -29,7 +29,7 @@ nothing and the log says why.
 | Data pack texts | all | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
 | Shader menus | all, with the Iris of each pack (1.8 on 1.21.1, 1.10 on 1.21.11, 1.11 on 26.1.2 to 26.3, 1.12 on 26.4) | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With the exact Iris version of each pack (1.8.14, 1.10.7, 1.11.3, 1.11.2, 1.11.7, 1.12.5), resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | all | Its block and sound lists use the game's language, and its search field also finds those names (with or without accents). |
-| Editors | 26.3, 26.4 | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |
+| Editors | all | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |
 | Gnetum | all | Gnetum's page in Video Settings follows the game's language. |
 
 ## Built-in resource packs

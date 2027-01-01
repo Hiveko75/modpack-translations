@@ -54,6 +54,11 @@
   and "Kővágó – recept kiválasztva", with a dash instead of a colon. Extreme Sound Muffler 4.07 (1.21.1) and 4.08 (26.4)
   swap the two halves of a row text that has one colon.
   The four hanging sign names in its sound list say "függőtábla", the game's word (were "függő tábla").
+- **Editors on the older versions:** Axiom's editor and Flashback's replay editor stay fully English while their
+  Hungarian add-on is off on 26.2, 26.1.2, 1.21.11 and 1.21.1 too. The add-on packs were already in every file, but the
+  code was only in 26.3 and 26.4, so with an add-on off the editor came out half Hungarian there. Made for Axiom 6.2
+  on all four, Flashback 0.43 on 26.2 and 26.1.2, and Flashback 0.39 on 1.21.11 and 1.21.1. (Added on 1 January, after
+  the 1.2.0 files.)
 
 ## 1.1.0
 

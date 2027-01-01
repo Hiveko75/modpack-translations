@@ -92,8 +92,10 @@ The four older versions (26.2, 26.1.2, 1.21.11, 1.21.1) have the module since 1 
 `platform/legacy-v1` and `platform/mc1.21.1`, with one difference. Up to 26.2 `DisplayInfo` is a class with
 `getTitle()` and `getDescription()`, so the mixin hooks those; from 26.3 on it is a record with `title()` and
 `description()`. The keys are the ones made for 26.3. Nearly all of them are advancement texts of All Mob Heads,
-which is the same file on 26.2 and 26.1.2. 1.21.11 and 1.21.1 have All Mob Heads V10.21, where 675 of 785 texts
-have a key and 110 (drop chance lines) do not, so those stay English.
+which is the same file on 26.2 and 26.1.2. 1.21.11 and 1.21.1 have All Mob Heads V10.21, which words 110 of its 785
+texts differently (drop chances, rename hints, category names); these have keys of their own. Every version has
+`assets/vanilla_finest/lang/en_us.json` with each key's own English, so an English game with Hungarian as the
+second language (Language Reload) stays English.
 
 ## Extreme Sound Muffler module (needs Extreme Sound Muffler 4.06; 26.3)
 

@@ -38,8 +38,11 @@
 - **Data pack texts on 26.2, 26.1.2, 1.21.11 and 1.21.1:** advancement titles and descriptions that data packs write as
   plain English (nearly all from All Mob Heads) are Hungarian on the older versions too. The Hungarian was in these
   files already; the code that looks the texts up was only in 26.3 and 26.4. On 26.2 and 26.1.2 almost every such
-  text has Hungarian. 1.21.11 and 1.21.1 have an older All Mob Heads: 675 of its 785 texts have Hungarian, and 110
-  drop chance lines stay English. (Added on 1 January, after the 1.2.0 files.)
+  text has Hungarian. 1.21.11 and 1.21.1 have an older All Mob Heads (V10.21) that words 110 of its 785 texts
+  differently: drop chances ("1% + 2% per looting"), rename hints and category names. These are translated too. The
+  older versions also got the English file for these keys that 26.3 and 26.4 have, so an English game with Hungarian
+  as the second language keeps these texts English. (Added on 1 January, after the 1.2.0 files.)
+- **Enderman:** three All Mob Heads texts said "bevégző"; they now use the game's word, Enderman.
 
 ## 1.1.0
 

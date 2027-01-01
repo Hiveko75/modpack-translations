@@ -1,6 +1,9 @@
 package io.github.hiveko.vanillafinest.translations;
 
 import io.github.hiveko.vanillafinest.translations.texts.Texts;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import net.minecraft.server.packs.resources.Resource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +20,7 @@ public final class TranslationChecks {
         String longVersion = "1" + ".23".repeat(20000);
         assert longVersion.equals(ModuleCheck.numberPart(longVersion + "-test"));
         assert "original".equals(Texts.concat("original", "original", "test.missing.translation"));
+        checkEditors();
         checkRegistration();
         checkSounds();
         checkSubtitles();
@@ -76,7 +80,10 @@ public final class TranslationChecks {
                 "block.minecraft.grass_block", "Grass",
                 "item.demo.stick", "Stick");
         SoundLabels sounds = new SoundLabels(labels::get);
+        SoundLabels.translateWidget(new Object());
         SoundLabels.translateRow(null, null);
+        assert EsmSoundNames.name("invalid") == null;
+        assert EsmSoundNames.name("bad namespace:path") == null;
         assert "Older".equals(sounds.subtitle("demo", "test", null, true, k -> 0));
         assert sounds.subtitle("demo", "test", null, false, k -> 0) == null;
         assert "Older".equals(sounds.subtitle("demo", "test", Component.literal(" "), true, k -> 0));
@@ -90,5 +97,54 @@ public final class TranslationChecks {
         assert "sound.wind".equals(sounds.part("demo", "sound.wind", "other"));
         assert "other sound".equals(sounds.part("demo", "other_sound", "unknown"));
         assert "100% Wind".equals(SoundLabels.fill("%s", "100%", "Wind"));
+    }
+
+    private static boolean editing;
+
+    public static boolean isActive() {
+        return editing;
+    }
+
+    private static Resource resource(String data) {
+        return new Resource(null, () -> new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    private static void checkEditors() {
+        List<String> languages = List.of("en_us", "hu_hu");
+        String axiom = "axiom.editorui.mainmenu.file";
+        String flashback = "flashback.export_to_video";
+        Map<String, String> markers = Map.of(axiom, "File", flashback, "Export");
+        EditorEnglish.onLoad(null, List.of("en_us"), markers);
+        assert EditorEnglish.english(axiom) == null;
+        List<String> loaded = new ArrayList<>();
+        EditorTranslations.reload(languages, markers, module -> module.equals("flashback.editor"), ns -> {
+            loaded.add(ns);
+            return List.of(resource("{\"flashback.export_to_video\":\"Export\"}"));
+        });
+        assert loaded.equals(List.of("flashback"));
+        assert EditorEnglish.english(flashback) == null; // No Flashback UI in the headless client.
+        EditorTranslations.reload(languages, markers, module -> true, ns -> List.of());
+        assert EditorEnglish.english(flashback) == null;
+        checkEditorLanguage(axiom);
+    }
+
+    private static void checkEditorLanguage(String marker) {
+        var editor = new EditorTranslations.Editor("axiom.editor", "axiom",
+                TranslationChecks.class.getName(), marker, "Axiom");
+        var editors = List.of(editor);
+        Resource english = resource("{\"axiom.editorui.mainmenu.file\":\"File\",\"axiom.key\":\"Open\"}");
+        EditorTranslations.load(editor, Map.of(marker, "Fájl"), ns -> List.of(english));
+        assert editor.english == null;
+        EditorTranslations.load(editor, Map.of(marker, "File"), ns -> {
+            throw new IllegalStateException("resource manager unavailable");
+        });
+        assert editor.english == null;
+        EditorTranslations.load(editor, Map.of(marker, "File"), ns -> List.of(resource("{"), english));
+        assert editor.english != null;
+        editing = true;
+        assert "Open".equals(EditorTranslations.english("axiom.key", editors));
+        assert EditorTranslations.english("flashback.key", editors) == null;
+        editing = false;
+        assert EditorTranslations.english("axiom.key", editors) == null;
     }
 }

@@ -1,10 +1,8 @@
 package io.github.hiveko.vanillafinest.translations.mixin.esm;
 
 import io.github.hiveko.vanillafinest.translations.SoundLabels;
-import net.minecraft.client.gui.components.AbstractWidget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -21,28 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.leobeliik.extremesoundmuffler.gui.buttons.soundSlider.ESMSlider", remap = false)
 public abstract class EsmSliderMixin {
-    @Unique
-    private static boolean vanillaFinest$failed;
-    @Unique
-    private static boolean vanillaFinest$warned;
-
     @Inject(method = "<init>", at = @At("RETURN"), remap = false, require = 0)
     private void vanillaFinest$blockNameInGameLanguage(CallbackInfo ci) {
-        // another ESM version may build its rows differently: then the rows keep ESM's own text
-        if (vanillaFinest$failed || !((Object) this instanceof AbstractWidget self)) return;
-        try {
-            SoundLabels.translateRow(self, self.getMessage());
-        } catch (RuntimeException e) {
-            // only this row keeps ESM's own text; the next rows are still named
-            if (!vanillaFinest$warned) {
-                vanillaFinest$warned = true;
-                org.slf4j.LoggerFactory.getLogger("Modpack Translations")
-                        .warn("Extreme Sound Muffler module: a list row keeps ESM's own text: {}", e.toString());
-            }
-        } catch (LinkageError e) {
-            vanillaFinest$failed = true;
-            org.slf4j.LoggerFactory.getLogger("Modpack Translations")
-                    .warn("Extreme Sound Muffler module: could not rename the list rows, they keep ESM's own text: {}", e.toString());
-        }
+        SoundLabels.translateWidget(this);
     }
 }

@@ -1,14 +1,5 @@
 package io.github.hiveko.vanillafinest.translations;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.client.sounds.WeighedSoundEvents;
-import net.minecraft.locale.Language;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -27,9 +18,6 @@ import net.minecraft.resources.Identifier;
  * Anything else keeps its id. Only the shown text changes: ESM keeps the ids, so muffled sounds stay muffled.
  */
 public final class EsmSoundNames {
-    private static Map<String, Integer> subtitleUses;
-    private static SoundManager countedFor;
-
     private EsmSoundNames() {
     }
 
@@ -45,33 +33,7 @@ public final class EsmSoundNames {
         Identifier sound = left.contains(".") && !right.contains(".")
                 ? Identifier.tryBuild(right, left) : Identifier.tryParse(id);
         if (sound == null) return null;
-        Language lang = Language.getInstance();
-        String ns = sound.getNamespace();
-        String path = sound.getPath();
-
-        SoundLabels labels = new SoundLabels(key -> lang.has(key) ? lang.getOrDefault(key, key) : null);
-        String built = labels.built(ns, path);
-        if (built != null) return built;
-        SoundManager manager = Minecraft.getInstance().getSoundManager();
-        WeighedSoundEvents event = manager.getSoundEvent(sound);
-        Component subtitle = event == null ? null : event.getSubtitle();
-        return labels.subtitle(ns, path, subtitle, false, key -> uses(manager, key));
-    }
-
-    /** How many sounds use this subtitle key (counted once per sound reload). */
-    private static synchronized int uses(SoundManager manager, String key) {
-        if (subtitleUses == null || countedFor != manager) {
-            Map<String, Integer> counts = new HashMap<>();
-            for (Identifier sound : manager.getAvailableSounds()) {
-                WeighedSoundEvents event = manager.getSoundEvent(sound);
-                Component subtitle = event == null ? null : event.getSubtitle();
-                if (subtitle != null && subtitle.getContents() instanceof TranslatableContents t) {
-                    counts.merge(t.getKey(), 1, Integer::sum);
-                }
-            }
-            subtitleUses = counts;
-            countedFor = manager;
-        }
-        return subtitleUses.getOrDefault(key, 0);
+        return SoundLabels.resolve(sound.getNamespace(), sound.getPath(), false,
+                manager -> manager.getSoundEvent(sound));
     }
 }

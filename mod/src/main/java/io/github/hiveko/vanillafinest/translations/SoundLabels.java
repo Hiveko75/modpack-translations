@@ -1,6 +1,12 @@
 package io.github.hiveko.vanillafinest.translations;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.client.sounds.WeighedSoundEvents;
+import net.minecraft.locale.Language;
 import java.util.function.ToIntFunction;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
@@ -16,7 +22,25 @@ public final class SoundLabels {
         this.lookup = lookup;
     }
 
-    public static void translateRow(AbstractWidget self, Component message) {
+    private static boolean failed;
+    private static boolean warned;
+
+    public static void translateWidget(Object row) {
+        if (failed || !(row instanceof AbstractWidget widget)) return;
+        try {
+            translateRow(widget, widget.getMessage());
+        } catch (RuntimeException e) {
+            if (!warned) {
+                warned = true;
+                VanillaFinestTranslations.LOGGER.warn("Could not translate an Extreme Sound Muffler row: {}", e.toString());
+            }
+        } catch (LinkageError e) {
+            failed = true;
+            VanillaFinestTranslations.LOGGER.warn("Incompatible Extreme Sound Muffler row: {}", e.toString());
+        }
+    }
+
+    static void translateRow(AbstractWidget self, Component message) {
         if (message == null) return;
         String text = message.getString();
         String shown = EsmBlockNames.shown(text);
@@ -133,5 +157,36 @@ public final class SoundLabels {
         String label = lookup.apply("modpack-translations.esm.sound.ambientsounds." + base);
         if (label == null || end == path.length()) return label;
         return label + " " + path.substring(end);
+    }
+
+    private static Map<String, Integer> subtitleUses;
+    private static SoundManager countedFor;
+
+    static String resolve(String ns, String path, boolean useFallback, Function<SoundManager, WeighedSoundEvents> event) {
+        Language lang = Language.getInstance();
+        SoundLabels labels = new SoundLabels(key -> lang.has(key) ? lang.getOrDefault(key, key) : null);
+        String built = labels.built(ns, path);
+        if (built != null) return built;
+        SoundManager manager = Minecraft.getInstance().getSoundManager();
+        WeighedSoundEvents sound = event.apply(manager);
+        Component subtitle = sound == null ? null : sound.getSubtitle();
+        return labels.subtitle(ns, path, subtitle, useFallback, key -> uses(manager, key));
+    }
+
+    /** How many sounds use this subtitle key (counted once per sound reload). */
+    private static synchronized int uses(SoundManager manager, String key) {
+        if (subtitleUses == null || countedFor != manager) {
+            Map<String, Integer> counts = new HashMap<>();
+            for (var sound : manager.getAvailableSounds()) {
+                WeighedSoundEvents event = manager.getSoundEvent(sound);
+                Component subtitle = event == null ? null : event.getSubtitle();
+                if (subtitle != null && subtitle.getContents() instanceof TranslatableContents t) {
+                    counts.merge(t.getKey(), 1, Integer::sum);
+                }
+            }
+            subtitleUses = counts;
+            countedFor = manager;
+        }
+        return subtitleUses.getOrDefault(key, 0);
     }
 }

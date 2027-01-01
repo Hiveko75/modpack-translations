@@ -6,6 +6,7 @@
   "client": [
     "iris.IrisLanguageMixin",
     "iris.ShaderMenuTextsMixin",
+    "texts.HardcodedTextsMixin",
     "gnetum.GnetumSodiumPageMixin"
   ],
   "injectors": {

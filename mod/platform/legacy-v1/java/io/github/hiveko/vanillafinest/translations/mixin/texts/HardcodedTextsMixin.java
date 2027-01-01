@@ -1,0 +1,122 @@
+package io.github.hiveko.vanillafinest.translations.mixin.texts;
+
+import org.spongepowered.asm.mixin.Mixin;
+
+/**
+ * Empty on purpose: it only makes these classes pass through {@code MixinPlugin}, where
+ * {@link io.github.hiveko.vanillafinest.translations.texts.TextPatcher} makes their hard-coded texts translatable.
+ * This copy serves 26.2, 26.1.2 and 1.21.11, so it names every class that is in the modpack-translations.texts.json
+ * of at least one of them. The plugin applies it only to the classes in the list of the running version whose mod
+ * is installed, so a class that an older version of a mod does not have is never asked for. Priority 2000: after
+ * other mods' mixins.
+ */
+@Mixin(targets = {
+        // Screenshot Gallery
+        "net.hicham.screenshotgallery.gui.GalleryScreen",
+        "net.hicham.screenshotgallery.gui.GalleryScreen$SortMode",
+        "net.hicham.screenshotgallery.gui.ConfigScreenFactory",
+        "net.hicham.screenshotgallery.util.ScreenshotMetadata",
+        // Better Advancements (its Cloth Config screen)
+        "betteradvancements.fabric.config.ConfigValues",
+        // MiniHUD (the pack's date format setting, "Day {DAY_1}")
+        "fi.dy.masa.minihud.info.world.InfoLineTimeWorldFormatted",
+        // macOS Input Fixes (its options on the Mouse Settings screen, shown on every system)
+        "com.hamarb123.macos_input_fixes.client.ModOptions",
+        // Cloth Config ("Value: %d" on sliders, the search field, "Invalid Value!" in drop-down lists)
+        "me.shedaniel.clothconfig2.gui.entries.IntegerSliderEntry",
+        "me.shedaniel.clothconfig2.gui.entries.LongSliderEntry",
+        "me.shedaniel.clothconfig2.gui.widget.SearchFieldEntry",
+        "me.shedaniel.clothconfig2.gui.entries.DropdownBoxEntry$DefaultSelectionTopCellElement",
+        // Debugify (the bug titles on its settings screen)
+        "dev.isxander.debugify.client.gui.ConfigGuiHelper",
+        // SpectreLib (Cherished Worlds' settings: enum values)
+        "com.illusivesoulworks.spectrelib.config.client.screen.EditConfigScreen$EnumConfigEntry",
+        "com.illusivesoulworks.spectrelib.config.client.screen.EditConfigScreen$ConfigList",
+        // Mouse Tweaks (its settings screen)
+        "yalter.mousetweaks.ConfigScreen",
+        // Network Protocol Disconnect (its settings screen)
+        "net.mobilelize.netprodis.config.ConfigMenu",
+        // EMF Compat Core (its settings screen, also the Not Enough Animations addon's options)
+        "strm.emfcompat.core.client.ConfigScreen",
+        "strm.emfcompat.core.client.ConfigScreen$OptionEntry",
+        "strm.emfcompat.core.client.ConfigScreen$HeaderEntry",
+        // Multi Key Bindings (the Visible / Hidden buttons in its key visibility edit mode)
+        "us.kenny.core.MultiKeyBindingEntry",
+        "us.kenny.core.profile.KeyEntryVisibilityController",
+        // Axiom (its chat messages: tips on joining, server permissions, file and blueprint notices; its toasts and
+        // overlay messages; the values and key hints shown at display and marker entities)
+        "com.moulberry.axiom.AxiomClient",
+        "com.moulberry.axiom.ClientEvents",
+        "com.moulberry.axiom.clipboard.Clipboard",
+        "com.moulberry.axiom.clipboard.Placement",
+        "com.moulberry.axiom.world_modification.Dispatcher",
+        "com.moulberry.axiom.displayentity.DisplayEntityManipulator",
+        "com.moulberry.axiom.marker.MarkerEntityManipulator",
+        "com.moulberry.axiom.editor.EditorUI",
+        "com.moulberry.axiom.editor.windows.BlueprintCreateWindow",
+        "com.moulberry.axiom.editor.windows.MainMenuBar",
+        "com.moulberry.axiom.editor.windows.clipboard.BlueprintBrowserWindow",
+        "com.moulberry.axiom.restrictions.ClientRestrictions",
+        "com.moulberry.axiom.tools.script_brush.ScriptBrushTool",
+        "com.moulberry.axiom.GeneralGameFeatures",
+        "com.moulberry.axiom.buildertools.SmearBuilderTool",
+        "com.moulberry.axiom.tools.floodfill.FloodfillTool",
+        "com.moulberry.axiom.clipboard.Selection",
+        "com.moulberry.axiom.editor.windows.operations.PaletteReplaceWindow",
+        "com.moulberry.axiom.utils.RegionHelper",
+        "com.moulberry.axiom.capabilities.Tinker",
+        "com.moulberry.axiom.operations.RebuildOperation",
+        "com.moulberry.axiom.editor.windows.AllowImageAnnotationHostOverlay",
+        "com.moulberry.axiom.buildertools.CloneBuilderTool",
+        "com.moulberry.axiom.buildertools.MoveBuilderTool",
+        // Axiom, group axiom-screens (its own screens: the introduction, the colour and gradient tabs of the
+        // creative menu, display and marker entity editing, tool and toolbar switching)
+        "com.moulberry.axiom.screen.AxiomIntroductionScreen",
+        "com.moulberry.axiom.screen.CreativeColourScreen",
+        "com.moulberry.axiom.screen.CreativeGradientScreen",
+        "com.moulberry.axiom.screen.EditDisplayEntityScreen",
+        "com.moulberry.axiom.screen.EditMarkerScreen",
+        "com.moulberry.axiom.screen.SwitchBuilderToolScreen",
+        "com.moulberry.axiom.screen.SwitchHotbarScreen",
+        // Raise Sound Limit Simplified (its Cloth Config settings screen and the button that opens it)
+        "com.ishland.fabric.rsls.common.cloth_config.ConfigScreenUtils",
+        // Atmospherics (copy and paste messages of its colour pickers, the [ON] / [OFF] marks of the bulk apply and
+        // bulk copy screens)
+        "com.beash.atmospherics.screen.FogConfigScreen$BulkCopyOptionsScreen",
+        "com.beash.atmospherics.screen.NightFogScreen",
+        "com.beash.atmospherics.screen.NightHazeScreen",
+        "com.beash.atmospherics.screen.SkyConfigScreen",
+        // Better Clouds (the "built-in" mark of the noise presets)
+        "com.qendolin.betterclouds.config.gui.NoisePresetGUI",
+        // CreativeCore (the empty ingredient picker)
+        "team.creative.creativecore.common.util.ingredient.GuiCreativeIngredientHandler$4",
+        // EclipseUI (the default title and category name of its settings screens)
+        "dev.eclipseui.impl.ConfigScreenBuilderImpl",
+        "dev.eclipseui.impl.ConfigScreenBuilderImpl$CategoryBuilderImpl",
+        // Elytra Trails (the message of the contrails key)
+        "dbrighthd.elytratrails.ElytraTrailsKeybind",
+        // Iris (its page in the Sodium video settings, the Vulkan warning, the shader pack list)
+        "net.irisshaders.iris.compat.sodium.config.IrisConfig",
+        "net.irisshaders.iris.gui.element.ShaderPackSelectionList",
+        // LambDynamicLights (its search fields)
+        "dev.lambdaurora.lambdynlights.gui.SettingsScreen$TabContext",
+        // More Culling ("Value:" on its sliders)
+        "ca.fxco.moreculling.config.cloth.DynamicFloatSliderEntry",
+        "ca.fxco.moreculling.config.cloth.DynamicIntSliderEntry",
+        // Resourceful Config (link window, select and remove buttons, an empty key)
+        "com.teamresourceful.resourcefulconfig.client.components.CustomLinkModal",
+        "com.teamresourceful.resourcefulconfig.client.components.options.Options",
+        "com.teamresourceful.resourcefulconfig.client.components.options.misc.draggable.DraggableItem",
+        "com.teamresourceful.resourcefulconfig.client.components.options.types.KeybindOptionWidget",
+        // Schematic Preview (the messages in the preview box)
+        "ru.dimaskama.schematicpreview.gui.widget.SchematicPreviewWidget",
+        // Sodium (one value of its graphics API setting)
+        "net.caffeinemc.mods.sodium.client.gui.SodiumConfigBuilder",
+        // Sound Physics Remastered (the marks after the block names in its block lists)
+        "com.sonicether.soundphysics.config.blocksound.BlockSoundTypeDefinition",
+        "com.sonicether.soundphysics.config.blocksound.BlockTagDefinition",
+        // YetAnotherConfigLib (the empty text field)
+        "dev.isxander.yacl3.gui.controllers.string.StringControllerElement"
+}, priority = 2000, remap = false)
+public abstract class HardcodedTextsMixin {
+}

@@ -42,7 +42,8 @@ import java.util.Set;
  *       {@code "Delete %s screenshots?"}) is passed through {@link Texts#concat}, which puts the same values
  *       into the translation;</li>
  *   <li>with {@code "literal": true}, every text the class gives to {@code Component.literal} is looked up
- *       too ({@link Texts#literal}), for texts made at run time (Better Advancements' criteria tooltip);</li>
+ *       too ({@link Texts#literal}), for texts made at run time (Better Advancements' criteria tooltip); on
+ *       1.21.11 and 1.21.1 the call is found under its intermediary name;</li>
  *   <li>with {@code "arrays": true}, every text array the methods read from a static field is looked up
  *       too ({@link Texts#array}), for texts a mod keeps in an array it fills before the languages load
  *       (Head Tracker's compass letters);</li>
@@ -64,6 +65,12 @@ public final class TextPatcher {
     private static final String TEXTS = "io/github/hiveko/vanillafinest/translations/texts/Texts";
     private static final String STRING = "Ljava/lang/String;";
     private static final String COMPONENT = "net/minecraft/network/chat/Component";
+    /**
+     * Component and its literal method under the names other mods' code has on 1.21.11 and 1.21.1, where mods
+     * are written against the game's intermediary names. No class has these names on 26.1 and later.
+     */
+    private static final String COMPONENT_INTERMEDIARY = "net/minecraft/class_2561";
+    private static final String LITERAL_INTERMEDIARY = "method_43470";
 
     /** One group of {@value #FILE}. {@code texts}: the mod's text → full translation key. */
     record Group(String id, String mod, String methods, boolean literal, boolean arrays, Set<String> calls,
@@ -202,9 +209,7 @@ public final class TextPatcher {
     }
 
     private static boolean patchCall(MethodNode m, Group g, MethodInsnNode call) {
-        if (g.literal() && call.getOpcode() == Opcodes.INVOKESTATIC
-                && call.owner.equals(COMPONENT) && call.name.equals("literal")
-                && call.desc.startsWith("(" + STRING + ")")) {
+        if (g.literal() && isComponentLiteral(call)) {
             InsnList add = new InsnList();
             add.add(new LdcInsnNode(g.id()));
             add.add(new MethodInsnNode(Opcodes.INVOKESTATIC, TEXTS, "literal", "(" + STRING + STRING + ")" + STRING, false));
@@ -219,6 +224,13 @@ public final class TextPatcher {
             return true;
         }
         return false;
+    }
+
+    /** A call of {@code Component.literal(String)}, under the game's own name or its intermediary name. */
+    private static boolean isComponentLiteral(MethodInsnNode call) {
+        if (call.getOpcode() != Opcodes.INVOKESTATIC || !call.desc.startsWith("(" + STRING + ")")) return false;
+        return (call.owner.equals(COMPONENT) && call.name.equals("literal"))
+                || (call.owner.equals(COMPONENT_INTERMEDIARY) && call.name.equals(LITERAL_INTERMEDIARY));
     }
 
     private static boolean patchField(MethodNode m, Group g, AbstractInsnNode insn) {

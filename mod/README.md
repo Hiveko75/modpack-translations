@@ -23,7 +23,7 @@ there and `loadFrom` ends with `ImmutableMap.copyOf`.
   shader's own file format. The shader pack is never opened, copied or changed; Iris is only handed
   the texts when it asks for them, and a text the shader pack has itself always wins.
 
-## Hard-coded texts module (26.3)
+## Hard-coded texts module (all versions; the list below is the one of 26.3)
 
 Some mods write their texts straight into their code instead of a language file, so no resource pack can
 translate them and English players sometimes see raw option ids. This module makes them normal texts:
@@ -65,6 +65,16 @@ The list is `platform/mc26.3/resources/modpack-translations.texts.json`; `mixin.
 lists the same classes. Texts not in the list are not touched, and when a mod update changes a text, that
 text simply stays in the mod's words. A text built from values ("Delete 3 screenshots?") is listed with
 `%s` and keeps its values in the translation (`%1$s` lets a translation leave out the English plural "s").
+
+The four older versions (26.2, 26.1.2, 1.21.11, 1.21.1) have the module since 1 January 2027. Their lists
+(`platform/mc<version>/resources/modpack-translations.texts.json`) are the 26.3 list without Essential, cut down to
+the mods of each pack and to the classes that have at least one of the texts in the pack's version of the mod. Run on
+the packs' mod files, the 26.3 list changes 486 places, the older ones 478 (26.2), 473 (26.1.2), 468 (1.21.11) and 356
+(1.21.1). The difference is texts that an older version of a mod words differently; they stay in the mod's words.
+Most of them are Screenshot Gallery 1.2 on 1.21.1. `platform/legacy-v1` has one class list for 26.2, 26.1.2 and
+1.21.11 (every class of the three lists; the plugin applies it only to the classes in the running version's list),
+and 1.21.1 has its own. On 1.21.11 and 1.21.1 other mods call `Component.literal` under its intermediary name
+(`class_2561.method_43470`), so `TextPatcher` looks for both names.
 
 ## Data pack texts module (26.3)
 

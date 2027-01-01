@@ -12,11 +12,11 @@ import org.slf4j.LoggerFactory;
  * the 26.3 jar ({@code HungarianPacks}). English corrections are not here: they are in Modpack Patches.
  *
  * <ul>
- *   <li><b>Hard-coded texts</b> (texts/, 26.3): texts written into other mods' code become translatable
+ *   <li><b>Hard-coded texts</b> (texts/, all versions): texts written into other mods' code become translatable
  *       ({@code modpack-translations.<mod>.<name>}; the list is modpack-translations.texts.json).</li>
  *   <li><b>Data pack texts</b> (26.3): plain advancement, chat, action bar and title texts from data packs
  *       ({@code modpack-translations.dp.<the English text>}).</li>
- *   <li><b>Shader menus</b> (26.3): shader pack menu texts from resource packs, and resource packs' Iris
+ *   <li><b>Shader menus</b> (all versions): shader pack menu texts from resource packs, and resource packs' Iris
  *       texts win over Iris' own language files again.</li>
  *   <li><b>Extreme Sound Muffler</b> (26.3): block and sound names in the game's language.</li>
  *   <li><b>Editors</b> (26.3): Axiom's and Flashback's editors stay English while their add-on is off.</li>

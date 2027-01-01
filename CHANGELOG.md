@@ -26,6 +26,15 @@
   texts wins over Iris's language file. The texts were in these files already; the code that hands them to Iris was only
   in 26.3 and 26.4. Made for the Iris of each pack: 1.11.2, 1.11.3, 1.10.7 and 1.8.14. With another Iris version the
   module stays off and the log says so. (Added on 1 January, after the 1.2.0 files.)
+- **Texts written into mods' code on 26.2, 26.1.2, 1.21.11 and 1.21.1:** the module that makes such texts translatable
+  was only in 26.3 and 26.4, so on the older versions these texts stayed English although their Hungarian was in the
+  file. Now the four older versions have the module and a list of their own: the 26.3 list without Essential, cut down
+  to the mods and classes of each pack (Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify,
+  EMF Compat, Mouse Tweaks, Iris and others). Of the 486 places the list changes in the mods of 26.3, 478 are found on
+  26.2, 473 on 26.1.2, 468 on 1.21.11 and 356 on 1.21.1. The rest are texts that an older version of a mod words
+  differently, and they stay English: most of Screenshot Gallery 1.2 on 1.21.1, and a few texts of Atmospherics, Cloth
+  Config, Elytra Trails, Better Advancements and others. Debugify 1.21.1+1.1 does not have its bug titles in its file,
+  so whether they are translated on 1.21.1 is not known. (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

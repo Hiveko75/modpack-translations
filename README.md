@@ -149,7 +149,7 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
   [3d-remix](https://github.com/Hiveko75/3d-remix). Change them there first, then copy the files here unchanged. Once the
   pack is applied, its own files win.
 - `pack/` is the Hungarian Translations resource pack (`pack.mcmeta` at its root), with
-  `assets/<mod>/lang/hu_hu.json`, `CREDITS.txt` and `LICENSE.txt`. The 26.3 build copies it into the jar as
+  `assets/<mod>/lang/hu_hu.json`, `CREDITS.txt` and `LICENSE.txt`. Each of the six builds copies it into the jar as
   `resourcepacks/hungarian`.
 - `addons/axiom-editor/`, `addons/flashback-editor/`, `addons/colourful-containers/`: the add-on packs, copied
   into the jar as `resourcepacks/hungarian_<name>` (their README.md is left out).
@@ -161,6 +161,23 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
   placeholders, § codes, line breaks), `build_pack.py` (puts checked batches into `pack/`,
   `--into addons/axiom-editor` for an add-on), `check_json.py` (every JSON file of the packs), `check_terms.py` with `terms.json` (every language file of our mods, and the Helper's welcome.<lang>.md pages line by line against welcome.md, uses the game's own words for game things; `--version 26.3` downloads the game's language files), `check_english.py` (Hungarian keys that have no English text anywhere, which would show in Hungarian in an
   English game with Hungarian as the second language), `STYLE.md`.
+
+### Checking a specific Minecraft version
+
+Run `python -I tools/check_english.py` for a repository-wide comparison only.
+For one version, add `--target 26.2 --inventory merged/en_us.json`. Supply the flat
+English dictionary from that exact setup, including game, mods and enabled packs.
+Optionally pass `--active active.json`, an independently collected object keyed by
+the strings in use, including hard-coded strings. Without it every Hungarian key
+is checked. Target snapshots alone are partial and cannot give a complete pass.
+
+Use `python -I tools/check_terms.py --game game --target 26.2 --inventory merged/en_us.json pack addons overrides/hu_hu.json`
+with game language files in `game/`. Without the inventory this checks only keys
+paired with local game, target snapshot and repository English. Inspect the
+unpaired counts. Shader language files use `shaders/tools/check_shader.py`.
+Batch imports reject changed shared wording by default. Put target differences
+in `overrides/hu_hu.json` or pass `--replace-shared` first for an intentional global edit.
+
 - Jars are built only by hand: Actions → Build (jars under the run's Artifacts) or Actions → Release
   (publishes `mod_version` from `mod/gradle.properties` as a release).
 

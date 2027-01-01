@@ -3,7 +3,7 @@
   "id": "modpack-translations",
   "version": "${version}",
   "name": "Modpack Translations",
-  "description": "Translations for the mods, shader packs and data packs in the Vanilla Finest modpacks, with the code that makes them possible. On 26.3: texts that are hard-coded in other mods become translatable (Screenshot Gallery, Better Advancements, Axiom's chat messages and more), plain advancement, chat and title texts from data packs can be translated, shader pack menus take their texts from resource packs, Extreme Sound Muffler lists blocks and sounds in the game's language, and the Hungarian Translations resource pack with its three add-ons is built in (Options > Resource Packs). On every version: Gnetum's page in Video Settings follows the game's language. Each module only runs when its mod is installed in a version it was made for.",
+  "description": "Translations for the mods, shader packs and data packs in the Vanilla Finest modpacks, with the code that makes them possible. On all six versions, texts that are hard-coded in other mods become translatable (Screenshot Gallery, Better Advancements, Axiom's chat messages and more), plain advancement, chat and title texts from data packs can be translated, shader pack menus take their texts from resource packs, Extreme Sound Muffler lists blocks and sounds in the game's language, and the Hungarian Translations resource pack with its three add-ons is built in (Options > Resource Packs). On every version: Gnetum's page in Video Settings follows the game's language. Essential code texts are supported on 26.3 and 26.4. Optional integrations depend on the installed mods.",
   "authors": ["Hiveko"],
   "contact": {
     "sources": "https://github.com/Hiveko75/modpack-translations",

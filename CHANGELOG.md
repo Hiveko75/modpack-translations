@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Translation checks now report target-specific English coverage and check packaged shader files. Batch imports protect existing shared wording.
+- Added Hungarian for 33 older Dungeons and Taverns texts. See the details below.
+
 ## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
@@ -72,7 +77,7 @@
 - **Dungeons and Taverns on the older versions:** 26.2, 26.1.2 and 1.21.1 carry an older Dungeons and Taverns, with
   texts that 6.2.0 no longer has. These 33 are in Hungarian now: maps (tavern, village, shrine tiers, ancient city, End
   lighthouse), two advancements, the savanna well and, on 1.21.1, the pack's own potions and arrows ("Lebegés
-  bájitala", "Enyészet nyila"), named as in 6.2.0. The pack version of 1.21.11 (5.1.0) was not read.
+  bájitala", "Enyészet nyila"), named as in 6.2.0. The pack version of 1.21.11 (5.1.0) was not read. These changes came after the published 1.2.0 files.
 
 ## 1.1.0
 

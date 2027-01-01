@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import re
+import runpy
 import sys
 from http.client import HTTPSConnection
 from pathlib import Path
@@ -151,10 +152,50 @@ def check_concept(path, key, text, lang, name, concept, game_words, allowed):
     return errors, 0
 
 
-def check_file(path, game, terms, ignore):
-    errors = warnings = 0
-    lang = lang_of(path)
-    if WELCOME_FILE.match(os.path.basename(path)):
+def pack_context(target, inventory, game):
+    root = Path(HERE).parent
+    audit = runpy.run_path(str(root / "tools/check_english.py"))
+    if target not in audit["TARGETS"]:
+        sys.exit(f"Unknown Minecraft version: {target}")
+    english = {} if inventory else dict(game.get("en_us", {}))
+    english.update(audit["english_for"](root, target, inventory))
+    changes = {}
+    for group in load_json(root / "overrides/hu_hu.json"):
+        if target in group["versions"]:
+            changes.setdefault(group["namespace"], {}).update(group["texts"])
+    return english, changes
+
+
+def is_pack_file(path):
+    source = Path(path).resolve()
+    root = Path(HERE).parent
+    return source.name == "hu_hu.json" and any(
+        source.is_relative_to(root / folder) for folder in ("pack", "addons", "overrides")
+    )
+
+
+def pack_pairs(path, context):
+    english, changes = context
+    source = Path(path).resolve()
+    root = Path(HERE).parent
+    if source == root / "overrides/hu_hu.json":
+        pairs = [(k, v) for group in changes.values() for k, v in group.items()]
+    else:
+        own = load_json(path)
+        if source.is_relative_to(root / "pack/assets"):
+            own.update(changes.get(source.parents[1].name, {}))
+        pairs = list(texts(own))
+    matched = sum(k in english for k, _ in pairs)
+    print(f"{path}: {matched} paired, {len(pairs) - matched} without target English")
+    return english, pairs
+
+
+def check_file(path, game, terms, ignore, context=None):
+    if context and is_pack_file(path):
+        english, pairs = pack_pairs(path, context)
+        if pairs and not any(k in english for k, _ in pairs):
+            return 1, 0
+    elif WELCOME_FILE.match(os.path.basename(path)):
         english = md_lines(os.path.join(os.path.dirname(path), "welcome.md"))
         own = md_lines(path)
         if sorted(own) != sorted(english):
@@ -166,6 +207,12 @@ def check_file(path, game, terms, ignore):
     else:
         english = dict(texts(load_json(os.path.join(os.path.dirname(path), "en_us.json"))))
         pairs = texts(load_json(path))
+    return check_pairs(path, pairs, english, game, terms, ignore)
+
+
+def check_pairs(path, pairs, english, game, terms, ignore):
+    errors = warnings = 0
+    lang = lang_of(path)
     for key, text in pairs:
         if any(p.search(key) for p in ignore) or key not in english:
             continue
@@ -182,14 +229,22 @@ def check_file(path, game, terms, ignore):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game")
+    ap.add_argument("--target")
+    ap.add_argument("--inventory", type=Path)
     ap.add_argument("--version")
     ap.add_argument("--terms", default=os.path.join(HERE, "terms.json"))
     ap.add_argument("paths", nargs="+")
     args = ap.parse_args()
+    if args.inventory and not (args.target or args.version):
+        ap.error("Use --target with --inventory")
+    if args.target and args.version and args.target != args.version:
+        ap.error("Game and target versions must match")
     terms = load_json(args.terms)
     ignore = [re.compile(p) for p in terms.get("ignore_keys", [])]
 
     files = language_files(args.paths)
+    if not files:
+        ap.error("No supported language files selected")
     langs = sorted({lang_of(f) for f in files} | {"en_us"})
     if args.game:
         game = {l: load_json(os.path.join(args.game, f"{l}.json")) for l in langs
@@ -204,8 +259,10 @@ def main():
         game["hu_hu"] = {**game["hu_hu"], **load_json(pack_hu)}
 
     errors = warnings = 0
+    target = args.target or args.version
+    context = pack_context(target, args.inventory, game) if target and any(map(is_pack_file, files)) else None
     for path in sorted(files):
-        bad, missing = check_file(path, game, terms, ignore)
+        bad, missing = check_file(path, game, terms, ignore, context)
         errors += bad
         warnings += missing
     print(f"{len(files)} files, {errors} error(s), {warnings} warning(s)")

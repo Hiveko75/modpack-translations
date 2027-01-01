@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
  * Modpack Translations: everything the Vanilla Finest modpacks need to show other mods, shader
  * packs and data packs in the player's language. The code makes texts translatable that are not (the
  * modules below); the translations themselves are resource packs, and the Hungarian ones are built into
- * the 26.3 jar ({@code HungarianPacks}). English corrections are not here: they are in Modpack Patches.
+ * all six jars ({@code HungarianPacks}). English corrections are not here: they are in Modpack Patches.
  *
  * <ul>
  *   <li><b>Hard-coded texts</b> (texts/, all versions): texts written into other mods' code become translatable
@@ -18,11 +18,11 @@ import org.slf4j.LoggerFactory;
  *       ({@code modpack-translations.dp.<the English text>}).</li>
  *   <li><b>Shader menus</b> (all versions): shader pack menu texts from resource packs, and resource packs' Iris
  *       texts win over Iris' own language files again.</li>
- *   <li><b>Extreme Sound Muffler</b> (26.3): block and sound names in the game's language.</li>
- *   <li><b>Editors</b> (26.3): Axiom's and Flashback's editors stay English while their add-on is off.</li>
+ *   <li><b>Extreme Sound Muffler</b> (all versions): block and sound names in the game's language.</li>
+ *   <li><b>Editors</b> (all versions): Axiom's and Flashback's editors stay English while their add-on is off.</li>
  *   <li><b>Gnetum</b> (gnetum/, all versions): its page in Video Settings follows the current language.</li>
  * </ul>
- * Each module only runs when its mod is installed in a version it was made for ({@link ModuleCheck}).
+ * Essential code texts apply to 26.3 and 26.4. See {@link ModuleCheck} for versioned integrations.
  */
 public class VanillaFinestTranslations implements ClientModInitializer {
     public static final String MOD_ID = "modpack-translations";

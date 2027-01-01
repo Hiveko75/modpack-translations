@@ -105,6 +105,60 @@ class ToolTests(unittest.TestCase):
         terms = runpy.run_path(str(ROOT / "tools/check_terms.py"))
         self.assertIn("concepts", terms["load_json"](ROOT / "tools/terms.json"))
 
+    def test_shared_import_requires_explicit_replacement(self):
+        merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]
+        repo = self.folder.parent
+        merge(repo, ["26.2", str(self.folder)])
+        self.write_batch("Sound", "Más")
+        args = ["1.21.1", str(self.folder)]
+        with self.assertRaisesRegex(SystemExit, "shared translation"):
+            merge(repo, args)
+        self.assertFalse((repo / "source/1.21.1/en_us.json").exists())
+        merge(repo, ["--replace-shared", *args])
+        output = repo / "pack/assets/demo/lang/hu_hu.json"
+        self.assertEqual(json.loads(output.read_bytes()), {"name": "Más"})
+
+    def test_target_inventory(self):
+        audit = runpy.run_path(str(ROOT / "tools/check_english.py"))
+        for path, data in [
+            ("mod/build/resources/main/assets/demo/lang/en_us.json", {"stale": "old"}),
+            ("pack/assets/demo/lang/hu_hu.json", {"old": "A", "stale": "B"}),
+            ("source/1.21.1/en_us.json", {"demo": {"old": "A"}}),
+            ("mod/platform/mc26.2/resources/assets/demo/lang/en_us.json", {"new": "C"}),
+        ]:
+            dest = self.folder / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(json.dumps(data), encoding="utf8")
+        english = audit["english_for"]
+        self.assertEqual(english(self.folder, "26.2"), {"new": "C"})
+        self.assertEqual(english(self.folder), {"old": "A", "new": "C"})
+        target = english(self.folder, "1.21.1")
+        self.assertEqual(audit["audit"](self.folder, target, "1.21.1", {"old"})[:2], (1, 1))
+        self.assertEqual(len(audit["audit"](self.folder, target)[2]), 1)
+        self.assertEqual(english(self.folder, "26.2", dest), {"new": "C"})
+        with self.assertRaises(ValueError):
+            english(self.folder, "26.2", self.folder / "input.json")
+
+    def test_effective_terms(self):
+        terms = runpy.run_path(str(ROOT / "tools/check_terms.py"))
+        context = terms["pack_context"]("1.21.1", None, {})
+        path = ROOT / "pack/assets/dnt/lang/hu_hu.json"
+        self.assertTrue(terms["is_pack_file"](path))
+        english, pairs = terms["pack_pairs"](path, context)
+        key = "advancement.dnt.nether.find_skeleton_tower"
+        self.assertIn(key, english)
+        self.assertIn("összes", dict(pairs)[key])
+        overrides = ROOT / "overrides/hu_hu.json"
+        self.assertIn((key, dict(pairs)[key]), terms["pack_pairs"](overrides, context)[1])
+        self.assertEqual(terms["check_file"](path, {}, {"concepts": {}}, [], context), (0, 0))
+
+    def test_shader_contents(self):
+        jars = runpy.run_path(str(ROOT / "tools/check_jars.py"))
+        files = jars["expected_files"]("1.21.1")
+        shaders = [key for key in files if key.endswith(".lang")]
+        self.assertEqual(len(shaders), 4)
+        self.assertTrue(all(isinstance(files[key], bytes) and files[key] for key in shaders))
+
     def test_pack_destinations(self):
         merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]
         repo = self.folder.parent

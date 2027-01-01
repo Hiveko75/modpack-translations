@@ -24,6 +24,9 @@ def expected_files(target):
             raise ValueError(f"No Hungarian translations in {folder}")
         for path in folder.glob("assets/*/*/*.json"):
             files[prefix + path.relative_to(folder).as_posix()] = json.loads(path.read_bytes())
+    for shader in ("bliss", "complementary", "eclipse", "euphoria_patches"):
+        relative = f"assets/modpack-translations/shader_lang/{shader}/hu_hu.lang"
+        files["resourcepacks/hungarian/" + relative] = (PACKS["hungarian"] / relative).read_bytes()
     for group in json.loads((ROOT / "overrides/hu_hu.json").read_bytes()):
         if target in group["versions"]:
             key = f"resourcepacks/hungarian/assets/{group['namespace']}/lang/hu_hu.json"
@@ -41,9 +44,12 @@ def verify(jar, target, version):
     expected = expected_files(target)
     names = jar.namelist()
     for path, data in expected.items():
-        if names.count(path) != 1 or json.loads(jar.read(path)) != data:
+        if names.count(path) != 1:
+            raise ValueError(f"{jar.filename}: expected one copy of {path}")
+        content = jar.read(path)
+        if (content if isinstance(data, bytes) else json.loads(content)) != data:
             raise ValueError(f"{jar.filename}: missing, duplicate or incorrect {path}")
-    print(f"{target}: verified four packs and {len(expected) - len(PACKS)} JSON files")
+    print(f"{target}: verified four packs and {len(expected) - len(PACKS)} JSON and shader files")
 
 
 def main(folder):

@@ -1,13 +1,13 @@
 """Puts checked translations into the pack.
 
-    python3 tools/build_pack.py [--into <pack folder>] <minecraft version> <batch dir> [<batch dir> ...]
+    python3 tools/build_pack.py [--replace-shared] [--into <pack folder>] <minecraft version> <batch dir> [<batch dir> ...]
 
 --into puts the texts into another pack folder of this repository instead of pack/ (an add-on such as
 addons/axiom-editor); its assets/<namespace>/lang/hu_hu.json files are made the same way.
 
 Each batch dir has input.json ({"namespace": {"key": {"en": ..., "current"?: ..., "review"?: true}}}) and
 hu.json ({"namespace": {"key": "Hungarian"}}), checked with tools/check.py. The Hungarian texts are merged into
-pack/assets/<namespace>/lang/hu_hu.json (existing entries are replaced), and the English each text was made
+pack/assets/<namespace>/lang/hu_hu.json (changing existing entries requires --replace-shared), and the English each text was made
 from goes into source/<minecraft version>/en_us.json, so a later mod update can show which English texts
 changed. Review items (a mod's own Hungarian that was improved) go in only when the new text differs.
 """
@@ -51,7 +51,20 @@ def write_namespace(root, into, ns, keys, source):
         fh.write('\n')
 
 
+def protect_shared(root, into, added):
+    for ns, keys in added.items():
+        path = repository_file(root, into, 'assets', ns, 'lang', 'hu_hu.json')
+        current = json.loads(path.read_bytes()) if path.exists() else {}
+        for key, value in keys.items():
+            if key in current and current[key] != value:
+                sys.exit(f'{ns}.{key} already has a shared translation. Use overrides/hu_hu.json '
+                         'for a version difference or --replace-shared for a deliberate global edit.')
+
+
 def merge_batches(root, args):
+    replace_shared = args[:1] == ['--replace-shared']
+    if replace_shared:
+        args = args[1:]
     into = 'pack'
     if args[:1] == ['--into']:
         into, args = args[1].rstrip('/'), args[2:]
@@ -74,6 +87,8 @@ def merge_batches(root, args):
                     continue
                 added.setdefault(ns, {})[k] = text
                 source.setdefault(ns, {})[k] = item['en']
+    if not replace_shared:
+        protect_shared(root, into, added)
     total = 0
     for ns, keys in sorted(added.items()):
         write_namespace(root, into, ns, keys, source)

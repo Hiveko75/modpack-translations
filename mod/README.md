@@ -10,12 +10,12 @@ The four older versions (26.2, 26.1.2, 1.21.11, 1.21.1) have both parts since 1 
 `platform/legacy-v1`; 1.21.1 has its own in `platform/mc1.21.1`, because the game class is called `ResourceLocation`
 there and `loadFrom` ends with `ImmutableMap.copyOf`.
 
-- **Resource packs can translate Iris again (26.3 with Iris 1.11.7, 26.4 with Iris 1.12.5).** Iris copies its own language file
+- **Resource packs can translate Iris again (all six versions).** Iris copies its own language file
   into Minecraft's texts again each time the next mod's language file is read, so a resource pack's
   Iris texts were always overwritten (in Hungarian, Iris's own "Be-" / "Ki-" stayed on every shader
   on/off button). When the texts are finished, Iris's language files are read once more in the normal
   order, Iris's own first and resource packs on top. Only Iris's own texts are affected.
-- **Shader menu texts from resource packs (26.3 with Iris 1.11, 26.4 with Iris 1.12).** A shader pack's settings menu is
+- **Shader menu texts from resource packs (all six versions).** A shader pack's settings menu is
   translated by the language files inside the pack, and a pack without one for the game's language
   shows English (Complementary only has English). A resource pack can now supply the missing texts:
   `assets/modpack-translations/shader_lang/index.json` lists which shader pack names (regular
@@ -147,5 +147,5 @@ version's `CHANGELOG.md` section as notes. Locally, in this folder (Java 25 and 
 ./gradlew -p mc1.21.1 build      # -> mc1.21.1/build/libs
 ```
 
-The 26.3 build copies `../pack` and `../addons/*` into the jar as built-in resource packs
+Each of the six builds copies `../pack` and `../addons/*` into the jar as built-in resource packs
 (`resourcepacks/hungarian…`, registered by `HungarianPacks`). Client-side only; no settings file.

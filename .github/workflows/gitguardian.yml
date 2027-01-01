@@ -2,7 +2,7 @@ name: GitGuardian
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   scan:
-    if: github.repository == 'Hiveko75/modpack-translations' && github.ref == 'refs/heads/main' && !github.event.deleted
+    if: github.repository == 'Hiveko75/modpack-translations' && github.ref_type == 'branch' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

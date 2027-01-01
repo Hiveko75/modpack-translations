@@ -497,7 +497,7 @@
   "jade.access.entity.leashed_to": "Ehhez kötve: %s",
   "jade.access.entity.is_leashing": "Lasszón tartja: %s",
   "jade.access.held_item.main": "Domináns kéz: %s",
-  "jade.access.held_item.off": "Másodlagos kéz: %s",
+  "jade.access.held_item.off": "Másik kéz: %s",
   "config.jade.plugin_jade_access.npc_description": "NPC leírása",
   "jade.access.npc_description": "%s (%s)",
   "config.jade.plugin_jade.block_properties": "Blokktulajdonságok",

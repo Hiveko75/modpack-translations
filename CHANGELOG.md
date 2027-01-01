@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The off hand is "másik kéz" in four more texts (AppleSkin, Jade, Xaero's Better PVP), as in the rest of the pack, and
+  the two banner patterns with the pack's own names say "zászlóminta" like the game's other banner patterns.
 - Removed the texts of 18 more mods that the packs no longer ship (814 texts): Salt's Anti-Aliasing, Gamma Utils,
   Dynamic FPS, Balm with Kuma API, LAN World Plug-n-Play, Name Tag Upgrade, Immersive Storms, Particle Core, Lumina,
   Locked In Slots, Head Tracker, Skyboxify, Better Happy Ghast Controls, GUI Scaler, JJElytraSwap, Toggle Nametags,

@@ -1542,7 +1542,8 @@
       "_note": "The word in item.modifiers.offhand (When in Off Hand:), without the rest of that text. Hungarian as in our pack: másik kéz.",
       "extra": {
         "hu_hu": [
-          "másik kéz"
+          "másik kéz",
+          "másik kez"
         ],
         "cs_cz": [
           "druhé ru"

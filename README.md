@@ -171,11 +171,15 @@ English dictionary from that exact setup, including game, mods and enabled packs
 Optionally pass `--active active.json`, an independently collected object keyed by
 the strings in use, including hard-coded strings. Without it every Hungarian key
 is checked. Target snapshots alone are partial and cannot give a complete pass.
+Both tools accept an independent active-key file. Never derive it from the English
+inventory, since that would hide the missing keys you are checking for.
 
 Use `python -I tools/check_terms.py --game game --target 26.2 --inventory merged/en_us.json pack addons overrides/hu_hu.json`
 with game language files in `game/`. Without the inventory this checks only keys
 paired with local game, target snapshot and repository English. Inspect the
-unpaired counts. A partial terminology check exits with code 2. Run the English
+unpaired counts. Add the same independent `--active active.json` to exclude
+inactive keys. Missing pairs or zero matches produce a partial result even with
+an inventory. A partial terminology check exits with code 2. Run the English
 check separately to enforce coverage. Shader language files use `shaders/tools/check_shader.py`.
 Batch imports reject changed shared wording by default. Put target differences
 in `overrides/hu_hu.json` or pass `--replace-shared` first for an intentional global edit.

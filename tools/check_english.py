@@ -18,6 +18,14 @@ def read_object(path):
     return data
 
 
+def active_keys(path, inventory):
+    if not path:
+        return None
+    if inventory and path.samefile(inventory):
+        raise SystemExit("Provide an independent active-key list, separate from the English inventory")
+    return read_object(path)
+
+
 def english_for(root, target=None, inventory=None):
     """Minecraft combines keys across namespaces. Never read build outputs."""
     if inventory:
@@ -73,7 +81,7 @@ def main():
     if (args.inventory or args.active) and not args.target:
         parser.error("Specify --target for target inventories")
     english = english_for(ROOT, args.target, args.inventory)
-    active = read_object(args.active) if args.active else None
+    active = active_keys(args.active, args.inventory)
     matched, skipped, missing = audit(ROOT, english, args.target, active)
     label = args.target or "Repository union only"
     print(f"{label}: {matched} matched, {skipped} excluded, {len(missing)} unpaired")

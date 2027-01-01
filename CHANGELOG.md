@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Dungeons and Taverns on 1.21.1 now asks players to find the End castle and ship.
+  Piglin advancement titles on 1.21.1 and 1.21.11 follow their respective versions.
+  The two remnant names follow the English labels on 1.21.11, 26.1.2 and 26.2.
+- The terminology checker reports partial results for missing English pairs even with an inventory.
+
 - Translation checks now report target-specific English coverage and check packaged shader files. Batch imports protect existing shared wording.
 - Added Hungarian for 33 older Dungeons and Taverns texts, and own wording where the older versions say something else. See the details below.
 - Reworded 27 Dungeons and Taverns texts after a review, and trial chambers are "Küzdőtér" everywhere. See the details below.
@@ -91,7 +96,7 @@
   names of that version. On 1.21.1: the tavern quest, the Nether advancement, the piglin outstation, the Ghasted
   enchantment and the credits line. On 1.21.11 (5.1.0): the same three as on 26.2, and the 14 librarian advancements,
   which there say to level a novice librarian up in the structure ("Léptess szintet egy újonc könyvtárossal …").
-  The other differences (mostly "Buried" added to map names, spelling and capitals, reworded titles) keep the shared
+  The other differences (mostly "Buried" added to map names, spelling and capitals, other reworded titles) keep the shared
   text. (Added on 1 January, after the 1.2.0 files.)
 - **Dungeons and Taverns wording:** 27 texts reworded after a review of all 714. They now use the names the pack itself
   uses: "Eltemetett bánya térképtekercse", "Erdei ház", village maps as "… falu térképe", snowy taverns and wells as

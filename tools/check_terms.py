@@ -5,7 +5,8 @@ usage: python3 -I tools/check_terms.py --game <folder with the game's <lang>.jso
        python3 -I tools/check_terms.py --version 26.3 <file or folder> ...   (downloads the game's files from Mojang)
 
 For repository packs use --target with --game, or --version. A flat --inventory of merged English
-replaces the partial snapshot lookup. Partial checks exit 2 unless a terminology error takes precedence.
+replaces the partial snapshot lookup. Use --active for an independent list of in-use keys.
+Partial checks exit 2 unless a terminology error takes precedence.
 Use check_english.py separately to enforce active-key coverage.
 
 Each ordinary input file is a language file named <lang>.json (for example assets/keycaps/lang/de_de.json); a folder is
@@ -23,6 +24,7 @@ import re
 import runpy
 import sys
 from http.client import HTTPSConnection
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -156,7 +158,24 @@ def check_concept(path, key, text, lang, name, concept, game_words, allowed):
     return errors, 0
 
 
-def pack_context(target, inventory, game):
+@dataclass
+class PackContext:
+    english: dict
+    changes: dict
+    active: dict | None
+    matched: int = 0
+    unpaired: int = 0
+    excluded: int = 0
+
+    def partial(self, inventory):
+        print(f"Pack coverage: {self.matched} paired, {self.unpaired} unpaired, {self.excluded} excluded")
+        if not inventory or self.unpaired or not self.matched:
+            print("Partial target check. Verify the English inventory and the independent active-key list.")
+            return True
+        return False
+
+
+def pack_context(target, inventory, game, active=None):
     root = Path(HERE).parent
     audit = runpy.run_path(str(root / "tools/check_english.py"))
     if target not in audit["TARGETS"]:
@@ -167,7 +186,7 @@ def pack_context(target, inventory, game):
     for group in load_json(root / "overrides/hu_hu.json"):
         if target in group["versions"]:
             changes.setdefault(group["namespace"], {}).update(group["texts"])
-    return english, changes
+    return PackContext(english, changes, audit["active_keys"](active, inventory))
 
 
 def is_pack_file(path):
@@ -179,7 +198,7 @@ def is_pack_file(path):
 
 
 def pack_pairs(path, context):
-    english, changes = context
+    english, changes = context.english, context.changes
     source = Path(path).resolve()
     root = Path(HERE).parent
     if source == root / "overrides/hu_hu.json":
@@ -189,7 +208,13 @@ def pack_pairs(path, context):
         if source.is_relative_to(root / "pack/assets"):
             own.update(changes.get(source.parents[1].name, {}))
         pairs = list(texts(own))
+    if context.active is not None:
+        count = len(pairs)
+        pairs = [(k, v) for k, v in pairs if k in context.active]
+        context.excluded += count - len(pairs)
     matched = sum(k in english for k, _ in pairs)
+    context.matched += matched
+    context.unpaired += len(pairs) - matched
     print(f"{path}: {matched} paired, {len(pairs) - matched} without target English")
     return english, pairs
 
@@ -233,10 +258,13 @@ def parse_args():
     ap.add_argument("--game")
     ap.add_argument("--target")
     ap.add_argument("--inventory", type=Path)
+    ap.add_argument("--active", type=Path)
     ap.add_argument("--version")
     ap.add_argument("--terms", default=os.path.join(HERE, "terms.json"))
     ap.add_argument("paths", nargs="+")
     args = ap.parse_args()
+    if args.active and not args.inventory:
+        ap.error("Use --inventory with --active")
     if args.inventory and not (args.target or args.version):
         ap.error("Use --target with --inventory")
     if args.target and args.version and args.target != args.version:
@@ -275,17 +303,16 @@ def main():
     checking_pack = any(map(is_pack_file, files))
     if checking_pack and not target:
         sys.exit("Specify --target when checking pack files with --game")
-    context = pack_context(target, args.inventory, game) if checking_pack else None
-    if context and not args.inventory:
-        print("Partial target check. Missing English pairs are not checked. Supply --inventory for target coverage.")
+    context = pack_context(target, args.inventory, game, args.active) if checking_pack else None
     for path in sorted(files):
         bad, missing = check_file(path, game, terms, ignore, context)
         errors += bad
         warnings += missing
     print(f"{len(files)} files, {errors} error(s), {warnings} warning(s)")
+    partial = context and context.partial(args.inventory)
     if errors:
         sys.exit(1)
-    sys.exit(2 if context and not args.inventory else 0)
+    sys.exit(2 if partial else 0)
 
 
 if __name__ == "__main__":

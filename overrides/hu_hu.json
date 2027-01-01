@@ -711,7 +711,11 @@
       "advancement.dnt.adventure.tavern_quest": "Kereskedj egy fogadó térképészével, hogy küldetéstérképhez juss",
       "advancement.dnt.nether.find_nether_skeleton": "Fedezd fel az összes csontváztábort és csontváztornyot, az alvilági kikötőt, az erődöt és az alvilági vártornyot",
       "advancement.dnt.nether.find_piglin_outpost": "Törj be egy piglin-őrállomásra",
-      "enchantment.dnt.ghasted.desc": "Robbanó nyílvesszőket lő, amelyek tüzet okoznak, ha lényt találnak el"
+      "enchantment.dnt.ghasted.desc": "Robbanó nyílvesszőket lő, amelyek tüzet okoznak, ha lényt találnak el",
+      "advancement.dnt.end.find_end_castle": "Találd meg az End-várat",
+      "advancement.dnt.end.find_end_ship": "Keress egy magányos End-hajót",
+      "advancement.dnt.nether.find_hamlet.title": "A tudós piglinek",
+      "advancement.dnt.nether.find_piglin_outpost.title": "Széftörő"
     }
   },
   {
@@ -724,7 +728,9 @@
     "texts": {
       "advancement.dnt.root": "Magyar fordítás: Hiveko. Vezető fejlesztő: Nova Wostra. Fejlesztők: Whity, Konci, MiziraGamez és Walls. Közreműködők: badooga és хлифи",
       "advancement.dnt.nether.find_nether_skeleton": "Fedezd fel mind a 4 alvilági tornyot, az alvilági kikötőt, az alvilági erődöt, az alvilági vártornyot és a pecsétcsarnokokat",
-      "structure.dnt.shrine_combat_tier_6": "VI. szintű harci szentély"
+      "structure.dnt.shrine_combat_tier_6": "VI. szintű harci szentély",
+      "structure.dnt.remnant_big_remnant": "Jókora maradvány",
+      "structure.dnt.remnant_big_remnant2": "Nagy maradvány"
     }
   },
   {
@@ -746,7 +752,10 @@
       "advancement.dnt.story.librarian_sealing_halls": "Léptess szintet egy újonc könyvtárossal a pecsétcsarnokokban, majd vásárold meg tőle az egyedi könyvét",
       "advancement.dnt.story.librarian_toxic_lair": "Léptess szintet egy újonc könyvtárossal a mérgező odúban, majd vásárold meg tőle az egyedi könyvét",
       "advancement.dnt.story.librarian_traveler": "Léptess szintet egy újonc könyvtárossal egy szentélyben, szentélytoronyban vagy bunkerben, majd vásárold meg tőle az egyedi könyvét",
-      "advancement.dnt.story.librarian_witch_villa": "Léptess szintet egy újonc könyvtárossal egy boszorkányvillában, majd vásárold meg tőle az egyedi könyvét"
+      "advancement.dnt.story.librarian_witch_villa": "Léptess szintet egy újonc könyvtárossal egy boszorkányvillában, majd vásárold meg tőle az egyedi könyvét",
+      "advancement.dnt.nether.find_hamlet.title": "A tudós piglinek",
+      "advancement.dnt.nether.find_piglin_camps.title": "Aranyat érő terep",
+      "advancement.dnt.nether.find_piglin_outpost.title": "Aranyrablás"
     }
   }
 ]

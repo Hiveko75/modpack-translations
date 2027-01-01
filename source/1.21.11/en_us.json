@@ -34,6 +34,11 @@
   "item.dnt.filled_map.traveler": "Traveler's Map",
   "item.dnt.filled_map.village": "Village Map",
   "structure.dnt.shrine_combat_tier_6": "Combat Shrine Tier VI",
-  "structure.dnt.well_savana": "Savanna Well"
+  "structure.dnt.well_savana": "Savanna Well",
+  "advancement.dnt.nether.find_hamlet.title": "The Learned Piglins",
+  "advancement.dnt.nether.find_piglin_camps.title": "Grounds for Gold",
+  "advancement.dnt.nether.find_piglin_outpost.title": "Golden Heist",
+  "structure.dnt.remnant_big_remnant": "Large Remnant",
+  "structure.dnt.remnant_big_remnant2": "Big Remnant"
  }
 }

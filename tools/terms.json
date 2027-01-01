@@ -6,6 +6,18 @@
     "^keycaps\\.key\\."
   ],
   "concepts": {
+    "end structures": {
+      "en": "\\bEnd (?:Castle|Ship)\\b",
+      "game": ["biome.minecraft.the_end"]
+    },
+    "piglin": {
+      "en": "\\bpiglins?\\b",
+      "game": ["entity.minecraft.piglin"]
+    },
+    "vault": {
+      "en": "\\bvaults?\\b",
+      "game": ["block.minecraft.vault"]
+    },
     "hotbar": {
       "en": "\\bhot ?bars?\\b",
       "game": [

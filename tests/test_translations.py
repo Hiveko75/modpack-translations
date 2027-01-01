@@ -152,27 +152,57 @@ class ToolTests(unittest.TestCase):
         self.assertIn((key, dict(pairs)[key]), terms["pack_pairs"](overrides, context)[1])
         self.assertEqual(terms["check_file"](path, {}, {"concepts": {}}, [], context), (0, 0))
 
+    def test_partial_snapshot_and_shared_override(self):
+        terms = runpy.run_path(str(ROOT / "tools/check_terms.py"))
+        path = ROOT / "pack/assets/dnt/lang/hu_hu.json"
+        key = "structure.dnt.shrine_combat_tier_6"
+        shared = json.loads(path.read_bytes())
+        for version in ("1.21.11", "26.1.2", "26.2", "26.3", "26.4", "1.21.1"):
+            with self.subTest(version=version):
+                context = terms["pack_context"](version, None, {})
+                english, pairs = terms["pack_pairs"](path, context)
+                self.assertEqual(len(shared), len(pairs))
+                if version in ("1.21.11", "26.1.2", "26.2"):
+                    self.assertEqual("Combat Shrine Tier VI", english[key])
+                    self.assertEqual("VI. szintű harci szentély", dict(pairs)[key])
+                else:
+                    self.assertEqual(shared[key], dict(pairs)[key])
+                if version == "1.21.11":
+                    self.assertGreater(context.unpaired, 0)
+                    self.assertEqual(len(shared), context.matched + context.unpaired)
+                    self.assertIn("újonc", dict(pairs)["advancement.dnt.story.librarian_ancient_city"])
+
     def test_target_commands(self):
         for name in ("en_us", "hu_hu"):
             (self.folder / f"{name}.json").write_text("{}", encoding="utf8")
         path = ROOT / "pack/assets/dnt/lang/hu_hu.json"
         inventory = self.folder / "inventory.json"
-        snapshot = json.loads((ROOT / "source/1.21.1/en_us.json").read_bytes())
-        inventory.write_text(json.dumps(snapshot["dnt"]), encoding="utf8")
+        active = self.folder / "active.json"
+        castle = "advancement.dnt.end.find_end_castle"
+        ship = "advancement.dnt.end.find_end_ship"
+        active.write_text(json.dumps({castle: True, ship: True}), encoding="utf8")
+        inventory.write_text(json.dumps({castle: "Find the End Castle"}), encoding="utf8")
         args = ["--game", self.folder, "--target", "1.21.1", path]
+        audit = ["--target", "1.21.1", "--inventory", inventory, "--active", active]
+        self.assert_exit(2, "tools/check_terms.py", *args)
+        self.assert_exit(2, "tools/check_terms.py", *args, "--inventory", inventory)
+        self.assert_exit(2, "tools/check_terms.py", *args, *audit[2:])
+        self.assert_exit(1, "tools/check_english.py", *audit)
+        outside = self.folder / "outside.json"
+        outside.write_text('{"other": true}', encoding="utf8")
+        self.assert_exit(2, "tools/check_terms.py", *args, *audit[2:-1], outside)
+        inventory.write_text(json.dumps({castle: "Find the End Castle", ship: "Find a Lone End Ship"}),
+                             encoding="utf8")
+        self.assert_exit(0, "tools/check_terms.py", *args, *audit[2:])
+        self.assert_exit(0, "tools/check_english.py", *audit)
+        self.assert_exit(0, "tools/check_english.py")
+        with self.assertRaisesRegex(SystemExit, "independent"):
+            run_tool("tools/check_english.py", *audit[:-1], inventory)
+
+    def assert_exit(self, code, script, *args):
         with self.assertRaises(SystemExit) as result:
-            run_tool("tools/check_terms.py", *args)
-        self.assertEqual(result.exception.code, 2)
-        with self.assertRaises(SystemExit) as result:
-            run_tool("tools/check_terms.py", *args, "--inventory", inventory)
-        self.assertEqual(result.exception.code, 0)
-        with self.assertRaises(SystemExit) as result:
-            run_tool("tools/check_english.py")
-        self.assertEqual(result.exception.code, 0)
-        with self.assertRaises(SystemExit) as result:
-            run_tool("tools/check_english.py", "--target", "1.21.1", "--inventory", inventory,
-                     "--active", inventory)
-        self.assertEqual(result.exception.code, 0)
+            run_tool(script, *args)
+        self.assertEqual(code, result.exception.code)
 
     def test_shader_contents(self):
         jars = runpy.run_path(str(ROOT / "tools/check_jars.py"))

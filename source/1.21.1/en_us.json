@@ -23,6 +23,10 @@
   "advancement.dnt.adventure.tavern_quest": "Trade with a Tavern Cartographer to gain access to a quest map",
   "advancement.dnt.nether.find_nether_skeleton": "Explore all Skeleton Camps, Skeleton Towers, Nether Port, Fortress and Nether keep",
   "advancement.dnt.nether.find_piglin_outpost": "Break into an Piglin Outstation",
-  "enchantment.dnt.ghasted.desc": "Shoots explosive arrows that cause fire when hitting a mob"
+  "enchantment.dnt.ghasted.desc": "Shoots explosive arrows that cause fire when hitting a mob",
+  "advancement.dnt.end.find_end_castle": "Find the End Castle",
+  "advancement.dnt.end.find_end_ship": "Find a Lone End Ship",
+  "advancement.dnt.nether.find_hamlet.title": "The Learned Piglins",
+  "advancement.dnt.nether.find_piglin_outpost.title": "Vault Breaker"
  }
 }

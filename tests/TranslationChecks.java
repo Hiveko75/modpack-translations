@@ -163,6 +163,8 @@ public final class TranslationChecks {
 
     private static void checkSoundCache() {
         var wind = EsmSoundNames.parse("demo:step.wind");
+        assert wind.equals(EsmSoundNames.parse("step.wind:demo"));
+        assert "demo.mod".equals(EsmSoundNames.parse("demo.mod:step.wind").getNamespace());
         var other = EsmSoundNames.parse("step.other:demo");
         assert "demo".equals(other.getNamespace());
         assert "step.other".equals(other.getPath());

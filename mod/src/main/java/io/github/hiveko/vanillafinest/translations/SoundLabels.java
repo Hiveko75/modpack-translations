@@ -2,12 +2,13 @@ package io.github.hiveko.vanillafinest.translations;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.locale.Language;
-import java.util.function.ToIntFunction;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -20,6 +21,15 @@ public final class SoundLabels {
 
     SoundLabels(Function<String, String> lookup) {
         this.lookup = lookup;
+    }
+
+    /** ESM lists path:namespace for dotted paths. Also accept standard namespace:path IDs. */
+    static <T> T parse(String id, BiFunction<String, String, T> build, Function<String, T> parseId) {
+        int colon = id.indexOf(':');
+        if (colon < 0) return null;
+        String left = id.substring(0, colon);
+        String right = id.substring(colon + 1);
+        return left.contains(".") && !right.contains(".") ? build.apply(right, left) : parseId.apply(id);
     }
 
     private static boolean failed = false;

@@ -1,43 +1,49 @@
-name: GitGuardian
-
+name: GitGuardian public commit range
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      repository_id:
+        description: Numeric ID of a public Hiveko75 repository
+        type: string
+        required: true
+      base:
+        description: Exclusive ancestor SHA
+        type: string
+        required: true
+      head:
+        description: Inclusive branch tip SHA
+        type: string
+        required: true
 
-permissions:
-  contents: read
-
+permissions: {}
 jobs:
   scan:
-    if: github.repository == 'Hiveko75/modpack-translations' && github.ref == 'refs/heads/main' && !github.event.deleted
+    if: github.repository == 'Hiveko75/modpack-translations' && github.ref == 'refs/heads/account-range-checks' && github.actor == 'Hiveko75'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Verify the checkout and select commits
+      - name: Verify the owner, visibility and commit range
         id: scope
         shell: bash
         env:
-          BEFORE: ${{ github.event.before }}
+          ID: ${{ inputs.repository_id }}
+          BASE: ${{ inputs.base }}
+          HEAD_SHA: ${{ inputs.head }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          range="$GITHUB_SHA"
-          # Manual runs and new or rewritten histories need a fresh baseline.
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" =~ ^[0-9a-f]{40}$ ]] &&
-             git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA" 2>/dev/null; then
-            range="$BEFORE..$GITHUB_SHA"
-          fi
+          [[ "$ID" =~ ^[0-9]+$ && "$BASE" =~ ^[a-f0-9]{40}$ && "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          # Anonymous requests only. Never fetch private sources or run target code.
+          repo=$(curl -fsS "https://api.github.com/repositories/$ID" |
+            jq -er --arg id "$ID" 'select((.id|tostring)==$id and .owner.id==211469216 and .visibility=="public" and .archived==false) | .full_name')
+          [[ "$repo" =~ ^Hiveko75/[A-Za-z0-9_.-]+$ ]]
+          git clone --quiet --no-checkout --no-tags "https://github.com/$repo.git" .
+          git branch -r --points-at "$HEAD_SHA" | grep -q 'origin/'
+          git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
+          range="$BASE..$HEAD_SHA"
           count=$(git rev-list --count "$range")
           test "$count" -gt 0
           echo "range=$range" >> "$GITHUB_OUTPUT"
-          printf 'GitGuardian requested scope for %s on %s\n\n`%s` (%s commits)\n' \
-            "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$range" "$count" >> "$GITHUB_STEP_SUMMARY"
+          echo "$repo $range ($count commits)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Scan the selected history with ggshield
         shell: bash

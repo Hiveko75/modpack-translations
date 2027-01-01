@@ -69,6 +69,10 @@
 - **Wording:** "képpont" is "pixel" in every mod text now, as in the shader menus (13 texts of 11 mods). Litematica's
   lowest thread profile is "Gyenge gépekhez" instead of "Krumpli", as in MiniHUD. The poplar hanging sign is "Nyárfa
   függőtábla", like the other hanging signs.
+- **Dungeons and Taverns on the older versions:** 26.2, 26.1.2 and 1.21.1 carry an older Dungeons and Taverns, with
+  texts that 6.2.0 no longer has. These 33 are in Hungarian now: maps (tavern, village, shrine tiers, ancient city, End
+  lighthouse), two advancements, the savanna well and, on 1.21.1, the pack's own potions and arrows ("Lebegés
+  bájitala", "Enyészet nyila"), named as in 6.2.0. The pack version of 1.21.11 (5.1.0) was not read.
 
 ## 1.1.0
 

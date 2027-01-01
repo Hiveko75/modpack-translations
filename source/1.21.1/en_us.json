@@ -1,0 +1,23 @@
+{
+ "dnt": {
+  "advancement.dnt.nether.find_skeleton_tower": "Visit all Nether Skeleton Towers",
+  "advancement.dnt.nether.find_skeleton_tower.title": "Bone Crusher",
+  "item.dnt.ominous_swamp_village_key": "Ominous Shrine Key",
+  "item.dnt.blindness_lingering_potion": "Lingering Potion of Blindness",
+  "item.dnt.levitation_arrow": "Arrow of Levitation",
+  "item.dnt.levitation_lingering_potion": "Lingering Potion of Levitation",
+  "item.dnt.levitation_splash_potion": "Splash Potion of Levitation",
+  "item.dnt.levitation_potion": "Potion of Levitation",
+  "item.dnt.nausea_arrow": "Arrow of Dizziness",
+  "item.dnt.nausea_lingering_potion": "Lingering Potion of Dizziness",
+  "item.dnt.wither_arrow": "Arrow of Decay",
+  "item.dnt.wither_lingering_potion": "Lingering Potion of Decay",
+  "item.dnt.wither_splash_potion": "Splash Potion of Decay",
+  "item.dnt.wither_potion": "Potion of Decay",
+  "item.dnt.filled_map.traveler": "Traveler's Map",
+  "item.dnt.filled_map.ancient_city": "Ancient City Map",
+  "item.dnt.filled_map.village": "Village Map",
+  "item.dnt.filled_map.stray_fort": "Stray Fortress Map",
+  "item.dnt.filled_map.end_lighthouse": "End Lighthouse Map"
+ }
+}

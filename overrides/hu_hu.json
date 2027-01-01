@@ -699,5 +699,14 @@
     "texts": {
       "modmenu.descriptionTranslation.viafabricplus": "Fabric mod, amellyel BÁRMELYIK verziójú Minecraft-szerverhez csatlakozhatsz (Classic, Alpha, Beta, Release, áprilisi tréfák, Bedrock)"
     }
+  },
+  {
+    "versions": [
+      "1.21.1"
+    ],
+    "namespace": "dnt",
+    "texts": {
+      "advancement.dnt.nether.find_skeleton_tower": "Látogasd meg az összes alvilági csontváztornyot"
+    }
   }
 ]

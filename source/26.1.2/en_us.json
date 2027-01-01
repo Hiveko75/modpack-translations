@@ -1,0 +1,25 @@
+{
+ "dnt": {
+  "advancement.dnt.adventure.conquer_illager_barracks": "Their Liege is coming",
+  "advancement.dnt.adventure.conquer_illager_barracks.title": "Harbinger",
+  "advancement.dnt.nether.find_skeleton_tower": "Visit all 4 Nether Skeleton Towers",
+  "advancement.dnt.nether.find_skeleton_tower.title": "Bone Crusher",
+  "enchantment.dnt.non_survival_enchant": "Bug Enchant",
+  "enchantment.dnt.non_survival_enchant.desc": "Will bug out into Bane of Arthropods",
+  "item.dnt.chart.end_lighthouse": "End Lighthouse Chart",
+  "item.dnt.filled_map.ancient_city": "Ancient City Map",
+  "item.dnt.filled_map.end_lighthouse": "End Lighthouse Map",
+  "item.dnt.filled_map.shrine": "Shrine Location Map",
+  "item.dnt.filled_map.shrine_v1": "Shrine Tier I Location Map",
+  "item.dnt.filled_map.shrine_v2": "Shrine Tier II Location Map",
+  "item.dnt.filled_map.shrine_v3": "Shrine Tier III Location Map",
+  "item.dnt.filled_map.shrine_v4": "Shrine Tier IV Location Map",
+  "item.dnt.filled_map.shrine_v5": "Shrine Tier V Location Map",
+  "item.dnt.filled_map.shrine_v6": "Shrine Tier VI Location Map",
+  "item.dnt.filled_map.stray_fort": "Stray Fortress Map",
+  "item.dnt.filled_map.tavern": "Tavern Map",
+  "item.dnt.filled_map.village": "Village Map",
+  "item.dnt.filled_map.traveler": "Traveler's Map",
+  "structure.dnt.well_savana": "Savanna Well"
+ }
+}

@@ -155,7 +155,8 @@ Containers and above Hungarian Translations, in the profiles that have Colourful
   into the jar as `resourcepacks/hungarian_<name>` (their README.md is left out).
 - `shaders/`: the shader menu translations and their tools; `shaders/tools/sync_pack.py` copies them into `pack/`.
 - `source/26.3/en_us.json`: the English text each translation was made from, so a mod update shows which
-  English texts changed.
+  English texts changed. `source/26.2`, `source/26.1.2` and `source/1.21.1` hold only the English texts that the
+  older version of a mod or pack has and the 26.3 one does not (Dungeons and Taverns).
 - `tools/`: `extract_texts.py` (all mod texts of a folder of jars), `check.py` (checks a batch: every key,
   placeholders, § codes, line breaks), `build_pack.py` (puts checked batches into `pack/`,
   `--into addons/axiom-editor` for an add-on), `check_json.py` (every JSON file of the packs), `check_terms.py` with `terms.json` (every language file of our mods, and the Helper's welcome.<lang>.md pages line by line against welcome.md, uses the game's own words for game things; `--version 26.3` downloads the game's language files), `check_english.py` (Hungarian keys that have no English text anywhere, which would show in Hungarian in an

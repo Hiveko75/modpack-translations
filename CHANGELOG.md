@@ -5,6 +5,9 @@
 - CBBG 1.5.1: Hungarian for its new setting "Preload pipelines" ("Pipeline-ok előtöltése") and its description.
   The packs for 26.1.2, 1.21.11 and 1.21.1 have CBBG 1.5.1. The other three still have 1.5.0, which does not use
   these two texts.
+- CBBG 1.5.1 on 26.1.2, 1.21.11 and 1.21.1: four texts about the colour format no longer offer rgba32f, which
+  1.5.1 dropped (two command help lines, the rgba8 message and the status line of the settings screen). 26.2 and
+  26.3 keep the wording with rgba32f for CBBG 1.5.0.
 
 ## 1.2.0
 

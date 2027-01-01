@@ -43,8 +43,8 @@ These packs require Fabric API. Their ids for `options.txt` and pack profiles:
 | Hungarian Translations - Flashback Editor | `modpack-translations:hungarian_flashback_editor` | off |
 | Colourful Containers Fixes | `modpack-translations:hungarian_colourful_containers` (id kept from its old name) | off; the Vanilla Finest profiles switch it on |
 
-On 1.21.1 through 26.2 the packs stay listed in every language. Only the main pack is enabled by default.
-On 26.3 and 26.4 the three Hungarian packs are listed only while Hungarian is one of the chosen languages (the game's language or
+Only the main pack is enabled by default.
+On every version the three Hungarian packs are listed only while Hungarian is one of the chosen languages (the game's language or
 one of Language Reload's further languages). Otherwise they are left out of the pack list, so neither the Resource
 Packs screen nor Packed Packs shows them, and pack profiles that name them skip them. When Hungarian is added
 later, the list is refreshed and Hungarian Translations is switched on right below Colourful Containers Fixes

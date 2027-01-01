@@ -63,6 +63,9 @@
 - **Euphoria Patches 1.12, ahead of the packs:** Hungarian for the 76 menu texts its English file has gained since
   1.11 (WindLink tuning, leaves on the ground, winter look of snowy biomes, ACT tint). The packs still have 1.11.8,
   which does not use them; the nine texts 1.12 rewords keep their 1.11 Hungarian until the packs update.
+- **Hungarian packs only with Hungarian, on the older versions too:** on 26.2, 26.1.2, 1.21.11 and 1.21.1 Hungarian
+  Translations and its two editor add-ons are now listed only while Hungarian is one of the chosen languages, as on
+  26.3 and 26.4. Until now they stayed in the pack list in every language there.
 
 ## 1.1.0
 

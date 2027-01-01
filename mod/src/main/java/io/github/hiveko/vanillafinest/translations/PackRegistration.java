@@ -22,10 +22,15 @@ public abstract class PackRegistration implements ClientModInitializer {
 
     abstract boolean register(ModContainer mod, String path, String name, boolean enabled);
 
+    /** The Fabric API module that registers built-in packs. Minecraft 1.21.1 only has the older one. */
+    String resourceLoaderModule() {
+        return "fabric-resource-loader-v1";
+    }
+
     @Override
     public final void onInitializeClient() {
         FabricLoader loader = FabricLoader.getInstance();
-        if (!loader.isModLoaded("fabric-resource-loader-v1")) {
+        if (!loader.isModLoaded(resourceLoaderModule())) {
             VanillaFinestTranslations.LOGGER.warn("Fabric API is not installed: the built-in Hungarian resource packs are not available");
             return;
         }

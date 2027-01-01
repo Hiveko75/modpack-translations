@@ -49,6 +49,10 @@
   and their search like 4.06. A few sounds keep their id there because the game has no subtitle for them: 105 on
   1.21.1 (99 of them the blocks' "fall" sounds), two riding sounds on the other three. (Added on 1 January, after
   the 1.2.0 files.)
+- **Extreme Sound Muffler, two names:** the loom and stonecutter selection sounds are "Szövőszék – minta kiválasztva"
+  and "Kővágó – recept kiválasztva", with a dash instead of a colon. Extreme Sound Muffler 4.07 (1.21.1) and 4.08 (26.4)
+  swap the two halves of a row text that has one colon.
+  The four hanging sign names in its sound list say "függőtábla", the game's word (were "függő tábla").
 
 ## 1.1.0
 

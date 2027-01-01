@@ -50,92 +50,26 @@ jobs:
             echo "::error::Set the GITGUARDIAN_API_KEY Actions secret with scan permission."
             exit 1
           fi
+          # Discard surrounding paste artifacts only. Never log any part of the key.
+          GITGUARDIAN_API_KEY=${GITGUARDIAN_API_KEY#$'\uFEFF'}
+          GITGUARDIAN_API_KEY=${GITGUARDIAN_API_KEY%$'\n'}
+          GITGUARDIAN_API_KEY=${GITGUARDIAN_API_KEY%$'\r'}
+          export LC_ALL=C
+          if [[ ! "$GITGUARDIAN_API_KEY" =~ ^[[:graph:]]+$ ]]; then
+            echo "::error::Invalid GitGuardian token format. Replace the repository secret with the unmasked scan token."
+            exit 1
+          fi
+
           # Official GitGuardian ggshield v1.57.0. Keep all scanner output out of Actions logs.
           image=gitguardian/ggshield@sha256:d3d524a9c4b8ec938c75f5a2517b1c53805e141d5b57eeedd42ceb402c3285ff
           docker pull "$image"
-          # Never echo scanner output, even on failure. Only emit fixed diagnostic labels.
-          set +e
+          result=0
           docker run --rm --volume "$GITHUB_WORKSPACE:/data:ro" --workdir /data \
             --env GITGUARDIAN_API_KEY --env GIT_CONFIG_COUNT=1 \
             --env GIT_CONFIG_KEY_0=safe.directory --env GIT_CONFIG_VALUE_0=/data \
-            "$image" ggshield --debug --verbose secret scan commit-range --all-secrets "$RANGE" \
-            2>&1 | python3 -c '
-          import sys
-          labels = {
-              "commits to scan": "range resolved",
-              "scanning failed": "scan failed",
-              "exception raised during scan": "batch exception",
-              "failed to create api client": "client initialization",
-              "not responding as expected": "metadata error",
-              "traceback": "Python exception",
-              "not found": "not found",
-              "not allowed": "operation not allowed",
-              "not authorized": "unauthorized",
-              "forbidden": "forbidden",
-              "quota": "quota",
-              "limit reached": "limit reached",
-              "personal access token": "personal token policy",
-              "service account": "service account policy",
-              "ci environment": "CI policy",
-              "invalid": "invalid input",
-              "git error": "git error",
-              "git command": "git command",
-              "git repository": "git repository",
-              "cannot": "cannot",
-              "unexpected": "unexpected response",
-              "too many": "too many requests or files",
-              "failed to": "failed operation",
-              "not supported": "unsupported",
-              "is disabled": "disabled",
-              "plan": "plan",
-              "subscription": "subscription",
-              "api key": "API key",
-              "token": "token",
-              "access": "access",
-              "error:": "error",
-              "http": "HTTP",
-              "ssl": "SSL",
-              "read-only file system": "read-only filesystem",
-              "permission denied": "filesystem permission",
-              "dubious ownership": "Git ownership",
-              "not a git repository": "Git repository unavailable",
-              "fatal:": "Git failure",
-              "no more api calls": "API quota exhausted",
-              "scope": "token scope",
-              "invalid gitguardian api key": "invalid API key",
-              "status_code=401": "authentication failed",
-              "status_code=403": "access denied",
-              "status_code=400": "invalid scan request",
-              "status_code=429": "rate limited",
-              "sslerror": "TLS error",
-              "connectionerror": "connection failed",
-              "timeouterror": "timeout",
-              "filenotfounderror": "file missing",
-              "keyerror:": "missing key",
-              "valueerror:": "invalid value",
-              "typeerror:": "invalid type",
-              "attributeerror:": "missing attribute",
-              "parseerror": "parse error",
-              "validationerror": "validation error",
-              "unicodeerror": "encoding error",
-              "oserror:": "OS error",
-          }
-          matches = set()
-          for code in (200, 201, 202, 204, 301, 302, 400, 401, 403, 404, 405, 407, 413, 422, 429, 500, 502, 503, 504):
-              labels[f" {code} "] = f"HTTP {code}"
-          for module in ("client", "git_shell", "repo", "range", "cache", "commit", "config", "scanner", "auth_check_cache", "errors"):
-              labels[f"/{module}.py"] = module
-          for line in sys.stdin:
-              line = line.lower()
-              matches.update(label for pattern, label in labels.items() if pattern in line)
-          print(", ".join(sorted(matches)))
-          ' > "$RUNNER_TEMP/ggshield-labels"
-          status=("${PIPESTATUS[@]}")
-          set -e
-          result=${status[0]}
-          test "${status[1]}" -eq 0
+            "$image" ggshield secret scan commit-range --all-secrets "$RANGE" \
+            >/dev/null 2>&1 || result=$?
           if (( result != 0 )); then
-            cat "$RUNNER_TEMP/ggshield-labels"
             echo "::error::GitGuardian did not clear the selected commits (exit $result). Check GitGuardian and scanner configuration."
             exit 1
           fi

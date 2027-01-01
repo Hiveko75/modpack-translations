@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
  * <ul>
  *   <li><b>Hard-coded texts</b> (texts/, all versions): texts written into other mods' code become translatable
  *       ({@code modpack-translations.<mod>.<name>}; the list is modpack-translations.texts.json).</li>
- *   <li><b>Data pack texts</b> (26.3): plain advancement, chat, action bar and title texts from data packs
+ *   <li><b>Data pack texts</b> (all versions): plain advancement, chat, action bar and title texts from data packs
  *       ({@code modpack-translations.dp.<the English text>}).</li>
  *   <li><b>Shader menus</b> (all versions): shader pack menu texts from resource packs, and resource packs' Iris
  *       texts win over Iris' own language files again.</li>

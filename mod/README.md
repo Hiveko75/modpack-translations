@@ -76,7 +76,7 @@ Most of them are Screenshot Gallery 1.2 on 1.21.1. `platform/legacy-v1` has one 
 and 1.21.1 has its own. On 1.21.11 and 1.21.1 other mods call `Component.literal` under its intermediary name
 (`class_2561.method_43470`), so `TextPatcher` looks for both names.
 
-## Data pack texts module (26.3)
+## Data pack texts module (all versions)
 
 Many data packs write their advancement titles and descriptions, and some chat or action bar messages, as plain
 English text instead of a translation key, so no resource pack can translate them and changing the data packs
@@ -87,6 +87,13 @@ key, the part becomes a translatable text with the English as its fallback, keep
 translation nothing changes, so English is untouched. The keys are written with the English text itself, e.g.
 `"modpack-translations.dp.Angry Bee": "Dühös méh"` (Hungarian Translations has them in
 `assets/vanilla_finest/lang/hu_hu.json`). The mixins are in the optional list (`mixin.datapacktexts`).
+
+The four older versions (26.2, 26.1.2, 1.21.11, 1.21.1) have the module since 1 January 2027: the same code in
+`platform/legacy-v1` and `platform/mc1.21.1`, with one difference. Up to 26.2 `DisplayInfo` is a class with
+`getTitle()` and `getDescription()`, so the mixin hooks those; from 26.3 on it is a record with `title()` and
+`description()`. The keys are the ones made for 26.3. Nearly all of them are advancement texts of All Mob Heads,
+which is the same file on 26.2 and 26.1.2. 1.21.11 and 1.21.1 have All Mob Heads V10.21, where 675 of 785 texts
+have a key and 110 (drop chance lines) do not, so those stay English.
 
 ## Extreme Sound Muffler module (needs Extreme Sound Muffler 4.06; 26.3)
 

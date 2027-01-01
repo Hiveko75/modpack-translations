@@ -35,6 +35,11 @@
   differently, and they stay English: most of Screenshot Gallery 1.2 on 1.21.1, and a few texts of Atmospherics, Cloth
   Config, Elytra Trails, Better Advancements and others. Debugify 1.21.1+1.1 does not have its bug titles in its file,
   so whether they are translated on 1.21.1 is not known. (Added on 1 January, after the 1.2.0 files.)
+- **Data pack texts on 26.2, 26.1.2, 1.21.11 and 1.21.1:** advancement titles and descriptions that data packs write as
+  plain English (nearly all from All Mob Heads) are Hungarian on the older versions too. The Hungarian was in these
+  files already; the code that looks the texts up was only in 26.3 and 26.4. On 26.2 and 26.1.2 almost every such
+  text has Hungarian. 1.21.11 and 1.21.1 have an older All Mob Heads: 675 of its 785 texts have Hungarian, and 110
+  drop chance lines stay English. (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

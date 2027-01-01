@@ -14,7 +14,7 @@ player's language. It has two halves that only work together, which is why they 
   under Options → Resource Packs. See [Built-in resource packs](#built-in-resource-packs).
 
 All six targets (26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1) include the Hungarian resource packs.
-The four older versions also include the Gnetum module, the shader menu module and the hard-coded texts module. English corrections (for example the subtitle
+The four older versions also include the Gnetum module, the shader menu module, the hard-coded texts module and the data pack texts module. English corrections (for example the subtitle
 "Chick hurts") are not here: they are in [Modpack Patches](https://github.com/Hiveko75/modpack-patches).
 
 ## What the mod does
@@ -26,7 +26,7 @@ nothing and the log says why.
 | Module | Minecraft | What it does |
 |---|---|---|
 | Hard-coded texts | all; Essential's texts on 26.3 and 26.4 | Texts that mods write into their code become translatable, as `modpack-translations.<mod>.<name>` (about 1,580 texts of 37 mods: Essential, Screenshot Gallery, Better Advancements, Axiom's messages and screens, Debugify, EMF Compat, Key Overlay, Mouse Tweaks, Iris, Atmospherics…). The list is `modpack-translations.texts.json`; a text that isn't in it is left alone. The four older versions use the 26.3 list, cut down to the mods and classes of their pack; a text that an older version of a mod words differently stays in the mod's words. |
-| Data pack texts | 26.3 | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
+| Data pack texts | all | Plain advancement titles and descriptions, chat messages, action bar texts and titles from data packs can be translated: each plain part is looked up as `modpack-translations.dp.<the exact English text>`. |
 | Shader menus | all, with the Iris of each pack (1.8 on 1.21.1, 1.10 on 1.21.11, 1.11 on 26.1.2 to 26.3, 1.12 on 26.4) | A shader pack's settings menu takes missing texts from resource packs (`assets/modpack-translations/shader_lang/`), without opening or changing the shader pack. With the exact Iris version of each pack (1.8.14, 1.10.7, 1.11.3, 1.11.2, 1.11.7, 1.12.5), resource packs' Iris texts win over Iris' own language file again. |
 | Extreme Sound Muffler | 26.3, 26.4 | Its block and sound lists use the game's language, and its search field also finds those names (with or without accents). |
 | Editors | 26.3, 26.4 | Axiom's editor and Flashback's replay editor stay fully English while their Hungarian add-on is off. |

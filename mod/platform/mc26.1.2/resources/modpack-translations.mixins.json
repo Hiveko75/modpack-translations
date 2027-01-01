@@ -7,7 +7,12 @@
     "iris.IrisLanguageMixin",
     "iris.ShaderMenuTextsMixin",
     "texts.HardcodedTextsMixin",
-    "gnetum.GnetumSodiumPageMixin"
+    "gnetum.GnetumSodiumPageMixin",
+    "datapacktexts.DisplayInfoMixin",
+    "datapacktexts.SystemChatPacketMixin",
+    "datapacktexts.ActionBarPacketMixin",
+    "datapacktexts.TitlePacketMixin",
+    "datapacktexts.SubtitlePacketMixin"
   ],
   "injectors": {
     "defaultRequire": 1

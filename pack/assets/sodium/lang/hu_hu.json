@@ -85,7 +85,7 @@
   "sodium.options.closest_point_entity_sort.default": "Alap",
   "sodium.options.closest_point_entity_sort.enhanced": "Javított",
   "sodium.options.pixel_filtering_mode.name": "Texelinterpoláció",
-  "sodium.options.pixel_filtering_mode.tooltip": "A blokktextúrák képpontjai közötti élek megjelenését szabályozza. A „Legközelebbi” módban élesek a képpontok határai, a „Lineáris” módban kissé elmosódnak. A „Legközelebbi” valamivel gyorsabb lehet.",
+  "sodium.options.pixel_filtering_mode.tooltip": "A blokktextúrák pixelei közötti élek megjelenését szabályozza. A „Legközelebbi” módban élesek a pixelek határai, a „Lineáris” módban kissé elmosódnak. A „Legközelebbi” valamivel gyorsabb lehet.",
   "sodium.options.pixel_filtering_mode.nearest": "Legközelebbi",
   "sodium.options.pixel_filtering_mode.linear": "Lineáris",
   "sodium.options.use_no_error_context.name": "Hibaellenőrzés nélküli kontextus",

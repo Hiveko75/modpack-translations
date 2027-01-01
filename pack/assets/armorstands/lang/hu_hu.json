@@ -100,7 +100,7 @@
   "armorstands.move.south": "Dél (+Z)",
   "armorstands.move.units": "Egység",
   "armorstands.move.units.blocks": "Blokk",
-  "armorstands.move.units.pixels": "Képpont",
+  "armorstands.move.units.pixels": "Pixel",
   "armorstands.move.up": "Fel (+Y)",
   "armorstands.move.west": "Nyugat (-X)",
   "armorstands.nameRenderDistance.label": "Milyen messziről látsszon a páncélállványok neve",

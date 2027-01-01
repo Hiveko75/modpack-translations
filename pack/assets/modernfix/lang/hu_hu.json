@@ -164,7 +164,7 @@
   "modernfix.option.group.perf": "Teljesítmény",
   "modernfix.option.group.perf.description": "A játék futását és indítását gyorsító funkciók",
   "modernfix.option.jvm_override": " egy JVM-argumentum alapján",
-  "modernfix.option.mixin.bugfix.sprite_borders": "Kijavítja, hogy a teljesen megtelt tapasztalatsáv (1.21.1-ben a ló ugrássávja is) egy képponttal túlnyúlik a szélén (MC-269295).",
+  "modernfix.option.mixin.bugfix.sprite_borders": "Kijavítja, hogy a teljesen megtelt tapasztalatsáv (1.21.1-ben a ló ugrássávja is) egy pixellel túlnyúlik a szélén (MC-269295).",
   "modernfix.option.mixin.feature.integrated_server_lockstep": "Egyjátékos módban a világ és a játék azonos ütemben frissül, így az időzítésük nem csúszik szét. Az esés és a gyors lények mozgása folyamatosabbnak látszik, a lények kevésbé maradnak le a tényleges helyükhöz képest, és a műveleteid késleltetése egyenletesebb lesz. Ha az egyjátékos világok lelassulnak vagy lefagynak, próbáld kikapcsolni.",
   "modernfix.option.mixin.feature.mcfunction_profiling": "Méri, mennyi ideig tartanak az adatcsomagok minden tickben lefutó függvényei. A szerver operátorai a /modernfix mcfunctions paranccsal megnézhetik, melyek futottak a legtovább az előző tickben. Így könnyebb megtalálni az akadást okozó adatcsomagokat.",
   "modernfix.option.mixin.feature.spark_profile_world_join": "Ha a Spark kompatibilis verziója telepítve van, a világ megnyitásától vagy a csatlakozás kezdetétől a játékba lépésig méri a teljesítményt. A naplóban megtalálod az eredmények linkjét vagy a mérés engedélyezésének módját.",

@@ -19,7 +19,7 @@
   "cwb.options.useDelayedFullscreen": "Késleltetett teljes képernyő",
   "cwb.options.useDelayedFullscreen.tooltip": "Megadja, hogy a játék csak akkor váltson-e teljes képernyőre, amikor a Minecraft már teljesen betöltött.\n\nBekapcsolva simább lehet az indulás, és megoldhat néhány ritka hibát olyan rendszereken, ahol a hibás illesztőprogramok nem engedik, hogy egyes ablakok azonnal az alapértelmezettől eltérő felbontású teljes képernyőre váltsanak.",
   "cwb.options.useScaledFramebuffer": "Skálázott framebuffer",
-  "cwb.options.useScaledFramebuffer.tooltip": "Megadja, hogy teljes felbontású framebuffert használjon-e a játék azokon a platformokon, ahol a képernyő-koordináták a képpont-koordinátákhoz képest skálázhatók, mint a §omacOS§r és a §oWayland (Linux)§r.\n\nKikapcsolva jelentősen nőhet a teljesítmény, a képminőség rovására.",
+  "cwb.options.useScaledFramebuffer.tooltip": "Megadja, hogy teljes felbontású framebuffert használjon-e a játék azokon a platformokon, ahol a képernyő-koordináták a pixelkoordinátákhoz képest skálázhatók, mint a §omacOS§r és a §oWayland (Linux)§r.\n\nKikapcsolva jelentősen nőhet a teljesítmény, a képminőség rovására.",
   "cwb.options.autoHideDock": "Dock automatikus elrejtése",
   "cwb.options.autoHideDock.tooltip": "A támogatott platformokon (pl. §omacOS§r) megadja, hogy a nem kizárólagos teljes képernyős módokban a Dock automatikusan elrejtőzzön-e, és az egeret a képernyő szélére húzva előhívható legyen, ahelyett, hogy teljesen kikapcsolna.",
   "cwb.options.autoHideMenuBar": "Menüsor automatikus elrejtése",

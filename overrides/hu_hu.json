@@ -539,7 +539,7 @@
       "sodium.options.improved_fluid_shaping.tooltip": "Módosítja a folyadékok alakját a vízzel elárasztott blokkok körül. Így egyenletesebb lehet a felszín, bár néha nem a folyás irányába lejt. A folyadékok tényleges viselkedése nem változik.",
       "sodium.options.closest_point_entity_sort.name": "Entitások rendezése a legközelebbi pont szerint",
       "sodium.options.closest_point_entity_sort.tooltip": "Az entitások felületeit a kamerához legközelebbi pontjuk alapján rendezi. A különböző méretű áttetsző felületek így pontosabban jelennek meg, de kissé nő a processzor terhelése.",
-      "sodium.options.pixel_filtering_mode.tooltip": "A textúrák képpontjai közötti élek megjelenését szabályozza. A \"Legközelebbi\" módban élesek a képpontok határai, a \"Lineáris\" módban kissé elmosódnak. A \"Legközelebbi\" valamivel gyorsabb lehet."
+      "sodium.options.pixel_filtering_mode.tooltip": "A textúrák pixelei közötti élek megjelenését szabályozza. A \"Legközelebbi\" módban élesek a pixelek határai, a \"Lineáris\" módban kissé elmosódnak. A \"Legközelebbi\" valamivel gyorsabb lehet."
     }
   },
   {

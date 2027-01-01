@@ -66,6 +66,9 @@
 - **Hungarian packs only with Hungarian, on the older versions too:** on 26.2, 26.1.2, 1.21.11 and 1.21.1 Hungarian
   Translations and its two editor add-ons are now listed only while Hungarian is one of the chosen languages, as on
   26.3 and 26.4. Until now they stayed in the pack list in every language there.
+- **Wording:** "képpont" is "pixel" in every mod text now, as in the shader menus (13 texts of 11 mods). Litematica's
+  lowest thread profile is "Gyenge gép" instead of "Krumpli". The poplar hanging sign is "Nyárfa függőtábla", like the
+  other hanging signs.
 
 ## 1.1.0
 

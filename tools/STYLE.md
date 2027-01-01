@@ -247,9 +247,12 @@ Settings). They are also sent to the shaders' developers, so they must be right 
   Lökéshullám); left as they are.
 
 ## Texts that don't follow the rules yet (found 17 Dec)
-- "képpont" for pixel in 11 mod texts of the pack (Sodium, Xaero's World Map, Gnetum, cbbg, Chat Heads, Smooth
-  Scroll, Cubes Without Borders, GUI Scaler, two Essential texts); the shader menus already say pixel.
-- Litematica's thread profile "potato" is "Krumpli"; the rule for this kind of level is Minimális.
+Both were put right on 1 Jan 2027:
+- "képpont" for pixel in the pack's mod texts is now pixel everywhere (13 texts of 11 mods, and the Sodium text for
+  1.21.11 in `overrides/hu_hu.json`).
+- Litematica's thread profile "potato" was "Krumpli". It is "Gyenge gép" now, not Minimális, because the level above
+  it, Minimum, is already "Minimális" there and potato is the one below it, for weak computers (Claude's choice;
+  Hiveko has not confirmed it).
 
 ## Merged on 17 Dec
 Where the old files disagreed, the later decision is kept (and is what the translated files already use):

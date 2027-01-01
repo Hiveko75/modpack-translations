@@ -1,7 +1,7 @@
 {
   "cbbg.chat.stbn.generating": "[cbbg] Új STBN-textúrák készülnek...",
   "cbbg.chat.stbn.complete": "[cbbg] Az STBN-textúrák elkészültek!",
-  "cbbg.command.format.current": "Jelenlegi képpontformátum: %1$s",
+  "cbbg.command.format.current": "Jelenlegi pixelformátum: %1$s",
   "cbbg.command.format.invalid": "Érvénytelen formátum: %1$s",
   "cbbg.command.format.rgba8_not_selectable": "Az rgba8 már nem választható. Használd az rgba16f formátumot (az RGBA8 csak automatikus tartalék).",
   "cbbg.command.format.set": "Formátum beállítva: %1$s",

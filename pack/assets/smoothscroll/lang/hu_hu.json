@@ -4,7 +4,7 @@
   "smoothscroll.config.save": "Mentés és kilépés",
   "smoothscroll.config.exit": "Kilépés mentés nélkül",
   "smoothscroll.config.notes": "Megjegyzések",
-  "smoothscroll.config.notes.1": "A simaság mértékegysége: %. A görgetési sebességé: képpont.",
+  "smoothscroll.config.notes.1": "A simaság mértékegysége: %. A görgetési sebességé: pixel.",
   "smoothscroll.config.notes.2": "0 % mellett nincs animáció (nincs simítás), a nagyobb érték lassabb animációt jelent (nagyobb simaság).",
   "smoothscroll.config.notes.3": "A beállítások frissítéséhez nyomd meg az F3+T-t egy világban.",
   "smoothscroll.config.notes.4": "A beállításokat játék közben a Mod Menu modból éred el.",

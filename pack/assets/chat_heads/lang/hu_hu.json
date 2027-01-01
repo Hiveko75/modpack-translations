@@ -25,7 +25,7 @@
   "text.autoconfig.chat_heads.option.detectNameAliases.@Tooltip": "EssentialsX szervereken figyeli a /realname parancsokra\nadott válaszokat, és automatikusan felveszi a becenevet.",
   "text.autoconfig.chat_heads.option.drawShadow": "Árnyék megjelenítése",
   "text.autoconfig.chat_heads.option.rightPadding": "Térköz a fejek után",
-  "text.autoconfig.chat_heads.option.rightPadding.@Tooltip": "Hány képpontnyi üres hely kerüljön a fej után.\n0: vanilla (a fej hozzáér a szöveghez)\n1: bármilyen szöveghez illik (az árnyék ér hozzá a szöveghez)\nA térhatás is hozzáad valamennyi térközt.\nEz a beállítás csak a chatben és a könyvekben lévő fejekre vonatkozik.",
+  "text.autoconfig.chat_heads.option.rightPadding.@Tooltip": "Hány pixelnyi üres hely kerüljön a fej után.\n0: vanilla (a fej hozzáér a szöveghez)\n1: bármilyen szöveghez illik (az árnyék ér hozzá a szöveghez)\nA térhatás is hozzáad valamennyi térközt.\nEz a beállítás csak a chatben és a könyvekben lévő fejekre vonatkozik.",
   "text.chat_heads.config.error.title": "Nem sikerült megnyitni a beállításokat",
   "text.chat_heads.config.error.no_cloth_config": "A Cloth Config nincs telepítve!",
   "text.chat_heads.config.error.cloth_config_curseforge_link": "Cloth Config oldala a CurseForge-on",

@@ -8,7 +8,7 @@
   "gnetum.config.downscale": "HUD-képpuffer kicsinyítése",
   "gnetum.config.downscale.tooltip": "Az aktuális GUI-mérettől függően kisebb felbontású képpuffert használ a HUD-hoz. A HUD ettől \"homályosnak\" tűnhet, és nem biztos, hogy minden moddal kompatibilis.",
   "gnetum.config.fastBlit": "Gyors képpuffer-másolás",
-  "gnetum.config.fastBlit.tooltip": "Eldobja a teljesen átlátszó képpontokat, ami valamennyit javít a GPU teljesítményén.",
+  "gnetum.config.fastBlit.tooltip": "Eldobja a teljesen átlátszó pixeleket, ami valamennyit javít a GPU teljesítményén.",
   "gnetum.config.numberOfPasses": "Menetek száma",
   "gnetum.config.numberOfPasses.tooltip": "A menetek teljes számát adja meg. A nagyobb szám jobb teljesítményt ad, de a HUD lassabban frissül.\n\nA HUD legnagyobb képrátája a játék FPS-e osztva a menetek számával.",
   "gnetum.config.maxFps": "HUD képrátakorlátja",

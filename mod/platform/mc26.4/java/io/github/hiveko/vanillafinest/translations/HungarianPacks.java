@@ -1,6 +1,5 @@
 package io.github.hiveko.vanillafinest.translations;
 
-import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -39,34 +38,17 @@ import java.util.Set;
  * The packs are folders under {@code resourcepacks/} in the jar. Needs Fabric API (its resource loader);
  * without it the modules still work and the packs are just not there.
  */
-public class HungarianPacks implements ClientModInitializer {
-    public static final String MAIN = PackRegistration.MAIN;
-    public static final String COLOURFUL_CONTAINERS = PackRegistration.COLOURFUL_CONTAINERS;
-    public static final String AXIOM_EDITOR = PackRegistration.AXIOM_EDITOR;
-    public static final String FLASHBACK_EDITOR = PackRegistration.FLASHBACK_EDITOR;
-
+public class HungarianPacks extends PackRegistration {
     static final String HUNGARIAN = "hu_hu";
     /** The packs that are only listed while Hungarian is chosen. */
     static final Set<String> HUNGARIAN_ONLY = Set.of(packId(MAIN), packId(AXIOM_EDITOR), packId(FLASHBACK_EDITOR));
 
     /** Whether Hungarian was chosen at the last language load; null before the first one. */
     private static Boolean lastChosen;
-    /** Whether Hungarian Translations was registered (Fabric API present); without it there is nothing to hide. */
-    private static boolean registered;
 
     @Override
-    public void onInitializeClient() {
-        FabricLoader loader = FabricLoader.getInstance();
-        if (!loader.isModLoaded("fabric-resource-loader-v1")) {
-            VanillaFinestTranslations.LOGGER.warn("Fabric API is not installed: the built-in Hungarian resource packs are not available");
-            return;
-        }
-        ModContainer mod = loader.getModContainer(VanillaFinestTranslations.MOD_ID).orElseThrow();
-        registered = PackRegistration.install((id, label, enabled) -> register(mod, id, label,
-                enabled ? PackActivationType.DEFAULT_ENABLED : PackActivationType.NORMAL));
-    }
-
-    private static boolean register(ModContainer mod, String path, String name, PackActivationType activation) {
+    boolean register(ModContainer mod, String path, String name, boolean enabled) {
+        PackActivationType activation = enabled ? PackActivationType.DEFAULT_ENABLED : PackActivationType.NORMAL;
         Identifier id = Identifier.fromNamespaceAndPath(VanillaFinestTranslations.MOD_ID, path);
         boolean ok = ResourceLoader.registerBuiltinPack(id, mod, Component.literal(name), activation);
         if (!ok) VanillaFinestTranslations.LOGGER.warn("Could not register the built-in resource pack {}", id);
@@ -125,7 +107,7 @@ public class HungarianPacks implements ClientModInitializer {
      * settings could not be read yet when the list was first built).
      */
     public static void languagesReloaded() {
-        if (!registered) return;
+        if (!mainRegistered()) return;
         boolean chosen = hungarianChosen();
         Boolean before = lastChosen;
         lastChosen = chosen;

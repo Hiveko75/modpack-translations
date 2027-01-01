@@ -48,6 +48,7 @@ public final class TranslationChecks {
                 return !id.equals(failure);
             });
             assert main == !failure.equals("hungarian");
+            assert PackRegistration.mainRegistered() == main;
             assert attempts.equals(expected);
         }
         var codes = new ArrayList<String>();

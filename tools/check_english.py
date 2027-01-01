@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ("1.21.1", "1.21.11", "26.1.2", "26.2", "26.3", "26.4")
-KNOWN_UNUSED = ("clienttweaks", "headbrowser", "horseman", "reachbehind")
+KNOWN_UNUSED = ("headbrowser", "horseman")
 LANG = "assets/*/lang/en_us.json"
 
 

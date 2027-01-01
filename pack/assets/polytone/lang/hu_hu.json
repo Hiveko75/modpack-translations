@@ -48,7 +48,7 @@
   "config.polytone.section.shaders": "Shaderek",
   "config.polytone.section.particles": "Részecskék",
   "config.polytone.show_config_button": "Beállítások gomb megjelenítése",
-  "config.polytone.show_config_button.tooltip": "Megjeleníti a Polytone beállításainak gombját az erőforráscsomag-választó képernyőn.",
+  "config.polytone.show_config_button.tooltip": "Megjeleníti a Polytone beállításainak gombját a forráscsomag-választó képernyőn.",
   "config.polytone.sky_depth_write": "Égbolt mélységírása",
   "config.polytone.sky_depth_write.tooltip": "Az égbolt shadere írhat a mélységpufferbe. Kísérleti. Néhány csomaghoz kell.",
   "config.polytone.section.loading": "Csomagok betöltése",

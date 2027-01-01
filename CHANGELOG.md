@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "Resource pack" is "forráscsomag" everywhere, as in the game: nine texts of ModernFix, Respackopts, Polytone and
+  EMF Compat said "erőforráscsomag". The term check now stops on that word.
 - Banner patterns have one name each, chosen by Hiveko from their pictures: the ten items are "Csipkézett szegélyű",
   "Téglafal", "Creeper", "Virág", "Koponya", "Mojang", "Disznóorr", "Földgömb", "Légörvény" and "Széllökő zászlóminta",
   and the pattern names on banners follow where the word differed ("csipkézett szegély", "téglafal", "légörvény").

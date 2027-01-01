@@ -636,6 +636,11 @@
         "zh_tw": [
           "資源包"
         ]
+      },
+      "banned": {
+        "hu_hu": [
+          "erőforráscsomag"
+        ]
       }
     },
     "lodestone compass": {

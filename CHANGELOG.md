@@ -13,7 +13,7 @@
 - Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
 - 3D Remix's settings have their proper names in all 17 languages before the pack is applied too. The title is "3D Remix"
   instead of "Three D Remix". (Added on 31 December, after the first 1.2.0 files.)
-- **Hungarian for the mod updates of 1 January:**
+- **Hungarian for the mod updates of 1 January** (added after the 1.2.0 files):
   - Bliss 3.0.0: the fog start height of the weather profiles. The flashlight's bounced light is no longer called broken.
   - Voxy Server Side 0.26: far players on Xaero's maps, and the map marker status.
   - Blur+ 6.4: the setting that keeps the HUD sharp behind screens.
@@ -48,6 +48,7 @@
   older versions also got the English file for these keys that 26.3 and 26.4 have, so an English game with Hungarian
   as the second language keeps these texts English. (Added on 1 January, after the 1.2.0 files.)
 - **Enderman:** three All Mob Heads texts said "bevégző"; they now use the game's word, Enderman.
+  (Added on 1 January, after the 1.2.0 files.)
 - **Extreme Sound Muffler on the older versions:** its block and sound lists use the game's language on 26.2, 26.1.2,
   1.21.11 and 1.21.1 too, and the search field finds those names. The code was only in 26.3 and 26.4, while the names
   were already in every file. The older packs have Extreme Sound Muffler 4.04, 4.05 and 4.07, which build their lists
@@ -59,21 +60,25 @@
   and "Kővágó – recept kiválasztva", with a dash instead of a colon. Extreme Sound Muffler 4.07 (1.21.1) and 4.08 (26.4)
   swap the two halves of a row text that has one colon.
   The four hanging sign names in its sound list say "függőtábla", the game's word (were "függő tábla").
+  (Added on 1 January, after the 1.2.0 files.)
 - **Editors on the older versions:** Axiom's editor and Flashback's replay editor stay fully English while their
   Hungarian add-on is off on 26.2, 26.1.2, 1.21.11 and 1.21.1 too. The add-on packs were already in every file, but the
   code was only in 26.3 and 26.4, so with an add-on off the editor came out half Hungarian there. Made for Axiom 6.2
   on all four, Flashback 0.43 on 26.2 and 26.1.2, and Flashback 0.39 on 1.21.11 and 1.21.1. (Added on 1 January, after
   the 1.2.0 files.)
 - **Der's Shaded Font settings:** the 37 texts of the font pack's settings screen (Respackopts) are in Hungarian.
+  (Added on 1 January, after the 1.2.0 files.)
 - **Euphoria Patches 1.12, ahead of the packs:** Hungarian for the 76 menu texts its English file has gained since
   1.11 (WindLink tuning, leaves on the ground, winter look of snowy biomes, ACT tint). The packs still have 1.11.8,
   which does not use them; the nine texts 1.12 rewords keep their 1.11 Hungarian until the packs update.
+  (Added on 1 January, after the 1.2.0 files.)
 - **Hungarian packs only with Hungarian, on the older versions too:** on 26.2, 26.1.2, 1.21.11 and 1.21.1 Hungarian
   Translations and its two editor add-ons are now listed only while Hungarian is one of the chosen languages, as on
   26.3 and 26.4. Until now they stayed in the pack list in every language there.
+  (Added on 1 January, after the 1.2.0 files.)
 - **Wording:** "képpont" is "pixel" in every mod text now, as in the shader menus (13 texts of 11 mods). Litematica's
   lowest thread profile is "Gyenge gépekhez" instead of "Krumpli", as in MiniHUD. The poplar hanging sign is "Nyárfa
-  függőtábla", like the other hanging signs.
+  függőtábla", like the other hanging signs. (Added on 1 January, after the 1.2.0 files.)
 - **Dungeons and Taverns on the older versions:** 26.2, 26.1.2 and 1.21.1 carry an older Dungeons and Taverns, with
   texts that 6.2.0 no longer has. These 33 are in Hungarian now: maps (tavern, village, shrine tiers, ancient city, End
   lighthouse), two advancements, the savanna well and, on 1.21.1, the pack's own potions and arrows ("Lebegés

@@ -16,8 +16,8 @@ CHECKSUMS
 cd "$GITHUB_WORKSPACE"
 for out in "$dir"/*/; do
   libs=$(tr ',' ':' < "$out/libraries")
-  javac -proc:none -cp "$out/main:$libs" -d "$out/test" tests/TranslationTest.java
+  javac -proc:none -cp "$out/main:$libs" -d "$out/test" tests/TranslationChecks.java
   java -ea "-javaagent:$dir/agent.jar=destfile=$out/tests.exec,includes=io.github.hiveko.vanillafinest.translations.*" \
-    -cp "$out/test:$out/main:$libs" io.github.hiveko.vanillafinest.translations.TranslationTest
+    -cp "$out/test:$out/main:$libs" io.github.hiveko.vanillafinest.translations.TranslationChecks
   java -jar "$dir/cli.jar" report "$out/tests.exec" --classfiles "$out/main" --xml "$out/jacoco.xml"
 done

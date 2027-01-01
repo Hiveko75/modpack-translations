@@ -40,10 +40,10 @@ import java.util.Set;
  * without it the modules still work and the packs are just not there.
  */
 public class HungarianPacks implements ClientModInitializer {
-    public static final String MAIN = "hungarian";
-    public static final String COLOURFUL_CONTAINERS = "hungarian_colourful_containers";
-    public static final String AXIOM_EDITOR = "hungarian_axiom_editor";
-    public static final String FLASHBACK_EDITOR = "hungarian_flashback_editor";
+    public static final String MAIN = PackRegistration.MAIN;
+    public static final String COLOURFUL_CONTAINERS = PackRegistration.COLOURFUL_CONTAINERS;
+    public static final String AXIOM_EDITOR = PackRegistration.AXIOM_EDITOR;
+    public static final String FLASHBACK_EDITOR = PackRegistration.FLASHBACK_EDITOR;
 
     static final String HUNGARIAN = "hu_hu";
     /** The packs that are only listed while Hungarian is chosen. */
@@ -62,11 +62,8 @@ public class HungarianPacks implements ClientModInitializer {
             return;
         }
         ModContainer mod = loader.getModContainer(VanillaFinestTranslations.MOD_ID).orElseThrow();
-        registered = register(mod, MAIN, "Hungarian Translations", PackActivationType.DEFAULT_ENABLED);
-        boolean containers = register(mod, COLOURFUL_CONTAINERS, "Colourful Containers Fixes", PackActivationType.NORMAL);
-        boolean axiom = register(mod, AXIOM_EDITOR, "Hungarian Translations - Axiom Editor", PackActivationType.NORMAL);
-        boolean flashback = register(mod, FLASHBACK_EDITOR, "Hungarian Translations - Flashback Editor", PackActivationType.NORMAL);
-        if (registered && containers && axiom && flashback) VanillaFinestTranslations.LOGGER.info("Built-in resource packs registered (Hungarian Translations, two Hungarian add-ons, Colourful Containers Fixes)");
+        registered = PackRegistration.install((id, label, enabled) -> register(mod, id, label,
+                enabled ? PackActivationType.DEFAULT_ENABLED : PackActivationType.NORMAL));
     }
 
     private static boolean register(ModContainer mod, String path, String name, PackActivationType activation) {
@@ -89,12 +86,7 @@ public class HungarianPacks implements ClientModInitializer {
         List<String> out = new ArrayList<>();
         Minecraft mc = Minecraft.getInstance();
         if (mc != null) {
-            // The client can still be constructing its language manager during pack registration.
-            java.util.Optional.ofNullable(mc.getLanguageManager()).ifPresentOrElse(
-                    manager -> out.add(manager.getSelected()),
-                    () -> {
-                        if (mc.options != null) out.add(mc.options.languageCode);
-                    });
+            PackRegistration.addLanguage(out, mc.getLanguageManager(), mc.options);
         }
         if (FabricLoader.getInstance().isModLoaded("languagereload")) {
             try {

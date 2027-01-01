@@ -3,7 +3,6 @@ package io.github.hiveko.vanillafinest.translations.texts;
 import net.minecraft.locale.Language;
 
 import java.util.Map;
-import java.util.function.Function;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -81,16 +80,5 @@ public final class Texts {
         }
         m.appendTail(out);
         return out.toString();
-    }
-
-    /** Resolve the unnumbered AmbientSounds key and preserve any trailing variant number. */
-    public static String ambientSound(String path, Function<String, String> lookup) {
-        int end = path.length();
-        while (end > 0 && path.charAt(end - 1) >= '0' && path.charAt(end - 1) <= '9') end--;
-        String base = path.substring(0, end);
-        if (base.endsWith("-") || base.endsWith("_")) base = base.substring(0, base.length() - 1);
-        String label = lookup.apply("modpack-translations.esm.sound.ambientsounds." + base);
-        if (label == null || end == path.length()) return label;
-        return label + " " + path.substring(end);
     }
 }

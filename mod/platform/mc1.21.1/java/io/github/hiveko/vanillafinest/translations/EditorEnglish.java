@@ -9,10 +9,9 @@ import java.util.Map;
 public final class EditorEnglish {
     private EditorEnglish() {}
 
-    public static <T extends Map<String, String>> T onLoad(ResourceManager manager, List<String> languages, T translations) {
+    public static void onLoad(ResourceManager manager, List<String> languages, Map<String, String> translations) {
         EditorTranslations.reload(languages, translations, ModuleCheck::matches, namespace ->
                 manager.getResourceStack(ResourceLocation.fromNamespaceAndPath(namespace, "lang/en_us.json")));
-        return translations;
     }
 
     public static String english(String key) {

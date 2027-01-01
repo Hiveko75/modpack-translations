@@ -31,6 +31,7 @@ CHECKSUMS
 
 cd "$GITHUB_WORKSPACE"
 for out in "$dir"/[12]*/; do
+  echo "Testing ${out#"$dir"/}"
   libs="$dir/mock/*:"$(tr ',' ':' < "$out/libraries")
   javac -proc:none -cp "$out/main:$libs" -d "$out/test" tests/TranslationChecks.java
   java -ea "-javaagent:$dir/mock/mockito-core.jar" "-javaagent:$dir/agent.jar=destfile=$out/tests.exec,includes=io.github.hiveko.vanillafinest.translations.*" \

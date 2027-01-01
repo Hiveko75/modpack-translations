@@ -25,7 +25,8 @@ public abstract class EditorLanguageMixin {
     private static ImmutableMap<String, String> vanillaFinest$editorsEnglish(ImmutableMap<String, String> translations,
                                                                    @Local(argsOnly = true) ResourceManager resourceManager,
                                                                    @Local(argsOnly = true) List<String> languages) {
-        return EditorEnglish.onLoad(resourceManager, languages, translations);
+        EditorEnglish.onLoad(resourceManager, languages, translations);
+        return translations;
     }
 
     @Inject(method = "getOrDefault", at = @At("HEAD"), cancellable = true)

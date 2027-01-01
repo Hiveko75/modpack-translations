@@ -29,6 +29,9 @@ public final class TranslationChecks {
         checkRegistration();
         checkSounds();
         checkSubtitles();
+        // The sound manager loads built-in sound events during class initialization.
+        net.minecraft.SharedConstants.tryDetectVersion();
+        net.minecraft.server.Bootstrap.bootStrap();
         checkSoundCache();
         checkRows();
     }
@@ -121,7 +124,7 @@ public final class TranslationChecks {
         String axiom = "axiom.editorui.mainmenu.file";
         String flashback = "flashback.export_to_video";
         Map<String, String> markers = Map.of(axiom, "File", flashback, "Export");
-        assert EditorEnglish.onLoad(null, List.of("en_us"), markers) == markers;
+        EditorEnglish.onLoad(null, List.of("en_us"), markers);
         var callback = new CallbackInfoReturnable<String>("getOrDefault", true);
         EditorTranslations.override(axiom, callback);
         assert !callback.isCancelled();

@@ -153,9 +153,9 @@ class InventoryTests(unittest.TestCase):
         verify = self.analysis["verify"]
         with patch.dict(verify.__globals__, {
                 "latest": lambda: {"key": "other", "revision": "stale"},
-                "tracked_files": lambda: ["tools/check.py"]}), patch("time.sleep"):
-            with self.assertRaisesRegex(SystemExit, "No new SonarQube analysis"):
-                verify()
+                "tracked_files": lambda: ["tools/check.py"]}), patch("time.sleep"), \
+                self.assertRaisesRegex(SystemExit, "No new SonarQube analysis"):
+            verify()
 
     def test_paginated_inventory(self):
         inventory = self.analysis["inventory"]

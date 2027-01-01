@@ -70,8 +70,8 @@ for k, info in src.items():
 extra = [k for k in out if k not in src]
 for k in extra:
     errors.append(f'{k}: not in input.json')
-json.dump({ns: {k: out[k] for k in src if k in out}}, batch_file('hu.json').open('w', encoding='utf-8'),
-          ensure_ascii=False, indent=1)
+merged = {ns: {k: out[k] for k in src if k in out}}
+batch_file('hu.json').write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding='utf-8')
 for e in errors[:80]:
     print('ERROR', e)
 for w in warns[:120]:

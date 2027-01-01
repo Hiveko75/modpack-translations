@@ -394,7 +394,11 @@ if __name__ == '__main__':
     import json, pathlib
     for p in sys.argv[1:]:
         path = pathlib.Path(p)
-        if path.suffix not in ('.json', '.lang') or path.is_symlink() or not path.is_file():
+        parent = path.parent.resolve(strict=True)
+        if path.is_symlink() or not path.resolve().is_relative_to(parent):
+            sys.exit(f'Unsafe file path: {path}')
+        path = path.resolve()
+        if path.suffix not in ('.json', '.lang') or not path.is_file():
             sys.exit(f'Expected a regular .json or .lang file: {path}')
         s = path.read_text(encoding='utf-8')
         if p.endswith('.json'):

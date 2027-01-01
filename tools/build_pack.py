@@ -14,19 +14,8 @@ changed. Review items (a mod's own Hungarian that was improved) go in only when 
 import json, os, re, sys, subprocess
 from pathlib import Path
 
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-args = sys.argv[1:]
-into = 'pack'
-if args[:1] == ['--into']:
-    into, args = args[1].rstrip('/'), args[2:]
-version, dirs = args[0], args[1:]
-if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', version):
-    sys.exit('Expected a Minecraft version number')
-if into != 'pack' and not re.fullmatch(r'addons/[a-z0-9_-]+', into):
-    sys.exit('Expected pack or addons/<name>')
 
-
-def repository_file(folder, *parts):
+def repository_file(root, folder, *parts):
     base = Path(root, folder)
     path = base.joinpath(*parts).resolve()
     if not path.is_relative_to(base):
@@ -34,34 +23,24 @@ def repository_file(folder, *parts):
     return path
 
 
-src_file = repository_file('source', version, 'en_us.json')
-source = json.load(open(src_file, encoding='utf-8')) if os.path.exists(src_file) else {}
-added = {}
-for directory in dirs:
+def read_batch(directory):
     d = Path(directory).resolve(strict=True)
     if not d.is_dir() or any((d / name).is_symlink() for name in ('input.json', 'hu.json')):
         sys.exit(f'Invalid batch directory: {d}')
     try:
-        subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'check.py'), '.'], cwd=d,
+        subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('check.py').resolve()), '.'], cwd=d,
                       stdout=subprocess.DEVNULL, check=True)
     except subprocess.CalledProcessError:
         sys.exit(f'{d}: check.py reports errors, fix them first')
     inp = json.loads((d / 'input.json').read_text(encoding='utf-8'))
     hu = json.loads((d / 'hu.json').read_text(encoding='utf-8'))
-    for ns, keys in inp.items():
-        if not re.fullmatch(r'[a-z0-9_.-]+', ns) or ns in ('.', '..'):
-            sys.exit(f'Invalid namespace: {ns}')
-        for k, item in keys.items():
-            text = hu[ns][k]
-            if item.get('review') and text == item.get('current'):
-                continue
-            added.setdefault(ns, {})[k] = text
-            source.setdefault(ns, {})[k] = item['en']
-total = 0
-for ns, keys in sorted(added.items()):
-    f = repository_file(into, 'assets', ns, 'lang', 'hu_hu.json')
+    return inp, hu
+
+
+def write_namespace(root, into, ns, keys, source):
+    f = repository_file(root, into, 'assets', ns, 'lang', 'hu_hu.json')
     os.makedirs(os.path.dirname(f), exist_ok=True)
-    cur = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    cur = json.loads(f.read_bytes()) if os.path.exists(f) else {}
     cur.update(keys)
     # same order as the English file the texts came from
     order = [key for key in source.get(ns, {}) if key in cur]
@@ -70,9 +49,41 @@ for ns, keys in sorted(added.items()):
     with open(f, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(cur, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
-    total += len(keys)
-os.makedirs(os.path.dirname(src_file), exist_ok=True)
-with open(src_file, 'w', encoding='utf-8', newline='\n') as fh:
-    json.dump({ns: source[ns] for ns in sorted(source)}, fh, ensure_ascii=False, indent=1)
-    fh.write('\n')
-print(f'{total} texts in {len(added)} namespaces')
+
+
+def merge_batches(root, args):
+    into = 'pack'
+    if args[:1] == ['--into']:
+        into, args = args[1].rstrip('/'), args[2:]
+    version, dirs = args[0], args[1:]
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', version):
+        sys.exit('Expected a Minecraft version number')
+    if into != 'pack' and not re.fullmatch(r'addons/[a-z0-9_-]+', into):
+        sys.exit('Expected pack or addons/<name>')
+    src_file = repository_file(root, 'source', version, 'en_us.json')
+    source = json.loads(src_file.read_bytes()) if os.path.exists(src_file) else {}
+    added = {}
+    for directory in dirs:
+        inp, hu = read_batch(directory)
+        for ns, keys in inp.items():
+            if not re.fullmatch(r'[a-z0-9_.-]+', ns) or ns in ('.', '..'):
+                sys.exit(f'Invalid namespace: {ns}')
+            for k, item in keys.items():
+                text = hu[ns][k]
+                if item.get('review') and text == item.get('current'):
+                    continue
+                added.setdefault(ns, {})[k] = text
+                source.setdefault(ns, {})[k] = item['en']
+    total = 0
+    for ns, keys in sorted(added.items()):
+        write_namespace(root, into, ns, keys, source)
+        total += len(keys)
+    os.makedirs(os.path.dirname(src_file), exist_ok=True)
+    with open(src_file, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump({ns: source[ns] for ns in sorted(source)}, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+    print(f'{total} texts in {len(added)} namespaces')
+
+
+if __name__ == "__main__":
+    merge_batches(Path(__file__).resolve().parents[1], sys.argv[1:])

@@ -34,7 +34,22 @@ public abstract class EsmSliderMixin {
         // another ESM version may build its rows differently: then the rows keep ESM's own text
         if (vanillaFinest$failed || !((Object) this instanceof AbstractWidget self)) return;
         try {
-            vanillaFinest$translateRow(self, self.getMessage());
+            var row = java.util.Optional.ofNullable(self.getMessage());
+            if (row.isEmpty()) return;
+            Component message = row.get();
+            String text = message.getString();
+            String shown = EsmBlockNames.shown(text);
+            // keep the colour ESM gave the row (green when muffled)
+            if (!shown.equals(text)) {
+                self.setMessage(Component.literal(shown).withStyle(message.getStyle()));
+                return;
+            }
+            // sound rows: a readable name in the game's language, the id in the tooltip
+            String name = EsmSoundNames.name(text);
+            if (name != null && !name.equals(text)) {
+                self.setMessage(Component.literal(name).withStyle(message.getStyle()));
+                self.setTooltip(Tooltip.create(Component.literal(text)));
+            }
         } catch (RuntimeException e) {
             // only this row keeps ESM's own text; the next rows are still named
             if (!vanillaFinest$warned) {
@@ -46,24 +61,6 @@ public abstract class EsmSliderMixin {
             vanillaFinest$failed = true;
             org.slf4j.LoggerFactory.getLogger("Modpack Translations")
                     .warn("Extreme Sound Muffler module: could not rename the list rows, they keep ESM's own text: {}", e.toString());
-        }
-    }
-
-    @Unique
-    private static void vanillaFinest$translateRow(AbstractWidget self, Component message) {
-        if (message == null) return;
-        String text = message.getString();
-        String shown = EsmBlockNames.shown(text);
-        // keep the colour ESM gave the row (green when muffled)
-        if (!shown.equals(text)) {
-            self.setMessage(Component.literal(shown).withStyle(message.getStyle()));
-            return;
-        }
-        // sound rows: a readable name in the game's language, the id in the tooltip
-        String name = EsmSoundNames.name(text);
-        if (name != null && !name.equals(text)) {
-            self.setMessage(Component.literal(name).withStyle(message.getStyle()));
-            self.setTooltip(Tooltip.create(Component.literal(text)));
         }
     }
 }

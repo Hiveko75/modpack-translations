@@ -75,7 +75,7 @@ for ns, keys in out.items():
     for k in keys:
         if k not in inp.get(ns, {}): errors.append(f'extra key (not in input.json): {ns} / {k}')
 if parts:
-    json.dump(out, batch_file('hu.json').open('w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    batch_file('hu.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 done = sum(1 for ns, keys in inp.items() for k in keys if k in out.get(ns, {}))
 print(f'{done}/{total} translated, {len(errors)} errors, {len(warnings)} warnings')
 for e in errors[:80]: print('ERROR', e)

@@ -1,0 +1,131 @@
+"""Regression tests for the translation tools and CI source inventory."""
+import io
+import json
+import os
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run_tool(script, *args):
+    with patch.object(sys, "argv", [script, *map(str, args)]):
+        return runpy.run_path(str(ROOT / script), run_name="__main__")
+
+
+class ToolTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.folder = Path(work.name) / "batch [one]"
+        self.parts = self.folder / "parts"
+        self.parts.mkdir(parents=True)
+        self.write_batch("Sound %1$02d", "Hang %1$02d")
+
+    def write_batch(self, en, hu, namespace="demo"):
+        data = {namespace: {"name": {"en": en}}}
+        (self.folder / "input.json").write_text(json.dumps(data), encoding="utf8")
+        (self.parts / "part.json").write_text(json.dumps({namespace: {"name": hu}}), encoding="utf8")
+
+    def test_placeholders(self):
+        for text, expected in [("Hang %1$02d", 0), ("Hang %s", 1), ("Hang", 1)]:
+            self.write_batch("Sound %1$02d", text)
+            with self.assertRaises(SystemExit) as result:
+                run_tool("tools/check.py", self.folder)
+            self.assertEqual(expected, result.exception.code)
+
+    def test_shader_batch(self):
+        run_tool("shaders/tools/check_shader.py", self.folder)
+        merged = json.loads((self.folder / "hu.json").read_bytes())
+        self.assertEqual(merged["demo"]["name"], "Hang %1$02d")
+
+    def test_shader_layout(self):
+        lang = runpy.run_path(str(ROOT / "shaders/tools/langio.py"))
+        path = self.folder / "hu.lang"
+        path.write_text("# note\n key  =\tfoo=bar\nempty=\n", encoding="utf8")
+        rows = lang["parse"](path)
+        self.assertEqual(rows[1][3], "foo=bar")
+        lang["write"](path, rows, {"key": "Filmszemcse"})
+        self.assertEqual(path.read_text(encoding="utf8"), "# note\n key  =\tFilmszemcse\nempty=\n")
+        path.write_text("key=Filmszemcse\n", encoding="utf8")
+        run_tool("shaders/tools/fix_terms.py", path)
+        self.assertIn("Filmszemcsézettség", path.read_text(encoding="utf8"))
+
+    def test_unrelated_files(self):
+        wrong = self.folder / "note.txt"
+        wrong.write_text("unchanged", encoding="utf8")
+        for script, args in [
+            ("shaders/tools/fix_terms.py", [wrong]),
+            ("tools/extract_texts.py", [self.folder, wrong]),
+            ("tools/check_terms.py", ["--terms", wrong, self.folder]),
+        ]:
+            with self.assertRaises(SystemExit):
+                run_tool(script, *args)
+        self.assertEqual(wrong.read_text(encoding="utf8"), "unchanged")
+
+    def test_extract(self):
+        with ZipFile(self.folder / "fixture.jar", "w") as archive:
+            archive.writestr("assets/demo/lang/en_us.json", '{"name":"Sound"}')
+        out = self.folder / "texts.json"
+        run_tool("tools/extract_texts.py", self.folder, out)
+        self.assertEqual(json.loads(out.read_bytes())["demo"]["en"], {"name": "Sound"})
+
+    def test_terms(self):
+        terms = runpy.run_path(str(ROOT / "tools/check_terms.py"))
+        self.assertIn("concepts", terms["load_json"](ROOT / "tools/terms.json"))
+
+    def test_pack_destinations(self):
+        merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]
+        repo = self.folder.parent
+        for args in [["../bad"], ["--into", "../other", "26.4"]]:
+            with self.assertRaises(SystemExit):
+                merge(repo, args)
+        args = ["--into", "addons/demo", "26.4", str(self.folder)]
+        merge(repo, args)
+        output = repo / "addons/demo/assets/demo/lang/hu_hu.json"
+        self.assertEqual(json.loads(output.read_bytes()), {"name": "Hang %1$02d"})
+        self.write_batch("Name", "Nev", "../escape")
+        with self.assertRaises(SystemExit):
+            merge(repo, args)
+
+
+class InventoryTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        env = patch.dict(os.environ, {"RUNNER_TEMP": temp.name, "GITHUB_SHA": "HEAD",
+                                      "GITHUB_STEP_SUMMARY": str(self.root / "summary")})
+        env.start()
+        self.addCleanup(env.stop)
+        self.analysis = runpy.run_path(str(ROOT / ".github/sonar/analysis.py"))
+        self.output = self.analysis["OUTPUT"]
+        self.output.mkdir()
+        (self.output / "previous").write_text("before")
+        self.files = [{"path": "tools/check.py", "language": "py", "qualifier": "FIL"},
+                      {"path": "tests/Test.java", "language": "java", "qualifier": "UTS"}]
+
+    def test_inventory(self):
+        verify = self.analysis["verify"]
+        latest = {"analyses": [{"key": "after", "revision": "HEAD"}]}
+        inventory = {"paging": {"total": 2}, "components": self.files}
+        with patch.dict(verify.__globals__, {
+                "api": lambda endpoint, **kw: inventory if endpoint == "components/tree" else latest,
+                "tracked_files": lambda: ["tools/check.py", "tests/Test.java"]}):
+            verify()
+            self.assertIn("1 Java", (self.root / "summary").read_text())
+            self.files.pop()
+            with self.assertRaisesRegex(SystemExit, "Inventory mismatch"):
+                verify()
+
+    def test_remote_response(self):
+        api = self.analysis["api"]
+        with patch.dict(api.__globals__, {"urlopen": lambda *a, **kw: io.BytesIO(b'{"analyses": []}')}):
+            self.assertEqual(self.analysis["latest"](), {"key": ""})
+        with patch("subprocess.check_output", return_value="example file.py\0"):
+            self.assertEqual(self.analysis["tracked_files"](), ["example file.py"])

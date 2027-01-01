@@ -37,7 +37,7 @@ jobs:
           init="$GITHUB_WORKSPACE/.github/sonar/bytecode.gradle"
           for mc in 1.21.1 1.21.11 26.1.2 26.2 26.3 26.4; do
             echo "::group::Minecraft $mc"
-            args=(-I "$init" "-PanalysisOutput=$RUNNER_TEMP/sonar-classes/$mc" analysisBytecode --write-locks)
+            args=(-I "$init" "-PanalysisOutput=$RUNNER_TEMP/sonar-classes/$mc" analysisBytecode)
             if [[ -d "mc$mc" ]]; then
               ./gradlew -p "mc$mc" "${args[@]}"
             else
@@ -45,13 +45,16 @@ jobs:
             fi
             echo "::endgroup::"
           done
-          for lock in *.lockfile mc*/*.lockfile; do
-            echo "LOCKFILE $lock"
-            cat "$lock"
-            echo "ENDLOCK"
-          done
-      - name: Map each source root to its own classpath
-        run: python3 .github/sonar/analysis.py configure
+      - name: Check version parsing and translation fallbacks on each classpath
+        run: bash .github/sonar/tests.sh
+      - name: Test translation tools and configure analysis with coverage
+        run: |
+          python3 -m venv "$RUNNER_TEMP/coverage"
+          source "$RUNNER_TEMP/coverage/bin/activate"
+          python -m pip install --only-binary :all: coverage==7.18.1
+          python -m coverage run --include='tools/*.py,shaders/tools/*.py,.github/sonar/*.py' -m unittest discover -s tests
+          python -m coverage run --append .github/sonar/analysis.py configure
+          python -m coverage xml -o coverage.xml
       - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
       - name: Verify Java and Python paths, classifications and revision

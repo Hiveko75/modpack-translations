@@ -30,6 +30,10 @@ WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
 
 def load_json(path):
     source = Path(path)
+    parent = source.parent.resolve(strict=True)
+    if source.is_symlink() or not source.resolve().is_relative_to(parent):
+        sys.exit(f'Unsafe file path: {source}')
+    source = source.resolve()
     if source.suffix.lower() != ".json" or not source.is_file():
         sys.exit(f"Expected a JSON file: {path}")
     return json.loads(source.read_text(encoding="utf-8"))

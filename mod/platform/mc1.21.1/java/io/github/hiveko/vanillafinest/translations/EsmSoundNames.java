@@ -1,5 +1,6 @@
 package io.github.hiveko.vanillafinest.translations;
 
+import io.github.hiveko.vanillafinest.translations.texts.Texts;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -88,12 +89,7 @@ public final class EsmSoundNames {
         }
         if (ns.equals("minecraft")) return minecraftName(lang, path);
         if (ns.equals("ambientsounds")) {
-            int end = path.length();
-            while (end > 0 && path.charAt(end - 1) >= '0' && path.charAt(end - 1) <= '9') end--;
-            String base = path.substring(0, end);
-            String number = end == path.length() ? "" : " " + path.substring(end);
-            String key = P + "sound.ambientsounds." + (base.endsWith("-") || base.endsWith("_") ? base.substring(0, base.length() - 1) : base);
-            if (lang.has(key)) return lang.getOrDefault(key, key) + number;
+            return Texts.ambientSound(path, key -> lang.has(key) ? lang.getOrDefault(key, key) : null);
         }
         return null;
     }

@@ -48,6 +48,10 @@ def configure():
         "sonar.projectKey": PROJECT,
         "sonar.organization": "hiveko75",
         "sonar.sources": ".github,tools,shaders/tools,mod/build.gradle,mod/mc1.21.1/build.gradle,mod/mc1.21.11/build.gradle",
+        "sonar.tests": "tests",
+        "sonar.java.test.binaries": str(OUTPUT / "26.3" / "test"),
+        "sonar.java.test.libraries": (OUTPUT / "26.3" / "libraries").read_text(),
+        "sonar.python.coverage.reportPaths": "coverage.xml",
         "sonar.python.version": "3.13,3.14",
         "sonar.java.binaries": str(OUTPUT / "26.3" / "main"),
         "sonar.sourceEncoding": "UTF-8",
@@ -69,6 +73,7 @@ def configure():
         settings[prefix + "java.jdkHome"] = os.environ[f"JAVA_HOME_{java}_X64"]
         settings[prefix + "java.binaries"] = str(out / "main")
         settings[prefix + "java.libraries"] = libs
+        settings[prefix + "coverage.jacoco.xmlReportPaths"] = str(out / "jacoco.xml")
         print(f"{folder} uses Minecraft {version}, Java {java}")
     settings["sonar.modules"] = ",".join(names)
     Path("sonar-project.properties").write_text("".join(f"{k}={v}\n" for k, v in settings.items()))
@@ -90,7 +95,7 @@ def inventory():
 def verify():
     revision = os.environ["GITHUB_SHA"]
     previous = (OUTPUT / "previous").read_text()
-    expected = sorted((lang, path, "FIL")
+    expected = sorted((lang, path, "UTS" if path.startswith("tests/") else "FIL")
                       for path in tracked_files() for lang in LANGUAGES if path.endswith("." + lang))
     for _ in range(60):
         analysis = latest()

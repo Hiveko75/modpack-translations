@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Removed five more folders of mods that no pack ships (74 texts: the settings screens of Name Tag Upgrade and Cut
+  Through, Fly Speed Modifier, Cull Leaves, Flashback Settings) and four Mod Menu descriptions (Flashback Settings,
+  Fly Speed Modifier, Kuma API, Shogi API). Polytone and Bobby stay in, though no pack ships them either.
 - The off hand is "másik kéz" in four more texts (AppleSkin, Jade, Xaero's Better PVP), as in the rest of the pack, and
   the two banner patterns with the pack's own names say "zászlóminta" like the game's other banner patterns.
 - Removed the texts of 18 more mods that the packs no longer ship (814 texts): Salt's Anti-Aliasing, Gamma Utils,

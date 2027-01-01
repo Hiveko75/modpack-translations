@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -46,8 +47,8 @@ public abstract class PackRegistration implements ClientModInitializer {
     /** The packs that are only listed while Hungarian is chosen. */
     private static final Set<String> HUNGARIAN_ONLY = Set.of(packId(MAIN), packId(AXIOM_EDITOR), packId(FLASHBACK_EDITOR));
 
-    /** Whether Hungarian was chosen at the last language load; null before the first one. */
-    private static Boolean lastChosen;
+    /** Whether Hungarian was chosen at the last language load; empty before the first one. */
+    private static Optional<Boolean> lastChosen = Optional.empty();
 
     private static boolean registered = false;
 
@@ -157,16 +158,16 @@ public abstract class PackRegistration implements ClientModInitializer {
     public static void languagesReloaded() {
         if (!mainRegistered()) return;
         boolean chosen = hungarianChosen(chosenLanguages());
-        Boolean before = lastChosen;
-        lastChosen = chosen;
+        Optional<Boolean> before = lastChosen;
+        lastChosen = Optional.of(chosen);
         Minecraft mc = Minecraft.getInstance();
         boolean listed = mc.getResourcePackRepository().isAvailable(packId(MAIN));
         if (!needsRefresh(before, chosen, listed)) return;
         mc.execute(() -> updatePackList(mc, chosen));
     }
 
-    static boolean needsRefresh(Boolean previous, boolean chosen, boolean listed) {
-        return previous == null ? chosen != listed : previous != chosen;
+    static boolean needsRefresh(Optional<Boolean> previous, boolean chosen, boolean listed) {
+        return previous.orElse(listed) != chosen;
     }
 
     static void refreshSelection(PackRepository repo, boolean chosen) {

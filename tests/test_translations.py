@@ -186,15 +186,15 @@ class ToolTests(unittest.TestCase):
         entry = "io.github.hiveko.vanillafinest.translations.HungarianPacks"
         metadata = {"id": "modpack-translations", "version": "test", "entrypoints": {"client": [entry]}}
         shader = "resourcepacks/hungarian/assets/modpack-translations/shader_lang/bliss/hu_hu.lang"
-        with patch.dict(verify.__globals__, {"expected_files": lambda _: {shader: b"expected"}}):
-            with ZipFile(io.BytesIO(), "w") as archive:
-                archive.writestr("fabric.mod.json", json.dumps(metadata))
-                archive.writestr(entry.replace(".", "/") + ".class", b"")
-                with self.assertRaisesRegex(ValueError, "expected one copy"):
-                    verify(archive, "26.4", "test")
-                archive.writestr(shader, b"wrong")
-                with self.assertRaisesRegex(ValueError, "incorrect"):
-                    verify(archive, "26.4", "test")
+        expected = {"expected_files": lambda _: {shader: b"expected"}}
+        with patch.dict(verify.__globals__, expected), ZipFile(io.BytesIO(), "w") as archive:
+            archive.writestr("fabric.mod.json", json.dumps(metadata))
+            archive.writestr(entry.replace(".", "/") + ".class", b"")
+            with self.assertRaisesRegex(ValueError, "expected one copy"):
+                verify(archive, "26.4", "test")
+            archive.writestr(shader, b"wrong")
+            with self.assertRaisesRegex(ValueError, "incorrect"):
+                verify(archive, "26.4", "test")
 
     def test_pack_destinations(self):
         merge = runpy.run_path(str(ROOT / "tools/build_pack.py"))["merge_batches"]

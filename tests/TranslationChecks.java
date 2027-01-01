@@ -7,6 +7,7 @@ import net.minecraft.server.packs.resources.Resource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.sounds.SoundManager;
@@ -26,6 +27,7 @@ public final class TranslationChecks {
         assert longVersion.equals(ModuleCheck.numberPart(longVersion + "-test"));
         assert "original".equals(Texts.concat("original", "original", "test.missing.translation"));
         checkEditors();
+        io.github.hiveko.vanillafinest.translations.mixin.packs.PackHookChecks.check();
         checkRegistration();
         checkSounds();
         checkSubtitles();
@@ -51,11 +53,11 @@ public final class TranslationChecks {
         assert found.size() == 4;
         PackRegistration.filterPacks(found, () -> List.of("en_us"));
         assert found.keySet().equals(java.util.Set.of(fixes));
-        assert PackRegistration.needsRefresh(null, true, false);
-        assert !PackRegistration.needsRefresh(null, false, false);
-        assert PackRegistration.needsRefresh(false, true, true);
-        assert PackRegistration.needsRefresh(true, false, false);
-        assert !PackRegistration.needsRefresh(true, true, false);
+        assert PackRegistration.needsRefresh(Optional.empty(), true, false);
+        assert !PackRegistration.needsRefresh(Optional.empty(), false, false);
+        assert PackRegistration.needsRefresh(Optional.of(false), true, true);
+        assert PackRegistration.needsRefresh(Optional.of(true), false, false);
+        assert !PackRegistration.needsRefresh(Optional.of(true), true, false);
     }
 
     private static void checkPackOrder() {

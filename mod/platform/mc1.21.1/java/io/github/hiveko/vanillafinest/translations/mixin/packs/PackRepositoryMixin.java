@@ -18,7 +18,7 @@ import java.util.Map;
 public abstract class PackRepositoryMixin {
     @ModifyArg(method = "discoverAvailable", at = @At(value = "INVOKE",
             target = "Lcom/google/common/collect/ImmutableMap;copyOf(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap;"))
-    private Map<String, Pack> vanillaFinest$hideHungarianPacks(Map<String, Pack> found) {
+    Map<String, Pack> vanillaFinest$hideHungarianPacks(Map<String, Pack> found) {
         PackRegistration.removeHiddenPacks(found);
         return found;
     }

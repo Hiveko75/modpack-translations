@@ -23,6 +23,8 @@ import net.minecraft.resources.Identifier;
  *   <li>the sound's subtitle (what the game shows with subtitles on). When other sounds share that subtitle, the
  *       part of the id that tells them apart is added: "Footsteps – Grass" (a block, item or mob of that name, or
  *       {@code modpack-translations.esm.part.<word>}).</li>
+ *   <li>for a sound without a subtitle in this game version, {@code modpack-translations.esm.unnamed.<namespace>.<path>}:
+ *       the name the newer versions show for it (there the game has a subtitle, so the key is not used).</li>
  * </ol>
  * Anything else keeps its id. Only the shown text changes: ESM keeps the ids, so muffled sounds stay muffled.
  */
@@ -59,15 +61,21 @@ public final class EsmSoundNames {
         SoundManager manager = Minecraft.getInstance().getSoundManager();
         WeighedSoundEvents event = manager.getSoundEvent(sound);
         Component subtitle = event == null ? null : event.getSubtitle();
-        if (subtitle == null) return null;
+        if (subtitle == null) return unnamed(lang, ns, path);
         String text = subtitle.getString();
-        if (text.isBlank()) return null;
+        if (text.isBlank()) return unnamed(lang, ns, path);
         String key = subtitle.getContents() instanceof TranslatableContents t ? t.getKey() : null;
         if (key != null && uses(manager, key) > 1) {
             String part = part(lang, ns, path, key);
             if (part != null) return fill(lang.getOrDefault(P + "with", "%s – %s"), text, part);
         }
         return text;
+    }
+
+    /** Our name for a sound that has no subtitle in this game version, or null. */
+    private static String unnamed(Language lang, String ns, String path) {
+        String key = P + "unnamed." + ns + "." + path;
+        return lang.has(key) ? lang.getOrDefault(key, key) : null;
     }
 
     private static String built(Language lang, String ns, String path) {

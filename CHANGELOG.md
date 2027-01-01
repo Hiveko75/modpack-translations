@@ -46,9 +46,10 @@
 - **Extreme Sound Muffler on the older versions:** its block and sound lists use the game's language on 26.2, 26.1.2,
   1.21.11 and 1.21.1 too, and the search field finds those names. The code was only in 26.3 and 26.4, while the names
   were already in every file. The older packs have Extreme Sound Muffler 4.04, 4.05 and 4.07, which build their lists
-  and their search like 4.06. A few sounds keep their id there because the game has no subtitle for them: 105 on
-  1.21.1 (99 of them the blocks' "fall" sounds), two riding sounds on the other three. (Added on 1 January, after
-  the 1.2.0 files.)
+  and their search like 4.06. Some sounds have no subtitle in the older game versions (105 on 1.21.1, 99 of them the
+  blocks' "fall" sounds; two riding sounds on the other three; six Atmospherics weather sounds on 26.1.2). They get
+  the name the newer versions show, in English and Hungarian, so no sound of the packs keeps its id. (Added on
+  1 January, after the 1.2.0 files.)
 - **Extreme Sound Muffler, two names:** the loom and stonecutter selection sounds are "Szövőszék – minta kiválasztva"
   and "Kővágó – recept kiválasztva", with a dash instead of a colon. Extreme Sound Muffler 4.07 (1.21.1) and 4.08 (26.4)
   swap the two halves of a row text that has one colon.

@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
+- Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
+- Added Hungarian text for mod settings, shortcuts and messages including Respackopts, LibJF, AsyncParticles
+  and ModernFix. Flashback supports both sets of timeline scroll keys. Updated MaLiLib’s block state label.
+- Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
 - "Resource pack" is "forráscsomag" everywhere, as in the game: nine texts of ModernFix, Respackopts, Polytone and
   EMF Compat said "erőforráscsomag". The term check now stops on that word.
 - Banner patterns have one name each, chosen by Hiveko from their pictures: the ten items are "Csipkézett szegélyű",
@@ -32,17 +36,9 @@
   Piglin advancement titles on 1.21.1 and 1.21.11 follow their respective versions.
   The two remnant names follow the English labels on 1.21.11, 26.1.2 and 26.2.
 - The terminology checker reports partial results for missing English pairs even with an inventory.
-
 - Translation checks now report target-specific English coverage and check packaged shader files. Batch imports protect existing shared wording.
 - Added Hungarian for 33 older Dungeons and Taverns texts, and own wording where the older versions say something else. See the details below.
 - Reworded 27 Dungeons and Taverns texts after a review, and trial chambers are "Küzdőtér" everywhere. See the details below.
-
-## 1.2.0
-
-- Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
-- Added Hungarian text for mod settings, shortcuts and messages including Respackopts, LibJF, AsyncParticles
-  and ModernFix. Flashback supports both sets of timeline scroll keys. Updated MaLiLib’s block state label.
-- Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
 - 3D Remix's settings have their proper names in all 17 languages before the pack is applied too. The title is "3D Remix"
   instead of "Three D Remix". (Added on 31 December, after the first 1.2.0 files.)
 - **Hungarian for the mod updates of 1 January** (added after the 1.2.0 files):

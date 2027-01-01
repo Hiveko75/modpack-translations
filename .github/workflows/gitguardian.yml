@@ -53,13 +53,52 @@ jobs:
           # Official GitGuardian ggshield v1.57.0. Keep all scanner output out of Actions logs.
           image=gitguardian/ggshield@sha256:d3d524a9c4b8ec938c75f5a2517b1c53805e141d5b57eeedd42ceb402c3285ff
           docker pull "$image"
-          result=0
+          # Never echo scanner output, even on failure. Only emit fixed diagnostic labels.
+          set +e
           docker run --rm --volume "$GITHUB_WORKSPACE:/data:ro" --workdir /data \
             --env GITGUARDIAN_API_KEY --env GIT_CONFIG_COUNT=1 \
             --env GIT_CONFIG_KEY_0=safe.directory --env GIT_CONFIG_VALUE_0=/data \
-            "$image" ggshield secret scan commit-range --all-secrets "$RANGE" \
-            >/dev/null 2>&1 || result=$?
+            "$image" ggshield --verbose secret scan commit-range --all-secrets "$RANGE" \
+            2>&1 | python3 -c '
+          import sys
+          labels = {
+              "read-only file system": "read-only filesystem",
+              "permission denied": "filesystem permission",
+              "dubious ownership": "Git ownership",
+              "not a git repository": "Git repository unavailable",
+              "fatal:": "Git failure",
+              "no more api calls": "API quota exhausted",
+              "scope": "token scope",
+              "invalid gitguardian api key": "invalid API key",
+              "status_code=401": "authentication failed",
+              "status_code=403": "access denied",
+              "status_code=400": "invalid scan request",
+              "status_code=429": "rate limited",
+              "sslerror": "TLS error",
+              "connectionerror": "connection failed",
+              "timeouterror": "timeout",
+              "filenotfounderror": "file missing",
+              "keyerror:": "missing key",
+              "valueerror:": "invalid value",
+              "typeerror:": "invalid type",
+              "attributeerror:": "missing attribute",
+              "parseerror": "parse error",
+              "validationerror": "validation error",
+              "unicodeerror": "encoding error",
+              "oserror:": "OS error",
+          }
+          matches = set()
+          for line in sys.stdin:
+              line = line.lower()
+              matches.update(label for pattern, label in labels.items() if pattern in line)
+          print(", ".join(sorted(matches)))
+          ' > "$RUNNER_TEMP/ggshield-labels"
+          status=("${PIPESTATUS[@]}")
+          set -e
+          result=${status[0]}
+          test "${status[1]}" -eq 0
           if (( result != 0 )); then
+            cat "$RUNNER_TEMP/ggshield-labels"
             echo "::error::GitGuardian did not clear the selected commits (exit $result). Check GitGuardian and scanner configuration."
             exit 1
           fi

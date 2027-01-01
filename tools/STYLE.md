@@ -117,6 +117,7 @@ Where a word is not listed, rule 2 applies. Decisions are dated where it helps t
 | Culling | selejtezés |
 | Seed | Mag |
 | Redstone | redstone (Redstone-…), as Java |
+| Banner patterns | Hiveko's own names, chosen from the pictures on 1 Jan 2027; not Bedrock's and not Java's. The ten items: Csipkézett szegélyű, Téglafal, Creeper, Virág, Koponya, Mojang, Disznóorr, Földgömb, Légörvény, Széllökő **zászlóminta** (never lobogóminta). On a banner, after the colour: szegély (Bordure), csipkézett szegély (Bordure Indented), csipkézett fő / csipkézett talp (Chief / Base Indented), téglafal (Field Masoned), légörvény (Flow), átlós sáv / bal átlós sáv (Bend / Bend Sinister). The other patterns keep Java's words. The source is `pack/assets/minecraft/lang/hu_hu.json`; don't "correct" these back to ráma, fogas, téglaminta, örvény or harántpólya |
 
 ### Settings words
 | English | Hungarian |

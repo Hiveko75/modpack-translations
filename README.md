@@ -76,6 +76,9 @@ had typos or Title Case (Xaero's Minimap, Iris, Mod Menu).
   (lópáncél, farkaspáncél, páncélállvány; Bedrock says vértezet), Küzdőtér (the trial chambers), Sorvadás (the Wither
   effect), Netheritrúd, and "nether" wherever Bedrock wrongly wrote "netherit" (Nethertégla,
   Netherrügyek). "Nether" stays Nether; only Traveler's Titles shows "Alvilág" when you enter it.
+  The banner pattern names are Hiveko's own, chosen from the pictures: the ten pattern items (Creeper
+  zászlóminta, Téglafal zászlóminta, Disznóorr zászlóminta…) and eight of the pattern names on banners (szegély,
+  csipkézett szegély, téglafal, átlós sáv…); the list is in tools/STYLE.md.
   Lure, Wind Burst and Fire Aspect (Műcsali, Széllöket, Tűzpenge) are named in the packs' Blob's Ench Icons
   file, with its icons, not here.
 

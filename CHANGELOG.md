@@ -4,7 +4,7 @@
 
 - Translation checks now report target-specific English coverage and check packaged shader files. Batch imports protect existing shared wording.
 - Added Hungarian for 33 older Dungeons and Taverns texts, and own wording where the older versions say something else. See the details below.
-- Reworded 28 Dungeons and Taverns texts after a review. See the details below.
+- Reworded 27 Dungeons and Taverns texts after a review, and trial chambers are "Küzdőtér" everywhere. See the details below.
 
 ## 1.2.0
 
@@ -93,11 +93,14 @@
   which there say to level a novice librarian up in the structure ("Léptess szintet egy újonc könyvtárossal …").
   The other differences (mostly "Buried" added to map names, spelling and capitals, reworded titles) keep the shared
   text. (Added on 1 January, after the 1.2.0 files.)
-- **Dungeons and Taverns wording:** 28 texts reworded after a review of all 714. They now use the names the pack itself
-  uses: "Eltemetett bánya térképtekercse", "Erdei ház", "Eltemetett próbakamrák térképtekercse", village maps as "…
-  falu térképe", snowy taverns and wells as "Havas …". Game words: "Ender szeme figyel", "Viharban", "struktúra". One
-  Hungarian for one English: "Csonttörő", "Hibás varázslat". Three miniboss advancements lost their clumsy ending,
+- **Dungeons and Taverns wording:** 27 texts reworded after a review of all 714. They now use the names the pack itself
+  uses: "Eltemetett bánya térképtekercse", "Erdei ház", village maps as "… falu térképe", snowy taverns and wells as
+  "Havas …". Game words: "Ender szeme figyel", "Viharban", "struktúra". One Hungarian for one English: "Csonttörő",
+  "Hibás varázslat". Three miniboss advancements lost their clumsy ending,
   and Aerial's Bane is "Légi lények veszedelme". (Added on 1 January, after the 1.2.0 files.)
+- **Trial chambers are "Küzdőtér" everywhere, as in the game:** the buried map was the one vanilla name the pack
+  called "próbakamrák" (it came in with the Bedrock names); it is "Elásott küzdőtér térképe" again, and the Dungeons
+  and Taverns chart beside it is "Elásott küzdőtér térképtekercse". (Added on 1 January, after the 1.2.0 files.)
 
 ## 1.1.0
 

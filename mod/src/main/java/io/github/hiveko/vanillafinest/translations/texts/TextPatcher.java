@@ -45,15 +45,14 @@ import java.util.Set;
  *       too ({@link Texts#literal}), for texts made at run time (Better Advancements' criteria tooltip); on
  *       1.21.11 and 1.21.1 the call is found under its intermediary name;</li>
  *   <li>with {@code "arrays": true}, every text array the methods read from a static field is looked up
- *       too ({@link Texts#array}), for texts a mod keeps in an array it fills before the languages load
- *       (Head Tracker's compass letters);</li>
+ *       too ({@link Texts#array}), for texts a mod keeps in an array it fills before the languages load;</li>
  *   <li>{@code "calls"} lists methods ({@code owner/Class.name}) whose text result is looked up too
  *       ({@link Texts#literal}), for a setting the pack fills with a text (MiniHUD's date format);</li>
  *   <li>{@code "fields"} lists text fields ({@code owner/Class.name}) whose value is looked up too
  *       ({@link Texts#literal}) where the class reads it, for names a mod draws as plain text (EMF Compat's
  *       option names, which its addons fill);</li>
  *   <li>{@code "methods"} limits a group to methods whose name contains that word, for code another mod's
- *       mixin put into a Minecraft class (Head Tracker's compass in LocatorBar).</li>
+ *       mixin put into a Minecraft class.</li>
  * </ul>
  * The classes are reached through an empty mixin ({@code mixin.texts.HardcodedTextsMixin}, which lists them
  * again) so that this runs in {@code MixinPlugin.postApply}. Texts that are not in the list are left alone,

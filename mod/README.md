@@ -35,7 +35,6 @@ resource packs (the built-in Hungarian Translations pack has them).
 - **Screenshot Gallery 2.1:** the gallery, its menus, messages and settings screen.
 - **Better Advancements 0.6:** the settings screen (it showed ids like `defaultUncompletedIconColor`),
   the tooltips and the criteria detail explanation.
-- **Head Tracker 0.5:** the compass letters N, E, S, W on the locator bar.
 - **Cloth Config:** "Value: %d" on sliders and the "Search..." field.
 - **Better Happy Ghast Controls 1.0.6:** its whole settings screen (profiles, speeds, toggles, server
   settings, the delete dialog).
@@ -129,7 +128,7 @@ The Hungarian Translations pack has all of them.
   after each listed text constant (`Texts.tr`) and string concatenation (`Texts.concat`), and, where a
   group says so, before `Component.literal` (`literal`), after reading a static text array (`arrays`) or
   after listed methods that return a text (`calls`, MiniHUD's `ConfigString.getStringValue`).
-  Priority 2000, so code other mods' mixins put into a class (Head Tracker in `LocatorBar`) is there.
+  Priority 2000, so code other mods' mixins put into a class is there.
 - Gnetum: `GnetumSodiumPageMixin` (optional configuration) changes `SodiumEntrypoint`: the two
   `OptionPageBuilder.setName` calls and the "passes" formatter lambda get translatable texts, the element's
   `EnumOptionBuilder.setName` gets `GnetumTexts.name(id)` (the map entry's key, via MixinExtras `@Local`),

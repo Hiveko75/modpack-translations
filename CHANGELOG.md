@@ -1,10 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- CBBG 1.5.1 is now in all six packs, so the four texts about the colour format no longer offer rgba32f on 26.3
-  and 26.2 either. The override that kept the old wording there for CBBG 1.5.0 is removed.
-
 ## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
@@ -12,11 +7,9 @@
   and ModernFix. Flashback supports both sets of timeline scroll keys. Updated MaLiLib’s block state label.
 - Matched the wording and formatting of older mods, including Jade, MiniHUD, Sodium and CBBG.
 - CBBG 1.5.1: Hungarian for its new setting "Preload pipelines" ("Pipeline-ok előtöltése") and its description.
-  The packs for 26.1.2, 1.21.11 and 1.21.1 have CBBG 1.5.1. The other three still have 1.5.0, which does not use
-  these two texts.
-- CBBG 1.5.1 on 26.1.2, 1.21.11 and 1.21.1: four texts about the colour format no longer offer rgba32f, which
-  1.5.1 dropped (two command help lines, the rgba8 message and the status line of the settings screen). 26.2 and
-  26.3 keep the wording with rgba32f for CBBG 1.5.0.
+  All six packs have CBBG 1.5.1.
+- CBBG 1.5.1: four texts about the colour format no longer offer rgba32f, which 1.5.1 dropped (two command help
+  lines, the rgba8 message and the status line of the settings screen). This holds on all six versions.
 - "Resource pack" is "forráscsomag" everywhere, as in the game: nine texts of ModernFix, Respackopts, Polytone and
   EMF Compat said "erőforráscsomag". The term check now stops on that word.
 - Banner patterns have one name each, chosen by Hiveko from their pictures: the ten items are "Csipkézett szegélyű",

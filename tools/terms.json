@@ -199,7 +199,12 @@
       "game": [
         "gameMode.spectator",
         "selectWorld.gameMode.spectator"
-      ]
+      ],
+      "extra": {
+        "cs_cz": [
+          "pozorovací"
+        ]
+      }
     },
     "statistics": {
       "en": "\\bstatistics\\b|\\bstats\\b",
@@ -238,7 +243,12 @@
       "en": "\\bcrafting\\b(?! tables?\\b)",
       "game": [
         "container.crafting"
-      ]
+      ],
+      "extra": {
+        "hu_hu": [
+          "barkács"
+        ]
+      }
     },
     "locator bar": {
       "en": "\\blocator bar\\b",
@@ -306,7 +316,15 @@
       "en": "\\bdata ?packs?\\b",
       "game": [
         "selectWorld.dataPacks"
-      ]
+      ],
+      "extra": {
+        "nl_nl": [
+          "gegevenspakket"
+        ],
+        "tr_tr": [
+          "veri paketi"
+        ]
+      }
     },
     "singleplayer": {
       "en": "\\bsingle ?player\\b",
@@ -476,7 +494,9 @@
       "game": [],
       "extra": {
         "hu_hu": [
-          "varázslat"
+          "varázslat",
+          "varázserő",
+          "varázskönyv"
         ],
         "cs_cz": [
           "očarování"
@@ -635,6 +655,12 @@
         ],
         "zh_tw": [
           "資源包"
+        ],
+        "nl_nl": [
+          "bronpakket"
+        ],
+        "tr_tr": [
+          "kaynak paketi"
         ]
       },
       "banned": {
@@ -665,7 +691,12 @@
       "en": "\\braids?\\b",
       "game": [
         "event.minecraft.raid"
-      ]
+      ],
+      "extra": {
+        "de_de": [
+          "Überfäll"
+        ]
+      }
     },
     "enderman": {
       "en": "\\benderm[ae]n\\b",
@@ -1142,7 +1173,12 @@
       "en": "\\bleads?\\b",
       "game": [
         "item.minecraft.lead"
-      ]
+      ],
+      "extra": {
+        "uk_ua": [
+          "повідц"
+        ]
+      }
     },
     "game mode": {
       "en": "\\bgame modes?\\b",
@@ -1220,7 +1256,14 @@
       "en": "\\bglow item frames?\\b",
       "game": [
         "item.minecraft.glow_item_frame"
-      ]
+      ],
+      "extra": {
+        "ru_ru": [
+          "светящейся рамк",
+          "светящуюся рамк",
+          "светящихся рам"
+        ]
+      }
     },
     "creeper": {
       "en": "\\bcreepers?\\b",
@@ -2020,6 +2063,15 @@
         ],
         "uk_ua": [
           "сталактит"
+        ],
+        "de_de": [
+          "Tropfstein"
+        ],
+        "hu_hu": [
+          "cseppkő"
+        ],
+        "nl_nl": [
+          "druipsteen"
         ]
       }
     },
@@ -2056,7 +2108,12 @@
       "en": "\\bplayer heads?\\b",
       "game": [
         "block.minecraft.player_head"
-      ]
+      ],
+      "extra": {
+        "hu_hu": [
+          "játékosok fej"
+        ]
+      }
     },
     "structure block": {
       "en": "\\bstructure blocks?\\b",
@@ -2086,6 +2143,15 @@
           "lovat",
           "lovon",
           "lovak"
+        ],
+        "cs_cz": [
+          "koně"
+        ],
+        "pl_pl": [
+          "konia"
+        ],
+        "uk_ua": [
+          "коня"
         ]
       }
     },
@@ -2130,6 +2196,210 @@
       "game": [
         "block.minecraft.lava"
       ]
+    },
+    "redstone": {
+      "en": "\\bredstone\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "redstone"
+        ],
+        "cs_cz": [
+          "redston"
+        ],
+        "de_de": [
+          "Redstone"
+        ],
+        "es_es": [
+          "redstone"
+        ],
+        "fr_fr": [
+          "redstone"
+        ],
+        "it_it": [
+          "redstone"
+        ],
+        "ja_jp": [
+          "レッドストーン"
+        ],
+        "ko_kr": [
+          "레드스톤"
+        ],
+        "nl_nl": [
+          "redstone"
+        ],
+        "pl_pl": [
+          "redstone"
+        ],
+        "pt_br": [
+          "redstone"
+        ],
+        "ru_ru": [
+          "редстоун"
+        ],
+        "tr_tr": [
+          "redstone"
+        ],
+        "uk_ua": [
+          "редстоун"
+        ],
+        "zh_cn": [
+          "红石"
+        ],
+        "zh_tw": [
+          "紅石"
+        ]
+      },
+      "banned": {
+        "hu_hu": [
+          "vöröskő"
+        ]
+      },
+      "_note": "The game has no key for the bare word: Redstone Dust, Block of Redstone and the others add a word. The forms are the word those names share in each language."
+    },
+    "nether stem": {
+      "en": "(?<!melon )(?<!pumpkin )(?<!dripleaf )\\bstems?\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "tönk"
+        ],
+        "cs_cz": [
+          "třeň",
+          "třen",
+          "třně"
+        ],
+        "de_de": [
+          "Stiel"
+        ],
+        "es_es": [
+          "tallo"
+        ],
+        "fr_fr": [
+          "tige"
+        ],
+        "it_it": [
+          "gambo",
+          "gambi"
+        ],
+        "ja_jp": [
+          "幹"
+        ],
+        "ko_kr": [
+          "자루"
+        ],
+        "nl_nl": [
+          "stam"
+        ],
+        "pl_pl": [
+          "trzon"
+        ],
+        "pt_br": [
+          "caule"
+        ],
+        "ru_ru": [
+          "ножк",
+          "ножек"
+        ],
+        "tr_tr": [
+          "kök"
+        ],
+        "uk_ua": [
+          "ніжк",
+          "ніжок"
+        ],
+        "zh_cn": [
+          "菌柄"
+        ],
+        "zh_tw": [
+          "蕈柄"
+        ]
+      },
+      "_note": "The word of Crimson Stem and Warped Stem (block.minecraft.crimson_stem), without the colour. The stems of melons, pumpkins and dripleaf have other words and are left out."
+    },
+    "hyphae": {
+      "en": "\\bhyphae\\b",
+      "game": [],
+      "extra": {
+        "hu_hu": [
+          "gombafonal"
+        ],
+        "cs_cz": [
+          "stélk",
+          "stélek"
+        ],
+        "de_de": [
+          "Hyphen"
+        ],
+        "es_es": [
+          "hifas"
+        ],
+        "fr_fr": [
+          "hyphes"
+        ],
+        "it_it": [
+          "ife"
+        ],
+        "ja_jp": [
+          "菌糸"
+        ],
+        "ko_kr": [
+          "균사"
+        ],
+        "nl_nl": [
+          "schimmeldraden",
+          "schimmeldraad"
+        ],
+        "pl_pl": [
+          "strzępk",
+          "strzępek"
+        ],
+        "pt_br": [
+          "hifas"
+        ],
+        "ru_ru": [
+          "гиф"
+        ],
+        "tr_tr": [
+          "hif"
+        ],
+        "uk_ua": [
+          "гіф"
+        ],
+        "zh_cn": [
+          "菌核"
+        ],
+        "zh_tw": [
+          "菌絲體"
+        ]
+      },
+      "_note": "The word of Crimson Hyphae and Warped Hyphae (block.minecraft.crimson_hyphae), without the colour."
+    },
+    "mobs": {
+      "en": "(?<!boss )\\bmobs?\\b(?! (?:spawners?|effects?|heads?|(?:follow|tempt) range)\\b)",
+      "game": [
+        "stat.mobsButton"
+      ],
+      "extra": {
+        "pl_pl": [
+          "stworze"
+        ],
+        "tr_tr": [
+          "canlı"
+        ],
+        "hu_hu": [
+          "lény"
+        ]
+      },
+      "_note": "The Mobs button of the statistics screen. Left out: boss mobs, mob spawners, mob effects, mob heads and the attributes Mob Follow Range and Mob Tempt Range, which have words of their own. Hungarian: the game says lények too (Ellenséges lények, Megölt lények). Polish and Turkish get a shorter form for the singular and the cases (stworzeń, canlı)."
+    },
+    "done button": {
+      "en": "\\bDone\\b",
+      "case": true,
+      "game": [
+        "gui.done"
+      ],
+      "_note": "Only 'Done' with a capital, which in the mods' texts is the button. A sentence that merely starts with the word needs an entry in allow_keys."
     }
   },
   "_dropped": {
@@ -2207,6 +2477,16 @@
       "hu_hu"
     ],
     "moreculling.config.option.powderSnowCulling": [
+      "hu_hu"
+    ],
+    "_why_not_the_thing": "in the three keys below the English word is not the game's thing: a block id that is not translated (minecraft:bamboo), the verb 'Controls' at the start of a sentence, 'Done' as the end of a job",
+    "moreculling.config.option.dontCull.tooltip": [
+      "hu_hu"
+    ],
+    "sodium.options.improved_fluid_shaping.tooltip": [
+      "hu_hu"
+    ],
+    "advancement.dnt.nether.find_sealing_halls.title": [
       "hu_hu"
     ]
   }

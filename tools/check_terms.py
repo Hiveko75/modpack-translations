@@ -14,11 +14,15 @@ searched for them. The English text comes from en_us.json in the same folder. Fo
 concept of terms.json, the translation must contain the game's word for it in that language (or an accepted extra
 form).
 
-How a form is matched: a word of the text counts when it starts with the form's word (so any ending passes, as in
-Polish, Czech or Russian, and a compound that starts with it), or when it is a compound that ends with the word and
-a short ending (Hungarian rézláda for Láda, German Kreativinventar for Inventar). A form of several words must stand
-together and in its order; only words under three letters (articles and the like) may stand between them. Words under
-three letters in a form don't count unless it has no other. Colour codes and placeholders such as %s are left out.
+How a form is matched: a word of the text counts when it starts with the form's word less its last two letters (so
+an ending may replace them, as in Polish, Czech or Russian; a compound that starts with the word passes too), or
+when it is a compound that ends with the word and a short ending (Hungarian rézláda for Láda, German
+Kreativinventar for Inventar). A word that shares only its first part with the form does not count: szünetmenü and
+játékszabályok are not Játékmenü. Where a language changes more of a word (Überfälle for Überfall) or uses a
+shorter one (Tropfstein for Tropfsteinblock), terms.json lists that form under 'extra'. A form of several words
+must stand together and in its order; only words under three letters (articles and the like) may stand between
+them. Words under three letters in a form don't count unless it has no other. Colour codes and placeholders such
+as %s are left out.
 Chinese, Japanese and Korean texts must contain the form as it is written.
 
 ERROR: a banned form (a known wrong word). WARNING: the game's word was not found. Exit code 1 when there is an
@@ -43,6 +47,7 @@ WELCOME_FILE = re.compile(r"^welcome\.([a-z]{2,3}_[a-z]{2,3})\.md$")
 NOISE = re.compile(r"\u00a7.|%(?:\d+\$)?[a-z]")  # colour codes and placeholders are not words
 LETTERS = re.compile(r"[^\W\d_]+")
 COMPOUND_ENDING = 5  # letters a compound may have after the word it ends with (porhóban: hó + ban)
+STEM_ENDING = 2  # letters at the end of a form's word that an ending may replace (skrzynia: skrzyni, skrzynię)
 
 
 def load_json(path):
@@ -135,7 +140,7 @@ def words_of(text):
 
 def is_word(token, word):
     """Is this word of a text the given word: with an ending, or as the start or the end of a compound?"""
-    stem = word[:max(3, round(len(word) * 0.6))]
+    stem = word[:max(3, len(word) - STEM_ENDING)]
     if token.startswith(stem):
         return True
     at = token.rfind(stem)

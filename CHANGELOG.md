@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Extreme Sound Muffler: the sound group "Stem" is named "Tönk", the game's word for crimson and warped stems,
+  which make these sounds. It was "Szár", which the game uses for melon and pumpkin stems.
+
 ## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- CBBG 1.5.1 is now in all six packs, so the four texts about the colour format no longer offer rgba32f on 26.3
+  and 26.2 either. The override that kept the old wording there for CBBG 1.5.0 is removed.
+
 ## 1.2.0
 
 - Hungarian Translations and the optional editor packs are available on all six Minecraft versions.
